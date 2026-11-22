@@ -1,14 +1,15 @@
 # Presentation Template
 
-一個**單一 HTML 檔**的網頁簡報模板：不需要安裝任何東西、沒有外部套件，用瀏覽器打開就能報告；內容可以一步一步出現、圖表會動、手機平板也能用，還能直接存成 PDF。
+零依賴的網頁簡報模板：不需要安裝任何東西，用瀏覽器打開就能報告；內容可以一步一步出現、圖表會動、手機平板也能用，還能直接存成 PDF。
 
-**線上範例：** https://kaigiii.github.io/presentation-template/
+**線上範例：** https://kaigiii.github.io/presentation-template/ ・ [版型範例](https://kaigiii.github.io/presentation-template/gallery.html) ・ [空白起始檔](https://kaigiii.github.io/presentation-template/starter.html)
 
 ---
 
 ## 特色
 
-- **零依賴**：一個 `index.html`，沒有 npm、沒有框架，離線也能用。
+- **零依賴**：沒有 npm、沒有框架，離線也能用；需要時可打包成單一 HTML 檔。
+- **好維護**：樣式和引擎集中在 `v1/`，簡報檔只放投影片內容。
 - **分段出現**：用 `data-b="1"` 標記「按第一下才出現」，配合講話節奏；往回按也會正確回到上一步。
 - **22 種範例版型**：封面、大綱、章節頁、大數字、KPI、直條圖、折線圖、環圈圖、供需圖、卡片、流程、時間軸、優缺點、比較表、滿版圖、左圖右文、筆電畫面、金句、團隊、Q&A、參考資料、結尾。
 - **3 種主題**：一行切換。
@@ -34,9 +35,18 @@
 ## 快速開始
 
 1. 下載或 clone 這個 repo。
-2. 打開 `index.html` 看 22 張範例。
-3. 複製一份，保留需要的版型、刪掉其他的，把文字和圖片換成你的內容。
-4. 用瀏覽器打開，從頭按到尾檢查。
+2. 複製 `starter.html` 成你的簡報檔（例如 `my-deck.html`，和 `v1/` 放同一層）。
+3. 打開 `gallery.html` 挑版型，把需要的 `<section class="slide">` 整段複製進你的簡報。
+4. 把文字和圖片換成你的內容，用瀏覽器打開從頭按到尾檢查。
+
+### 打包成單一檔案
+
+要寄給別人、放隨身碟或離線報告時：
+
+```bash
+python3 tools/build.py my-deck.html            # CSS、JS 內嵌 → dist/my-deck.html
+python3 tools/build.py my-deck.html --images   # 連圖片也內嵌，真正只要一個檔案
+```
 
 ### 換主題
 
@@ -48,7 +58,7 @@
 <body data-theme="navy">     <!-- 競賽發表：深藍底、金色重點 -->
 ```
 
-要自訂顏色，改 `<style>` 最上方的 CSS 變數（`--bg`、`--ink`、`--accent`……）。
+要自訂顏色，在你的簡報檔 `<head>` 加 `<style>` 覆寫 CSS 變數（`--bg`、`--ink`、`--accent`……），不要直接改 `v1/deck.css`。
 
 ### 讓內容分段出現
 
@@ -70,9 +80,9 @@
 
 ## 交給 AI agent 製作
 
-把 `index.html` 和 [`AGENT_GUIDE.md`](AGENT_GUIDE.md) 一起給 agent，並告訴它：
+把整個 repo（或 `starter.html`、`gallery.html`、`v1/`、[`AGENT_GUIDE.md`](AGENT_GUIDE.md)）給 agent，並告訴它：
 
-> 先讀 AGENT_GUIDE.md，再用 index.html 的版型幫我做一份關於「〇〇」的簡報，〇 分鐘，〇 人報告。
+> 先讀 AGENT_GUIDE.md，再從 starter.html 開始、用 gallery.html 的版型，幫我做一份關於「〇〇」的簡報，〇 分鐘，〇 人報告。
 
 指南裡有工作流程（先寫逐字稿再做投影片）、按鍵時機規則、內容規則、版型目錄、圖表座標計算方式，以及完成前的檢查清單。
 
@@ -80,11 +90,22 @@
 
 ```
 presentation-template/
-├── index.html        模板＋22 張範例版型（CSS、投影片、引擎都在這一個檔案）
+├── index.html        首頁（連到範例與起始檔）
+├── starter.html      新簡報的起點：封面＋內容頁＋結尾
+├── gallery.html      22 種版型範例（只用來複製，不直接改）
+├── v1/
+│   ├── deck.css      樣式、3 種主題、所有零件
+│   └── deck.js       換頁、分段出現、全螢幕、講稿、縮放
+├── tools/build.py    打包成單一 HTML 檔
 ├── AGENT_GUIDE.md    給 AI agent 的製作指南
-├── README.md
 └── assets/photos/    範例照片
 ```
+
+## 更新與版本
+
+- **改進樣式或引擎**：只改 `v1/deck.css`、`v1/deck.js`，所有引用它的簡報都會一起更新。
+- **不相容的大改版**：新增 `v2/` 資料夾，舊簡報繼續用 `v1/` 不受影響；新簡報把連結改成 `v2/`。
+- **已交出去的單一檔案**（`dist/`）不會自動更新，需要時重新執行 `build.py`。
 
 ## 授權與來源
 

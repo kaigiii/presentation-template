@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>我的簡報</title>
+    <link rel="stylesheet" href="v1/deck.css" />
+  </head>
+  <body data-theme="report">
+    <div id="stage">
+      <!-- ═══════════════════════════════════════════════════════════════════
+           新簡報從這裡開始：
+           1. 改 <title> 和 data-theme（report / cream / navy）
+           2. 從 gallery.html 複製需要的版型 <section class="slide"> 貼進來
+           3. data-notes 寫講稿；data-b 決定第幾下出現（見 AGENT_GUIDE.md）
+           ═══════════════════════════════════════════════════════════════════ -->
+
+      <!-- 封面 -->
+      <section class="slide" data-notes="大家好，今天要分享的是……">
+        <div style="position: absolute; left: 120px; top: 50%; transform: translateY(-50%); width: 1500px">
+          <div class="kicker" data-b="0">課程名稱・報告類型・日期</div>
+          <h1 style="margin-top: 36px" data-b="0">簡報主標題<br /><span class="em">一句話的主張</span></h1>
+          <p class="sub" style="font-size: 40px; margin-top: 34px" data-b="0">副標題</p>
+          <div class="team" style="margin-top: 60px" data-b="0"><span><b>姓名</b>學號</span><span><b>姓名</b>學號</span></div>
+        </div>
+      </section>
+
+      <!-- 內容頁 -->
+      <section class="slide" data-notes="（按一下）第一……（按一下）第二……（按一下）第三……">
+        <div class="kicker" data-b="0">01 章節名稱</div>
+        <h2 data-b="0">標題寫成一句完整的主張</h2>
+        <div class="grid-3" style="margin-top: 70px">
+          <div class="card" data-b="1" data-fx="pop"><h3>重點一</h3><p class="sub" style="margin: 0">一兩句說明</p></div>
+          <div class="card" data-b="2" data-fx="pop"><h3>重點二</h3><p class="sub" style="margin: 0">一兩句說明</p></div>
+          <div class="card" data-b="3" data-fx="pop"><h3>重點三</h3><p class="sub" style="margin: 0">一兩句說明</p></div>
+        </div>
+        <div class="src" data-b="0">資料來源：……</div>
+        <div class="pg">2</div>
+      </section>
+
+      <!-- 結尾 -->
+      <section class="slide" data-notes="總結……謝謝大家。">
+        <div style="position: absolute; left: 140px; top: 50%; transform: translateY(-50%)">
+          <h1 style="font-size: 104px" data-b="0">一句讓人記得的<br /><span class="em">結語。</span></h1>
+          <p class="sub" style="font-size: 44px; margin-top: 50px" data-b="0" data-at="0.8">謝謝聆聽</p>
+        </div>
+      </section>
+    </div>
+    <script src="v1/deck.js"></script>
+  </body>
+</html>
