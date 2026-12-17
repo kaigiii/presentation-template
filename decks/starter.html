@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>我的簡報</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none">
+    <div id="stage">
+      <!-- ═══════════════════════════════════════════════════════════════════
+           新簡報從這裡開始：
+           1. 改 <title>，以及 <body> 的四個外觀屬性（到 styles.html 調配，或 python3 tools/deck.py styles）
+           2. 到 catalog.html 挑版型，用 python3 tools/deck.py show 名字 取出 HTML 貼進來
+           3. data-notes 寫講稿；data-b 決定第幾下出現（見 reference/guide.md）
+           ═══════════════════════════════════════════════════════════════════ -->
+
+      <!-- 封面 -->
+      <section class="slide" data-notes="大家好，今天要分享的是……">
+        <div class="page middle">
+          <div class="kicker" data-b="0">課程名稱・報告類型・日期</div>
+          <h1 data-b="0">簡報主標題<br /><span class="em">一句話的主張</span></h1>
+          <p class="sub" data-b="0">副標題</p>
+          <div class="team" data-b="0"><span><b>姓名</b>學號</span><span><b>姓名</b>學號</span></div>
+        </div>
+      </section>
+
+      <!-- 內容頁：標題下面的 .fill 會自動填滿剩下的高度 -->
+      <section class="slide" data-notes="（按一下）第一……（按一下）第二……（按一下）第三……">
+        <div class="kicker" data-b="0">01 章節名稱</div>
+        <h2 data-b="0">標題寫成一句完整的主張</h2>
+        <div class="fill grid-3">
+          <div class="card" data-b="1" data-fx="pop"><h3>重點一</h3><p class="sub">一兩句說明</p></div>
+          <div class="card" data-b="2" data-fx="pop"><h3>重點二</h3><p class="sub">一兩句說明</p></div>
+          <div class="card" data-b="3" data-fx="pop"><h3>重點三</h3><p class="sub">一兩句說明</p></div>
+        </div>
+        <div class="src" data-b="0">資料來源：……</div>
+        <div class="pg"></div>
+      </section>
+
+      <!-- 圖表頁：只寫數據，圖會自己畫 -->
+      <section class="slide" data-notes="這張圖要看的是……（按一下）數字在這裡。">
+        <div class="kicker" data-b="0">01 章節名稱</div>
+        <h2 data-b="0">標題寫圖表的結論，不寫「數據分析」</h2>
+        <figure class="fill" data-chart="columns">
+          <script type="application/json">
+            {"labels": ["一月", "二月", "三月", "四月"], "values": [42, 48, 63, 81], "unit": "%", "highlight": "四月", "beat": 1}
+          </script>
+        </figure>
+        <div class="src" data-b="0">資料來源：……</div>
+        <div class="pg"></div>
+      </section>
+
+      <!-- 結尾 -->
+      <section class="slide" data-notes="總結……謝謝大家。">
+        <div class="page middle">
+          <h1 data-b="0">一句讓人記得的<br /><span class="em">結語。</span></h1>
+          <p class="sub" data-b="0" data-at="0.8">謝謝聆聽</p>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

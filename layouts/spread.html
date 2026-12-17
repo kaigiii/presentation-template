@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：分布</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="heatmap" data-name="熱力圖"
+        data-tags="熱力 時段 交叉"
+        data-use="兩個維度的分布（星期 × 時段、科目 × 年級）；顏色越深代表越多。"
+        data-notes="">
+        <div class="kicker" data-b="0">Heatmap</div>
+        <h2 data-b="0">學生最常在晚上 8–10 點學習</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="heat">
+            <script type="application/json">
+              {
+                "rows": ["週一", "週二", "週三", "週四", "週五", "週六", "週日"],
+                "cols": ["6", "8", "10", "12", "14", "16", "18", "20", "22", "24"],
+                "values": [
+                  [4, 13, 16, 22, 27, 28, 37, 90, 91, 36],
+                  [13, 12, 23, 20, 27, 29, 47, 91, 95, 44],
+                  [8, 5, 22, 21, 22, 27, 51, 85, 99, 46],
+                  [8, 19, 16, 25, 24, 42, 51, 79, 89, 35],
+                  [12, 11, 20, 17, 25, 33, 43, 86, 96, 46],
+                  [6, 17, 46, 58, 63, 50, 46, 57, 51, 21],
+                  [6, 5, 45, 51, 57, 48, 46, 100, 93, 25]
+                ]
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left">
+              <h3>週日晚上最高</h3>
+              <p class="sub">收假前趕進度；推播提醒排在週日 19:00。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據：學習紀錄 2026/09–11，時段為開始時間</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="histogram" data-name="直方圖"
+        data-tags="成績 直方 次數"
+        data-use="看一群數值怎麼分布（成績、年齡、等待時間）；不及格區用重點色。"
+        data-notes="這是全年級的分數分布……（按一下）平均是……">
+        <div class="kicker" data-b="0">Distribution</div>
+        <h2 data-b="0">312 位學生中，87 位不及格</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="columns">
+            <script type="application/json">
+              {
+                "edges": [20, 30, 40, 50, 60, 70, 80, 90, 100],
+                "values": [0, 4, 22, 61, 79, 86, 43, 17],
+                "highlight": [20, 30, 40, 50],
+                "rest": "accent-4",
+                "xTitle": "分數",
+                "yTitle": "人數",
+                "rules": [{"x": 68.6, "text": "平均 68.6", "beat": 1}]
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="legend"><i class="c1"></i>不及格（&lt; 60）</div>
+            <div class="legend"><i class="c4"></i>及格</div>
+            <div class="card" data-b="1" data-fx="left" data-at="0.4">
+              <h3>呈常態分布</h3>
+              <p class="sub">平均 68.6 分，大部分集中在 60–80 分。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="box-plot" data-name="箱形圖" data-fits="4"
+        data-tags="箱形 中位數 離群"
+        data-use="比較幾組數據的分布：盒子是中間 50%，橫線是中位數，鬚是最小到最大，圈圈是離群值。"
+        data-notes="（按一下）四個班的分數分布……（按一下）">
+        <div class="kicker" data-b="0">Spread</div>
+        <h2 data-b="0">C 班中位數最高，但有一位學生遠遠落後</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="box">
+            <script type="application/json">
+              {
+                "groups": [
+                  {"name": "A 班", "box": [42, 58, 66, 74, 92], "outliers": [30]},
+                  {"name": "B 班", "box": [50, 63, 70, 78, 90]},
+                  {"name": "C 班", "box": [55, 70, 79, 85, 96], "outliers": [38]},
+                  {"name": "D 班", "box": [35, 52, 61, 69, 88]}
+                ],
+                "ticks": [20, 40, 60, 80, 100],
+                "highlight": "C 班",
+                "beat": 1,
+                "highlightBeat": 2
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="0" data-fx="left">
+              <h3>怎麼看</h3>
+              <p class="sub">盒子：中間 50% 的學生<br />粗線：中位數<br />圓圈：離群值</p>
+            </div>
+            <div class="card" data-b="2" data-fx="left" data-at="0.4">
+              <h3><span class="em">C 班：38 分</span></h3>
+              <p class="sub">平均看不出來，箱形圖一眼就找到需要協助的人。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="population-pyramid" data-name="人口金字塔"
+        data-tags="人口 年齡 男女 金字塔"
+        data-use="兩組（男女、兩年）在各年齡層的分布，左右對稱比較。"
+        data-notes="（按一下）">
+        <div class="kicker" data-b="0">Population</div>
+        <h2 data-b="0">中年人口最多，高齡人口女性多於男性</h2>
+        <figure class="fill" data-chart="population">
+          <script type="application/json">
+            {
+              "labels": ["0–9", "10–19", "20–29", "30–39", "40–49", "50–59", "60–69", "70–79", "80+"],
+              "left": {"name": "男性（萬人）", "values": [8.5, 9.6, 12.8, 14.6, 15.9, 14.5, 13.2, 7.0, 3.1]},
+              "right": {"name": "女性（萬人）", "values": [8.0, 9.0, 12.1, 14.9, 16.3, 15.2, 14.5, 8.4, 4.6]},
+              "beat": 1
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="retention" data-name="留存率表" data-fits="4-6"
+        data-tags="留存 cohort 同期群 續約 黏著 產品"
+        data-use="同一個月加入的人，之後每個月還剩多少；顏色越深留越多。往下看是否一批比一批好。"
+        data-notes="橫的看是流失……（按一下）直的看……">
+        <div class="kicker" data-b="0">Retention</div>
+        <h2 data-b="0">新版上線後，第三個月留存從 31% 變 52%</h2>
+        <figure class="card fill" data-chart="heat">
+          <script type="application/json">
+            {"rows": ["六月　420 人", "七月　465 人", "八月（新版）　510 人", "九月　548 人", "十月　603 人"], "cols": ["第 0 月", "第 1 月", "第 2 月", "第 3 月", "第 4 月"], "values": [[100, 48, 37, 31, 28], [100, 51, 40, 34, 30], [100, 66, 57, 52, 49], [100, 68, 60, 55, null], [100, 71, 63, null, null]], "unit": "%", "numbers": true}
+          </script>
+        </figure>
+        <div class="callout left" data-b="1">八月改了第一天的引導流程，之後每一批都留得更久</div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="forest-plot" data-name="森林圖" data-fits="4-8"
+        data-tags="統合分析 後設分析 meta 效果量 信賴區間 醫學"
+        data-use="多個研究的效果一起比：方塊是每個研究，橫線是信賴區間，菱形是合併結果；碰到虛線表示不顯著。"
+        data-notes="這五個研究……（按一下）合起來……">
+        <div class="kicker" data-b="0">Meta-analysis</div>
+        <h2 data-b="0">合併五個研究，復發風險降低 28%</h2>
+        <figure class="card fill" data-chart="forest">
+          <script type="application/json">
+            {"items": [["Adams 2019", 0.82, 0.61, 1.1, 18], ["Brown 2020", 0.65, 0.45, 0.94, 14], ["Chen 2021", 0.71, 0.56, 0.9, 27], ["Davis 2023", 0.9, 0.62, 1.31, 13], ["Evans 2025", 0.64, 0.5, 0.82, 28]], "total": ["合併（隨機效應）", 0.72, 0.63, 0.83], "totalBeat": 1, "log": true, "sides": ["介入較好", "對照較好"], "ticks": [0.25, 0.5, 1, 2]}
+          </script>
+        </figure>
+        <div class="src" data-b="0">虛構數據，僅示範版面。風險比 [95% 信賴區間]</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

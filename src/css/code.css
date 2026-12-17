@@ -1,0 +1,171 @@
+/* =====================================================================
+   CODE — 程式碼、終端機、檔案結構、技術清單。上色由 src/js/code.js 做
+   ===================================================================== */
+.code,
+.term pre {
+  margin: 0;
+  font: 500 28px/1.6 "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+.code {
+  align-self: start;
+  box-sizing: border-box;
+  max-height: 100%;
+  padding: 34px 0;
+  border-radius: var(--radius);
+  background: #161b26;
+  color: #e6e9ef;
+  counter-reset: line;
+  overflow: hidden;
+}
+.slide > .code {
+  align-self: stretch;
+}
+.code .l {
+  position: relative;
+  display: block;
+  padding: 0 40px;
+  white-space: pre;
+}
+.code:not(.plain, [data-diff]) .l::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 1.4em;
+  margin-right: 0.9em;
+  text-align: right;
+  color: rgba(230, 233, 239, 0.4);
+}
+/* 按到那一下才亮的列 */
+.code .hl {
+  position: absolute;
+  inset: 0;
+  border-left: 6px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.code .key {
+  color: #c792ea;
+}
+.code .str {
+  color: #c3e88d;
+}
+.code .lit {
+  color: #f78c6c;
+}
+.code .rem {
+  color: #8592b0;
+  font-style: italic;
+}
+.code .fn {
+  color: #82aaff;
+}
+.code .type {
+  color: #ffcb6b;
+}
+.code .add {
+  background: rgba(46, 160, 67, 0.22);
+}
+.code .del {
+  background: rgba(248, 81, 73, 0.2);
+  text-decoration: line-through rgba(248, 81, 73, 0.6);
+}
+
+/* ---------- 終端機 ---------- */
+.term {
+  border-radius: var(--radius);
+  background: #0d1117;
+  color: #c9d1d9;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.term .bar {
+  height: 56px;
+  background: #1f242d;
+  color: #8b949e;
+}
+.term pre {
+  padding: 40px 44px;
+  font-size: 32px;
+  white-space: pre-wrap;
+}
+.term .p {
+  color: #56d364;
+}
+.term .o {
+  color: #8b949e;
+}
+
+/* ---------- API、檔案結構、流水線、技術清單 ---------- */
+.http {
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--good);
+  color: var(--on-good);
+  font: 800 24px/1.4 "JetBrains Mono", Menlo, monospace;
+}
+.http.post {
+  background: var(--accent-4);
+  color: var(--on-accent-4);
+}
+.http.err {
+  background: var(--bad);
+  color: var(--on-bad);
+}
+.api .row {
+  gap: 16px;
+}
+.api .code {
+  align-self: stretch;
+}
+.files,
+.files ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.files {
+  font: 600 32px/1.95 "JetBrains Mono", Menlo, monospace;
+}
+.files ul {
+  margin-left: 20px;
+  padding-left: 40px;
+  border-left: 3px solid var(--line);
+}
+.files small {
+  margin-left: 24px;
+  font: 400 28px var(--font);
+  color: var(--sub);
+}
+.pipeline .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+}
+.pipeline ~ .meter-bar {
+  margin: 40px 0 14px;
+}
+.tech-stack > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 32px;
+  font-weight: 800;
+}
+.tech-stack b,
+.tech-stack span {
+  padding: 22px 32px;
+  border-radius: min(var(--radius), 18px);
+}
+.tech-stack b {
+  width: 260px;
+  box-sizing: border-box;
+  margin-right: 12px;
+  background: var(--c);
+  color: var(--on);
+  text-align: center;
+}
+.tech-stack span {
+  border: 2px solid var(--line);
+  background: var(--paper);
+}

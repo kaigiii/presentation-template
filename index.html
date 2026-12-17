@@ -5,9 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Presentation Template</title>
     <style>
-      :root { --bg: #f6f5f1; --card: #fff; --ink: #12223d; --sub: rgba(18, 34, 61, 0.66); --line: rgba(18, 34, 61, 0.12); --accent: #d9472f; }
-      @media (prefers-color-scheme: dark) { :root { --bg: #12161f; --card: #1c2230; --ink: #eef0f4; --sub: rgba(238, 240, 244, 0.66); --line: rgba(255, 255, 255, 0.12); --accent: #ff8a70; } }
-      body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+      :root { --bg: #f6f5f1; --card: #fff; --ink: #12223d; --sub: rgba(18, 34, 61, 0.68); --line: rgba(18, 34, 61, 0.14); --accent: #c93f28; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #12161f; --card: #1c2230; --ink: #eef0f4; --sub: rgba(238, 240, 244, 0.7); --line: rgba(255, 255, 255, 0.14); --accent: #ff8a70; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+      a { color: inherit; }
+      h1 { margin: 0; font-size: 22px; }
+      h1 a { text-decoration: none; }
+      button, select, input { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; }
+      button { cursor: pointer; }
+      button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      code { font: 14px/1.5 ui-monospace, Menlo, monospace; }
       main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
       h1 { font-size: 34px; margin: 0 0 8px; }
       p.lead { color: var(--sub); margin: 0 0 32px; }
@@ -16,16 +24,19 @@
       a.card b { font-size: 20px; color: var(--accent); }
       a.card span { display: block; color: var(--sub); margin-top: 4px; }
       code { background: var(--line); padding: 1px 6px; border-radius: 6px; }
+      .keys { margin-top: 32px; }
     </style>
   </head>
   <body>
     <main>
       <h1>Presentation Template</h1>
       <p class="lead">零依賴的網頁簡報模板：內容分段出現、圖表會動、任何裝置都能報告，還能存成 PDF。</p>
-      <a class="card" href="gallery.html"><b>版型範例 Gallery →</b><span>22 種常用版型：數據、圖表、流程、時間軸、比較表、圖片、團隊、Q&amp;A……</span></a>
-      <a class="card" href="starter.html"><b>空白起始檔 Starter →</b><span>新簡報從這裡開始：封面、一張內容頁、結尾。</span></a>
-      <a class="card" href="https://github.com/kaigiii/presentation-template/blob/main/AGENT_GUIDE.md"><b>AI agent 製作指南 →</b><span>給 agent 讀的規則：按鍵時機、內容規則、版型目錄、圖表座標算法。</span></a>
-      <p class="lead" style="margin-top: 32px">操作：<code>→</code> / 點右側 下一步・<code>←</code> / 點左側 上一步・<code>F</code> 全螢幕・<code>N</code> 講稿</p>
+      <a class="card" href="catalog.html"><b>版型池 →</b><span>265 種版型放在一起，用 74 種場合、內容形狀、項目數、有沒有照片篩選。</span></a>
+      <a class="card" href="styles.html"><b>調配外觀 →</b><span>30 組配色 × 18 組字體 × 8 種質感 × 10 種底紋，即時預覽；也有 30 組現成搭配。</span></a>
+      <a class="card" href="catalog.html#decks"><b>整份範例 →</b><span>6 份排好順序、寫好講稿的簡報。</span></a>
+      <a class="card" href="decks/starter.html"><b>空白起始檔 →</b><span>新簡報從這裡開始：封面、內容頁、圖表頁、結尾。</span></a>
+      <a class="card" href="https://github.com/kaigiii/presentation-template/blob/main/SKILL.md"><b>給 AI agent →</b><span>怎麼查版型、選外觀、組簡報、檢查。</span></a>
+      <p class="lead keys">操作：<code>→</code> / 點右側 下一步・<code>←</code> / 點左側 上一步・<code>F</code> 全螢幕・<code>N</code> 講稿・版型頁按 <code>T</code> 換配色</p>
     </main>
   </body>
 </html>

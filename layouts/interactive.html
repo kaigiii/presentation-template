@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：現場互動</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="poll" data-name="現場投票" data-fits="4"
+        data-tags="投票 舉手 調查"
+        data-use="先問觀眾、請大家舉手，再按一下揭曉調查結果。"
+        data-notes="請大家舉手……（按一下）調查結果是……">
+        <div class="kicker" data-b="0">Quick Poll</div>
+        <h2 data-b="0">你多常使用 AI 工具寫作業？</h2>
+        <div class="fill rows">
+          <div class="opt" data-b="0"><i class="meter" style="--v: 18%" data-b="1" data-fx="grow"></i><span class="key">A</span>幾乎每天<b data-b="1" data-at="0.4">18%</b></div>
+          <div class="opt top" data-b="0"><i class="meter" style="--v: 41%" data-b="1" data-fx="grow" data-at="0.12"></i><span class="key">B</span>每週 2–3 次<b data-b="1" data-at="0.52">41%</b></div>
+          <div class="opt" data-b="0"><i class="meter" style="--v: 29%" data-b="1" data-fx="grow" data-at="0.24"></i><span class="key">C</span>每月幾次<b data-b="1" data-at="0.64">29%</b></div>
+          <div class="opt" data-b="0"><i class="meter" style="--v: 12%" data-b="1" data-fx="grow" data-at="0.36"></i><span class="key">D</span>幾乎不用<b data-b="1" data-at="0.76">12%</b></div>
+        </div>
+        <div class="src" data-b="1">範例數據：n = 312，校內問卷，2026/10</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="quiz" data-name="隨堂測驗" data-fits="4"
+        data-tags="選擇題 測驗 答案"
+        data-use="問一題選擇題，讓觀眾想一下，再按一下揭曉正確答案（其他選項變淡、正解變綠）。"
+        data-notes="大家想想看……（按一下）答案是 A。（按一下）因為……">
+        <div class="kicker" data-b="0">Quiz</div>
+        <h2 data-b="0">哪一種情況會讓均衡價格下降、數量增加？</h2>
+        <i class="reveal-right" data-b="1"></i>
+        <div class="fill opts grid-2">
+          <div class="opt right" data-b="0"><span class="key">A</span>供給增加、需求不變</div>
+          <div class="opt" data-b="0"><span class="key">B</span>需求增加、供給不變</div>
+          <div class="opt" data-b="0"><span class="key">C</span>供給與需求同時減少</div>
+          <div class="opt" data-b="0"><span class="key">D</span>政府設定價格上限</div>
+        </div>
+        <div class="callout" data-b="2">解析：供給線右移，交點往右下移動 → 價格↓、數量↑。</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="break-timer" data-name="中場休息倒數"
+        data-tags="休息 倒數 計時"
+        data-use="工作坊或長報告的休息頁；進到這張就開始倒數（data-timer 秒數可改）。"
+        data-notes="">
+        <div class="page middle center">
+          <div class="kicker" data-b="0">Break</div>
+          <h2 data-b="0">休息一下，喝杯水</h2>
+          <div class="timer" data-timer="300" data-b="0" data-fx="zoom">05:00</div>
+          <p class="sub" data-b="0">14:00 準時回來繼續</p>
+        </div>
+      </section>
+
+      <section class="slide" data-layout="tabs" data-name="分頁切換" data-fits="3"
+        data-tags="分頁 角度 切換"
+        data-use="同一頁放三個角度（學生／老師／學校），現場點分頁切換；點分頁不會換頁。用滑鼠點分頁，按鍵照常換頁。"
+        data-notes="對學生來說……（點老師）對老師來說……">
+        <div class="kicker" data-b="0">For Everyone</div>
+        <h2 data-b="0">三種角色，各取所需（點上方分頁切換）</h2>
+        <div class="fill tabs" data-b="0">
+          <div class="tab-bar"><button class="active">學生</button><button>老師</button><button>學校</button></div>
+          <div class="tab-panel active">
+            <i data-icon="users" class="ic xl"></i>
+            <div>
+              <h3>依程度個人化的關卡</h3>
+              <ul class="checks">
+                <li>三分鐘診斷問卷</li>
+                <li>答錯立刻補救</li>
+                <li>好友即時對戰</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tab-panel">
+            <i data-icon="edu" class="ic xl"></i>
+            <div>
+              <h3>備課時間省 90%</h3>
+              <ul class="checks">
+                <li>上傳講義自動出題</li>
+                <li>魔法棒逐題微調</li>
+                <li>全班學習報告</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tab-panel">
+            <i data-icon="home" class="ic xl"></i>
+            <div>
+              <h3>看見每一班的學習狀況</h3>
+              <ul class="checks">
+                <li>校務後台</li>
+                <li>跨班比較</li>
+                <li>教師研習支援</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="spinner-wheel" data-name="轉盤抽人"
+        data-tags="抽籤 點名 隨機"
+        data-use="課堂互動：點轉盤隨機抽一位回答問題或分組；名單寫在 data-items。點轉盤開始轉，按鍵照常換頁。"
+        data-notes="我們來抽一位同學……（點轉盤）">
+        <div class="kicker" data-b="0">Lucky Draw</div>
+        <h2 data-b="0">抽一位同學回答：你覺得 AI 會取代老師嗎？</h2>
+        <div class="fill split even">
+          <div class="wheel" data-items="王小明,陳小華,林大同,張美玲,李志豪,黃怡君,吳家豪,蔡佩珊" data-out="draw-result" data-b="0" data-fx="zoom"></div>
+          <div class="middle">
+            <div class="kicker" data-b="0">這次抽到</div>
+            <div id="draw-result" class="big md" data-b="0">？</div>
+            <p class="sub" data-b="0">點左邊的轉盤開始。名單改 <code>data-items</code>，用逗號分隔。</p>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="scoreboard" data-name="計分板" data-fits="3"
+        data-tags="分組 搶答 遊戲"
+        data-use="分組搶答、遊戲化活動；點 ＋／− 加減分，不會換頁。點按鈕加減分，按鍵照常換頁。"
+        data-notes="第一題……">
+        <div class="kicker" data-b="0">Score</div>
+        <h2 data-b="0">分組搶答：答對一題加一分</h2>
+        <div class="fill grid-3">
+          <div class="card topped middle center c1" data-b="0" data-fx="up">
+            <h3>紅隊</h3>
+            <div class="score"><button data-d="-1">−</button><b>0</b><button data-d="1">+</button></div>
+          </div>
+          <div class="card topped middle center c4" data-b="0" data-fx="up" data-at="0.1">
+            <h3>藍隊</h3>
+            <div class="score"><button data-d="-1">−</button><b>0</b><button data-d="1">+</button></div>
+          </div>
+          <div class="card topped middle center c2" data-b="0" data-fx="up" data-at="0.2">
+            <h3>綠隊</h3>
+            <div class="score"><button data-d="-1">−</button><b>0</b><button data-d="1">+</button></div>
+          </div>
+        </div>
+        <p class="sub center below" data-b="0">隊伍數量、名稱、顏色都可以直接改。重新整理頁面會歸零。</p>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="typewriter" data-name="逐字打出" data-fits="1-2"
+        data-tags="打字 懸念 提示詞"
+        data-use="一句關鍵的話一個字一個字打出來，製造懸念；data-type 是每個字的毫秒數。"
+        data-notes="我們試著對 AI 說……（按一下）……（按一下）它的回答是……">
+        <div class="page middle prompt">
+          <div class="kicker" data-b="0">Prompt</div>
+          <p class="card" data-b="1" data-fx="fade"><span data-type="70">幫我出五題國二的一次函數，要用手搖飲料店當情境。</span></p>
+          <div class="row" data-b="2" data-fx="fade"><i data-icon="bolt" class="ic"></i><p class="sub"><span data-type="35">第 1 題：一杯珍奶 55 元，外送費固定 30 元。買 x 杯的總價 y 是多少？</span></p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="flip-cards" data-name="翻牌揭曉" data-fits="3"
+        data-tags="猜 揭曉 翻牌"
+        data-use="先讓觀眾猜，再一張一張翻開答案；底下是編號卡。"
+        data-notes="大家先猜猜……（按一下）（按一下）（按一下）">
+        <div class="kicker" data-b="0">Reveal</div>
+        <h2 data-b="0">關於 AI 教學，三張牌</h2>
+        <div class="fill grid-3">
+          <div class="overlay">
+            <div class="ph card-back" data-b="0">1</div>
+            <div class="card topped middle center opaque c4" data-b="1" data-fx="flip"><span class="kicker">迷思</span><h3>AI 會取代老師</h3></div>
+          </div>
+          <div class="overlay">
+            <div class="ph card-back" data-b="0">2</div>
+            <div class="card topped middle center opaque c2" data-b="2" data-fx="flip"><span class="kicker">事實</span><h3>AI 取代的是重複的工作</h3></div>
+          </div>
+          <div class="overlay">
+            <div class="ph card-back" data-b="0">3</div>
+            <div class="card topped middle center opaque c1" data-b="3" data-fx="flip"><span class="kicker">所以</span><h3>老師有更多時間陪學生</h3></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="fill-blanks" data-name="填空練習" data-fits="3-5"
+        data-tags="填空 克漏字 練習 測驗 複習 cloze"
+        data-use="句子先留空格，學生回答後按一下出答案。"
+        data-notes="第一題誰要回答？……（按一下）">
+        <div class="kicker" data-b="0">Fill in the Blanks</div>
+        <h2 data-b="0">把這四句話填完整</h2>
+        <ol class="fill cloze">
+          <li>植物用<b class="blank"><i data-b="1" data-fx="pop">葉綠素</i></b>吸收陽光。</li>
+          <li>光合作用會產生葡萄糖和<b class="blank"><i data-b="2" data-fx="pop">氧氣</i></b>。</li>
+          <li>水從根部經過<b class="blank"><i data-b="3" data-fx="pop">木質部</i></b>送到葉子。</li>
+          <li>氣體從葉子背面的<b class="blank"><i data-b="4" data-fx="pop">氣孔</i></b>進出。</li>
+        </ol>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="matching" data-name="連連看" data-fits="3-5"
+        data-tags="配對 連線 練習 測驗 遊戲 matching"
+        data-use="左右兩排配對：先讓學生說，再一條一條連起來。"
+        data-notes="誰知道第一個要連到哪裡？（按一下）">
+        <div class="kicker" data-b="0">Matching</div>
+        <h2 data-b="0">這些發明是哪個國家的？</h2>
+        <figure class="fill" data-chart="match">
+          <script type="application/json">
+            {"left": ["造紙術", "電話", "高速鐵路", "望遠鏡"], "right": ["日本", "荷蘭", "中國", "美國"], "pairs": [[1, 3], [2, 4], [3, 1], [4, 2]], "step": true}
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="true-false" data-name="是非題" data-fits="3-5"
+        data-tags="是非 對錯 測驗 判斷 暖身"
+        data-use="幾句話讓大家舉手判斷對或錯，再一題一題公布。"
+        data-notes="覺得對的舉手……（按一下）答案是……">
+        <div class="kicker" data-b="0">True or False</div>
+        <h2 data-b="0">這四句話，哪些是對的？</h2>
+        <div class="fill rows">
+          <div class="card item"><span class="num">1</span><div><b>閃電不會打在同一個地方兩次</b><span class="sub" data-b="1" data-fx="fade">高樓每年會被打中好幾次</span></div><span class="verdict tone bad" data-b="1" data-fx="pop">✕</span></div>
+          <div class="card item"><span class="num">2</span><div><b>章魚有三顆心臟</b><span class="sub" data-b="2" data-fx="fade">兩顆送血到鰓，一顆送到全身</span></div><span class="verdict tone good" data-b="2" data-fx="pop">○</span></div>
+          <div class="card item"><span class="num">3</span><div><b>長城從月球上看得到</b><span class="sub" data-b="3" data-fx="fade">太細了，肉眼看不到</span></div><span class="verdict tone bad" data-b="3" data-fx="pop">✕</span></div>
+          <div class="card item"><span class="num">4</span><div><b>蜂蜜放很久也不會壞</b><span class="sub" data-b="4" data-fx="fade">糖分高、水分少，細菌無法生長</span></div><span class="verdict tone good" data-b="4" data-fx="pop">○</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="sorting" data-name="分類練習" data-fits="3"
+        data-tags="分類 歸納 整理 練習 教學"
+        data-use="把項目放進幾個籃子：先問大家該放哪裡，再一欄一欄公布。"
+        data-notes="這些東西怎麼分？……（按一下）">
+        <div class="kicker" data-b="0">Sorting</div>
+        <h2 data-b="0">垃圾丟哪裡？分成三類</h2>
+        <div class="fill grid-3">
+          <div class="bucket c4" data-b="0" data-fx="up"><h3>資源回收</h3><span data-b="1" data-fx="pop" data-at="0.0">寶特瓶</span><span data-b="1" data-fx="pop" data-at="0.2">鋁罐</span><span data-b="1" data-fx="pop" data-at="0.4">紙箱</span><span data-b="1" data-fx="pop" data-at="0.6">玻璃瓶</span></div>
+          <div class="bucket c2" data-b="0" data-fx="up"><h3>廚餘</h3><span data-b="2" data-fx="pop" data-at="0.0">果皮</span><span data-b="2" data-fx="pop" data-at="0.2">剩飯</span><span data-b="2" data-fx="pop" data-at="0.4">茶葉渣</span><span data-b="2" data-fx="pop" data-at="0.6">蛋殼</span></div>
+          <div class="bucket c1" data-b="0" data-fx="up"><h3>一般垃圾</h3><span data-b="3" data-fx="pop" data-at="0.0">衛生紙</span><span data-b="3" data-fx="pop" data-at="0.2">吸管</span><span data-b="3" data-fx="pop" data-at="0.4">沾油紙盒</span><span data-b="3" data-fx="pop" data-at="0.6">陶瓷碎片</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="group-discussion" data-name="分組討論" data-fits="3"
+        data-tags="討論 小組 活動 分組 思考 時間"
+        data-use="一個開放的問題，加上三個階段各做幾分鐘；右邊倒數計時。"
+        data-notes="先自己想兩分鐘……">
+        <div class="page split wide-left mid">
+          <div class="stack">
+            <div class="kicker" data-b="0">Discuss</div>
+            <h1 class="h-lg" data-b="0">如果學校不再考試，<br />要怎麼知道學會了？</h1>
+            <div class="rows below">
+              <div class="item c4" data-b="0" data-fx="left"><span class="num">1</span><div><b>自己想</b><span class="sub">寫下一個想法・2 分鐘</span></div></div>
+              <div class="item c2" data-b="0" data-fx="left"><span class="num">2</span><div><b>兩人一組交換</b><span class="sub">找出一個不同的地方・3 分鐘</span></div></div>
+              <div class="item c1" data-b="0" data-fx="left"><span class="num">3</span><div><b>全班分享</b><span class="sub">每組 30 秒・5 分鐘</span></div></div>
+            </div>
+          </div>
+          <div class="card center" data-b="0"><p class="sub">剩下時間</p><div class="timer sm" data-timer="600">10:00</div></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="quiz-board" data-name="搶答題板" data-fits="12"
+        data-tags="搶答 遊戲 競賽 尾牙 團康 問答 jeopardy"
+        data-use="四類題目、三種分數：點一格打開題目，再點一下變成已用過。搭配計分板（scoreboard）。用滑鼠點，按鍵照常換頁。"
+        data-notes="哪一組先選？">
+        <div class="kicker" data-b="0">Quiz Board</div>
+        <h2 data-b="0">選一格，答對就得分</h2>
+        <div class="fill board grid-4">
+          <b data-b="0">地理</b>
+          <b data-b="0">科學</b>
+          <b data-b="0">歷史</b>
+          <b data-b="0">生活</b>
+          <button type="button" data-b="0" data-fx="pop" data-q="台灣最高的山？">100</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="水的化學式？">100</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="長城是用來做什麼的？">100</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="發燒是幾度以上？">100</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="世界最長的河？">200</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="離太陽最近的行星？">200</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="活字印刷是誰發明的？">200</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="一天有幾秒？">200</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="哪一國橫跨最多時區？">300</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="光一秒走多遠？">300</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="柏林圍牆哪一年倒塌？">300</button>
+          <button type="button" data-b="0" data-fx="pop" data-q="打破玻璃要先做什麼？">300</button>
+        </div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

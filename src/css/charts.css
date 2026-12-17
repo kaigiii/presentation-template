@@ -1,0 +1,712 @@
+/* =====================================================================
+   CHARTS — <figure data-chart="…">，圖由 src/js/charts-*.js 依數據產生
+   ===================================================================== */
+[data-chart] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+.chart {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  color: var(--ink);
+  overflow: visible;
+}
+.chart-error {
+  margin: auto;
+  padding: 30px;
+  border: 4px dashed var(--bad);
+  color: var(--bad);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* ---------- 座標軸與文字 ---------- */
+.chart text {
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 700;
+  fill: currentColor;
+}
+.chart .ytick,
+.chart .end {
+  text-anchor: end;
+}
+.chart .ytick {
+  font-size: 26px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.chart .xtick,
+.chart .vlabel,
+.chart .middle,
+.chart .wire-label,
+.chart .rank-no,
+.chart .on-slice,
+.chart .on-fill-text {
+  text-anchor: middle;
+}
+.chart .axis-title {
+  font-size: 26px;
+  font-weight: 800;
+}
+.chart .vlabel,
+.chart .lab-end,
+.chart .large {
+  font-size: 34px;
+  font-weight: 800;
+}
+.chart .note {
+  font-weight: 800;
+}
+.chart .small {
+  font-size: 24px;
+  opacity: 0.75;
+}
+.chart .solid {
+  font-weight: 800;
+  opacity: 1;
+}
+.chart .faint {
+  opacity: 0.6;
+}
+.chart .em-fill {
+  fill: var(--accent);
+}
+.chart .grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.chart .grid.bold {
+  stroke-width: 4;
+}
+.chart .axis {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+.chart .arrowhead {
+  fill: currentColor;
+}
+.chart .panel {
+  fill: var(--node-bg, var(--paper));
+  stroke: var(--line);
+  stroke-width: 2;
+  rx: var(--radius);
+}
+
+/* ---------- 線、面、點 ---------- */
+.chart .line {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart .line.thin {
+  stroke-width: 5;
+}
+.chart .area {
+  --o: 0.22;
+  opacity: 0.22;
+}
+.chart .area[data-b]:not(.on) {
+  opacity: 0;
+}
+.chart .pt {
+  stroke: var(--paper);
+  stroke-width: 4;
+}
+.chart .dash {
+  fill: none;
+  stroke: var(--c, currentColor);
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+}
+.chart .whisker,
+.chart .stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.chart .band {
+  fill: currentColor;
+  opacity: 0.06;
+}
+.chart .guide circle,
+.chart .guide text {
+  fill: var(--c);
+}
+.chart .set {
+  fill: var(--c);
+  fill-opacity: 0.28;
+  stroke: var(--c);
+  stroke-width: 5;
+}
+.chart .boxplot {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 4;
+}
+.chart .boxplot rect {
+  fill: var(--c);
+  fill-opacity: 0.22;
+}
+.chart .boxplot .median {
+  stroke-width: 7;
+}
+.chart .link {
+  stroke: var(--muted);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.chart .flow {
+  fill: none;
+}
+
+/* ---------- 圓形 ---------- */
+.chart .slice {
+  stroke: var(--bg);
+  stroke-width: 6;
+}
+.card .chart .slice {
+  stroke: var(--paper);
+}
+.chart .on-slice {
+  font-size: 40px;
+  font-weight: 900;
+}
+.chart .on-fill-text {
+  font-weight: 900;
+  fill: #fff;
+  fill: oklch(from var(--fill) clamp(0.2, (0.68 - l) * 1000, 1) 0 0);
+}
+.chart .donut-num {
+  font-size: 110px;
+  font-weight: 900;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.chart .ring,
+.chart .ring-track {
+  fill: none;
+  stroke-linecap: round;
+}
+.chart .ring-track {
+  stroke: var(--line);
+  stroke-linecap: butt;
+}
+.chart .ring.flat {
+  stroke-linecap: butt;
+}
+.pie {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 90px;
+}
+.pie > div:first-child {
+  flex: none;
+}
+.pie-keys b {
+  width: 110px;
+}
+
+/* ---------- 斜率、排名 ---------- */
+.chart .slope,
+.chart .rank {
+  --c: var(--muted);
+}
+.chart .slope.strong,
+.chart .rank.strong {
+  --c: var(--accent);
+}
+.chart .slope path,
+.chart .rank path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.chart .slope.strong path {
+  stroke-width: 8;
+}
+.chart .rank.strong path {
+  stroke-width: 12;
+}
+.chart .slope circle,
+.chart .rank circle {
+  fill: var(--c);
+}
+.chart .rank .rank-no {
+  font-size: 26px;
+  font-weight: 900;
+  fill: var(--on-muted);
+}
+.chart .rank.strong .rank-no {
+  fill: var(--on-accent);
+}
+
+/* ---------- 圖例 ---------- */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  height: 50px;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 700;
+}
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.keys i {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+  font-size: 38px;
+}
+.legend i {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--c, var(--accent));
+}
+.legend i.none {
+  background: var(--line);
+}
+.scale-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0;
+  font-size: 26px;
+  color: var(--sub);
+}
+.scale-legend i {
+  width: 56px;
+  height: 26px;
+  border-radius: 6px;
+}
+.scale-legend i + span + i {
+  margin-left: 14px;
+}
+
+/* ---------- 橫條 ---------- */
+.hbars {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 16px;
+}
+.hbar {
+  display: grid;
+  grid-template-columns: 260px 1fr 170px;
+  align-items: center;
+  gap: 28px;
+  font-size: 34px;
+  font-weight: 700;
+}
+.hbar .t {
+  height: 52px;
+  border-radius: 10px;
+  background: var(--line);
+  overflow: hidden;
+}
+.hbar .f {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--muted);
+}
+.hbar .val {
+  text-align: right;
+  white-space: nowrap;
+}
+.hbar.solid .f,
+.hbar.hl .f {
+  background: var(--accent);
+}
+.hbar.hl {
+  color: var(--accent);
+}
+.hbar.multi {
+  grid-template-columns: 260px 1fr;
+}
+.hbar .pair {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 6px 0;
+  font-size: 28px;
+}
+.hbar .pair i {
+  height: 34px;
+  border-radius: 8px;
+}
+.bullet-row {
+  --c: var(--bad);
+  display: grid;
+  grid-template-columns: 300px 1fr 220px;
+  align-items: center;
+  gap: 30px;
+  font-size: 36px;
+}
+.bullet-row.good {
+  --c: var(--good);
+}
+.bullet-row .v {
+  color: var(--c);
+}
+.bullet-row small {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.bullet {
+  --band: color-mix(in srgb, var(--muted) 40%, transparent);
+  position: relative;
+  height: 70px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--band) 0 60%, transparent 60%), linear-gradient(90deg, color-mix(in srgb, var(--muted) 25%, transparent) 0 85%, color-mix(in srgb, var(--muted) 12%, transparent) 85%);
+}
+.bullet span {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--c);
+}
+.bullet i {
+  position: absolute;
+  top: 6px;
+  width: 8px;
+  height: 58px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.bullet-key {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  font-size: 26px;
+  color: var(--sub);
+}
+
+/* ---------- 百分比長條 ---------- */
+.share {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 24px;
+}
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 36px;
+}
+.share-row > b {
+  flex: none;
+  width: 340px;
+}
+.stack100 {
+  display: flex;
+  flex: 1;
+  height: 84px;
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 30px;
+  font-weight: 800;
+}
+.stack100 > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.share-row:only-child .stack100 {
+  height: 140px;
+  font-size: 40px;
+}
+
+/* ---------- 色塊：矩形樹圖、熱力、方格地圖、漏斗 ---------- */
+.canvas,
+.diagram,
+.tilemap {
+  position: relative;
+}
+.tile {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 22px 26px;
+  border-radius: calc(var(--radius) * 0.7);
+  font-size: 34px;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.tile b,
+.tile span {
+  display: block;
+}
+.tile.big-tile {
+  font-size: 56px;
+}
+.tile.big-tile b {
+  font-size: 44px;
+}
+.tile.small-tile {
+  padding: 12px 16px;
+  font-size: 26px;
+}
+.heat {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+  font-size: 26px;
+  color: var(--sub);
+}
+.heat > span {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 34px;
+  font-weight: 800;
+}
+.heat > b {
+  align-self: center;
+  padding-right: 18px;
+  white-space: nowrap;
+}
+.heat > b.center {
+  padding: 0;
+  text-align: center;
+}
+.tilemap > span {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.tilemap small {
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.map {
+  display: flex;
+}
+.chart .county {
+  stroke: var(--bg);
+  stroke-width: 2.5;
+}
+.chart .inset {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+.funnel-row,
+.pyramid-row {
+  display: grid;
+  align-items: center;
+  gap: 60px;
+  font-size: 40px;
+  font-weight: 800;
+}
+.funnel-row > b,
+.pyramid-row > b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(100% - 12px);
+  font-size: 44px;
+  font-weight: 900;
+}
+.funnel-row .sub {
+  font-size: 30px;
+  font-weight: 500;
+}
+.pyramid-row .sub {
+  font-size: 36px;
+  font-weight: 500;
+}
+.funnel-row .sub {
+  margin-left: 24px;
+}
+
+/* ---------- 表格裡的長條 ---------- */
+.ib {
+  display: block;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+/* ---------- 圖表旁邊的文字與卡片 ---------- */
+.slide > [data-chart].short {
+  height: 240px;
+}
+.ring-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+.ring-card [data-chart] {
+  flex: 1;
+  width: 100%;
+}
+.ring-card h3 {
+  font-size: 40px;
+}
+.tile-kpi {
+  display: grid;
+  grid-template: auto 1fr / auto 1fr;
+  align-items: end;
+  column-gap: 40px;
+}
+.tile-kpi .k,
+.tile-kpi .d {
+  align-self: start;
+  margin: 0;
+  font-weight: 800;
+}
+.tile-kpi .d {
+  justify-self: end;
+}
+.tile-kpi .v {
+  font-size: 92px;
+  white-space: nowrap;
+}
+.tile-kpi [data-chart] {
+  height: 100px;
+}
+.small-multiple {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 30px;
+}
+.small-multiple h3 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 34px;
+}
+.small-multiple [data-chart] {
+  flex: 1;
+}
+.ring-note b,
+.ring-note span {
+  display: block;
+}
+.ring-note b {
+  font-size: 38px;
+}
+.mark-key {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 26px;
+  color: var(--sub);
+}
+.mark-key span:not(:first-child) {
+  margin-left: 26px;
+}
+
+/* ---------- 世界地圖、虛線預測、月曆 ---------- */
+.chart .land {
+  fill: color-mix(in srgb, var(--ink) 14%, var(--bg));
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+.chart .route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.chart .pin-name {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 8px;
+}
+.chart .dashes {
+  stroke-dasharray: 18 14;
+}
+.month {
+  display: flex;
+  flex-direction: column;
+}
+.month-head,
+.month-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.month-head {
+  padding-bottom: 12px;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--sub);
+}
+.month-week {
+  flex: 1;
+  grid-template-rows: 44px;
+  grid-auto-rows: 40px;
+  gap: 4px 0;
+  min-height: 0;
+  border-top: 2px solid var(--line);
+}
+.month-week > i {
+  padding: 4px 14px;
+  border-left: 2px solid var(--line);
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 700;
+}
+.month-week > i:first-child {
+  border-left: 0;
+}
+.month-week > i.out {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.month-week > b {
+  z-index: 1;
+  margin: 0 8px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 25px;
+  line-height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

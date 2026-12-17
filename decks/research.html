@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>研究發表：睡眠時數與大學生學業表現</title>
+    <meta name="description" content="研究報告／口試：動機 → 假設 → 方法 → 結果 → 討論 → 限制" />
+    <link rel="stylesheet" href="../engine/deck.css" />
+    <style>
+      /* 這份範本自己的風格；想回到主題預設，刪掉整段 style 即可 */
+
+      /* 學術：直角、細線、圖表編號、頁首短標題，不用陰影 */
+      body[data-theme] { --radius: 0px; }
+      .card { box-shadow: none; }
+      h2 { font-size: 56px; }
+      .run { position: absolute; top: 26px; right: 120px; left: 120px; display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 22px; color: var(--sub); }
+      .cap { margin-top: 24px; font-size: 28px; color: var(--sub); }
+      .cap b { margin-right: 14px; color: var(--ink); }
+      table.stats { width: 100%; margin-top: 20px; font-size: 34px; }
+      table.stats :is(th, td):nth-child(2) { text-align: left; }
+
+      /* 封面與結尾 */
+      .line { width: 100%; height: 3px; background: var(--ink); }
+      .subject { font-size: 46px; }
+      .about { width: 100%; }
+      .about div { font-size: 40px; font-weight: 800; }
+      .about small { display: block; margin-bottom: 8px; font-size: 26px; color: var(--accent); }
+
+      /* 已知、缺口、本研究 */
+      .known { display: grid; grid-template-columns: 250px 1fr auto; align-items: center; gap: 50px; padding: 0 40px 0 0; }
+      .known > b { display: grid; place-items: center; height: 100%; background: var(--c, var(--muted)); color: var(--on, var(--on-muted)); font-size: 42px; }
+      .known small { font-size: 25px; color: var(--sub); }
+      .known .sub { margin-top: 8px; font-size: 32px; }
+
+      .side-note h3 { font-size: 42px; white-space: nowrap; }
+      .card.side-note { padding: 30px 36px; border-left: 8px solid var(--accent); }
+      .forty { padding-right: 60px; border-right: 2px solid var(--line); }
+      .talk > div { display: flex; flex-direction: column; justify-content: center; border-color: var(--ink); }
+      .future { grid-template-rows: auto; }
+      .future > .item { border-top: 2px solid var(--line); }
+    </style>
+  </head>
+  <body data-theme="cream" data-font="serif" data-look="soft" data-bg="none">
+    <!-- 整份範本：研究發表／論文口試（約 15 分鐘）：動機 → 假設 → 方法 → 結果 → 討論
+         用法：複製這個檔案（留在 decks/ 裡，或搬到上一層並把 ../ 路徑改掉），再換成你的內容。
+         內容、數據、人名都是虛構的示意。講稿在每張的 data-notes，按 N 顯示。 -->
+    <div id="stage">
+      <section class="slide" data-notes="各位老師好，我今天報告的題目是「睡得越少，成績越差嗎」。">
+        <div class="page middle">
+          <p class="sub" data-b="0">大學生學習研究 ・ 期末研究發表 ・ 2026 年 12 月</p>
+          <h1 class="h-xl" data-b="0">睡得越少，成績越差嗎？</h1>
+          <p class="subject" data-b="0" data-at="0.2">睡前手機使用、睡眠時數與大學生學業表現之關係</p>
+          <div class="line" data-b="0" data-fx="wipe" data-at="0.3"></div>
+          <div class="grid-4 about">
+            <div data-b="0" data-at="0.5"><small>研究者</small>林大同</div>
+            <div data-b="0" data-at="0.6"><small>指導教授</small>陳教授</div>
+            <div data-b="0" data-at="0.7"><small>樣本</small>大學生 214 人</div>
+            <div data-b="0" data-at="0.8"><small>期間</small>一學期（16 週）</div>
+          </div>
+        </div>
+        <div class="src" data-b="0">本範本的數據為虛構示意</div>
+      </section>
+      <section class="slide" data-notes="（按一下）過去研究已經知道睡眠和成績有關。（按一下）但很少有人把睡前手機放進同一個模型。（按一下）所以本研究把三者放在一起看。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>1 研究背景</span></div>
+        <div class="kicker" data-b="0">研究背景</div>
+        <h2 data-b="0">我們知道睡眠重要，但不清楚手機扮演什麼角色</h2>
+        <div class="fill rows">
+          <div class="card known " data-b="1" data-fx="left"><b>已知</b><div><h3>睡眠與成績有關</h3><p class="sub">睡眠較長、較規律的學生，成績通常較好</p></div><small>Curcio 等，2006；Okano 等，2019</small></div>
+          <div class="card known c1" data-b="2" data-fx="left"><b>缺口</b><div><h3>很少同時看「為什麼睡得少」</h3><p class="sub">睡前使用手機與睡眠有關，但較少和成績放在同一個模型</p></div><small>Exelmans 與 Van den Bulck，2016</small></div>
+          <div class="card known c2" data-b="3" data-fx="left"><b>本研究</b><div><h3>把手機、睡眠、成績放在一起</h3><p class="sub">追蹤一學期，檢驗睡眠是否為中介變項</p></div><small></small></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="這是研究架構。（按一下）H1：睡眠時數和成績正相關。（按一下）H2：睡前手機和睡眠負相關。（按一下）H3：手機透過睡眠，間接和成績有關。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>2 研究假設</span></div>
+        <div class="kicker" data-b="0">研究假設</div>
+        <h2 data-b="0">睡眠可能是手機影響成績的中間環節</h2>
+        <figure class="fill" data-chart="graph">
+          <script type="application/json">
+            {
+              "nodes": {
+                "mid": {"text": "睡眠時數", "sub": "手環記錄，16 週平均", "kicker": "中介變項", "at": [2, 1]},
+                "from": {"text": "睡前手機使用", "sub": "睡前一小時內的分鐘數", "kicker": "自變項", "at": [1, 2]},
+                "to": {"text": "學期成績", "sub": "GPA（0–4.3）", "kicker": "依變項", "at": [3, 2], "tone": "strong"}
+              },
+              "links": [
+                ["from", "mid", {"text": "H2　負相關", "beat": 2, "hot": true}],
+                ["mid", "to", {"text": "H1　正相關", "beat": 1, "hot": true}],
+                ["from", "to", {"text": "H3　透過睡眠的間接效果", "beat": 3, "hot": true, "dash": true}]
+              ]
+            }
+          </script>
+        </figure>
+        <p class="cap" data-b="0"><b>圖 1</b>研究架構與三個假設</p>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）我們用手環和手機的系統紀錄，連續蒐集 16 週，期中訪談 20 位同學，最後取得學期成績。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>3 研究方法</span></div>
+        <div class="kicker" data-b="0">研究方法</div>
+        <h2 data-b="0">連續 16 週客觀記錄，而不是只問一次問卷</h2>
+        <figure class="fill" data-chart="gantt">
+          <script type="application/json">
+            {
+              "labels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+              "tasks": [
+                ["招募與前測", 1, 2, "muted", "214 人"],
+                ["手環睡眠紀錄", 1, 16, "accent", "每日自動上傳"],
+                ["手機使用紀錄", 1, 16, "accent-4", "睡前一小時，系統紀錄"],
+                ["期中訪談", 8, 2, "accent-3", "20 人"],
+                ["取得學期成績", 16, 1, "accent-2", ""]
+              ],
+              "beat": 1
+            }
+          </script>
+        </figure>
+        <p class="cap" data-b="0"><b>圖 2</b>資料蒐集時程（週次）。分析：Pearson 相關、單因子變異數分析、中介分析（bootstrap 5,000 次）</p>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="受試者共 214 位，平均每天睡 6.4 小時，睡前一小時平均用手機 41 分鐘。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>3 研究方法</span></div>
+        <div class="kicker" data-b="0">研究對象</div>
+        <h2 data-b="0">214 位大學生，平均每天睡 6.4 小時</h2>
+        <p class="cap" data-b="0"><b>表 1</b>樣本描述（N = 214）</p>
+        <table class="stats" data-b="0">
+          <thead>
+            <tr><th>變項</th><th>類別</th><th>人數／平均</th><th>百分比／標準差</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>性別</td><td>男／女</td><td>98／116</td><td>45.8%／54.2%</td></tr>
+            <tr><td>年級</td><td>大一／大二／大三／大四</td><td>61／55／52／46</td><td>28.5%／25.7%／24.3%／21.5%</td></tr>
+            <tr><td>睡眠時數（小時）</td><td>平均（標準差）</td><td>6.4</td><td>(1.1)</td></tr>
+            <tr><td>睡前手機（分鐘）</td><td>平均（標準差）</td><td>41</td><td>(14)</td></tr>
+            <tr><td>學期 GPA</td><td>平均（標準差）</td><td>3.21</td><td>(0.52)</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-b="0">虛構示意數據</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）少於五小時和五到六小時這兩組，GPA 明顯較低。（按一下）七到八小時最高，再往上就持平了。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>4 研究結果</span></div>
+        <div class="kicker" data-b="0">研究結果</div>
+        <h2 data-b="0">睡不到 6 小時的學生，GPA 明顯較低</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="columns">
+            <script type="application/json">
+              {
+                "labels": ["少於 5\nn = 18", "5–6\nn = 52", "6–7\nn = 78", "7–8\nn = 49", "8 以上\nn = 17"],
+                "series": [{"values": [2.71, 3.02, 3.3, 3.41, 3.33], "error": [0.23, 0.14, 0.11, 0.14, 0.24], "beat": 1}],
+                "dots": true,
+                "min": 2.2,
+                "max": 3.7,
+                "ticks": [2.4, 2.8, 3.2, 3.6],
+                "highlight": ["少於 5\nn = 18", "5–6\nn = 52"],
+                "rest": "ink"
+              }
+            </script>
+          </figure>
+          <div class="card side-note middle" data-b="2" data-fx="fade">
+            <h3>7–8 小時組最高<br />8 小時以上持平</h3>
+            <p class="sub">少於 6 小時的兩組，信賴區間都低於 7–8 小時組，沒有重疊。</p>
+            <p class="sub"><i>r</i> = .34，<i>p</i> &lt; .001</p>
+          </div>
+        </div>
+        <p class="cap" data-b="0"><b>圖 3</b>各睡眠時數組（小時）的平均 GPA；誤差線為 95% 信賴區間，縱軸從 2.2 開始</p>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）睡前手機用得越久，睡得越少。（按一下）睡得越多，成績越好。（按一下）總效果負點二八裡，有負點一一是透過睡眠，大約四成。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>4 研究結果</span></div>
+        <div class="kicker" data-b="0">研究結果</div>
+        <h2 data-b="0">手機和成績的關聯，約四成可由睡眠解釋</h2>
+        <figure class="fill" data-chart="graph">
+          <script type="application/json">
+            {
+              "nodes": {
+                "mid": {"text": "睡眠時數", "sub": "手環記錄，16 週平均", "kicker": "中介變項", "at": [2, 1]},
+                "from": {"text": "睡前手機使用", "sub": "睡前一小時內的分鐘數", "kicker": "自變項", "at": [1, 2]},
+                "to": {"text": "學期成績", "sub": "GPA（0–4.3）", "kicker": "依變項", "at": [3, 2], "tone": "strong"}
+              },
+              "links": [
+                ["from", "mid", {"text": "−.41***", "beat": 1, "hot": true}],
+                ["mid", "to", {"text": ".27***", "beat": 2, "hot": true}],
+                ["from", "to", {"text": "直接 −.17*　間接 −.11", "beat": 3, "hot": true, "dash": true}]
+              ]
+            }
+          </script>
+        </figure>
+        <p class="cap" data-b="0"><b>圖 4</b>中介分析結果（標準化係數）。總效果 −.28；間接效果 −.11，95% CI [−.18, −.05]。* p &lt; .05　*** p &lt; .001</p>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="整理一下。（按一下）H1 支持。（按一下）H2 支持。（按一下）H3 支持，而且是部分中介。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>4 研究結果</span></div>
+        <div class="kicker" data-b="0">研究結果</div>
+        <h2 data-b="0">三個假設都獲得支持</h2>
+        <div class="fill rows">
+          <div class="card hyp" data-b="1" data-fx="left"><span class="id">H1</span><div><b>睡眠時數與成績正相關</b><span class="sub"><i>r</i> = .34, <i>p</i> &lt; .001</span></div><span class="tag ok">支持</span></div>
+          <div class="card hyp" data-b="2" data-fx="left"><span class="id">H2</span><div><b>睡前手機與睡眠時數負相關</b><span class="sub"><i>r</i> = −.41, <i>p</i> &lt; .001</span></div><span class="tag ok">支持</span></div>
+          <div class="card hyp" data-b="3" data-fx="left"><span class="id">H3</span><div><b>睡眠為部分中介</b><span class="sub">間接效果 −.11, 95% CI [−.18, −.05]</span></div><span class="tag ok">支持</span></div>
+        </div>
+        <div class="src" data-b="0">虛構示意數據</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="睡前一小時，平均有 41 分鐘在看手機。（按一下）這和過去研究方向一致。（按一下）本研究補充的是，睡眠只解釋了一部分。（按一下）實務上，可以先從睡前習慣著手。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>5 討論</span></div>
+        <div class="kicker" data-b="0">討論</div>
+        <h2 data-b="0">與其勸學生早點睡，不如先看睡前一小時</h2>
+        <div class="fill split">
+          <div class="middle forty" data-b="0" data-fx="fade"><span class="disp-num xl">41</span><h3>分鐘</h3><p class="sub">睡前一小時裡，<br />平均有三分之二的時間在看手機</p></div>
+          <div class="rows lined talk">
+            <div data-b="1" data-fx="left"><h3>與過去研究一致</h3><p class="sub">睡眠時數與成績的正相關，方向和 Okano 等（2019）相同</p></div>
+            <div data-b="2" data-fx="left"><h3>本研究的補充</h3><p class="sub">睡眠解釋了一部分，但手機和成績仍有直接關聯</p></div>
+            <div data-b="3" data-fx="left"><h3>實務上的意義</h3><p class="sub">介入可以從睡前習慣開始，例如充電器放在房間外</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="研究有三個限制。（按一下）只有一所學校，未來可以跨校。（按一下）這是相關設計，需要實驗才能談因果。（按一下）手環有誤差，未來可以加入更精確的測量。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>5 討論</span></div>
+        <div class="kicker" data-b="0">限制與未來方向</div>
+        <h2 data-b="0">這是相關研究，還不能說是因果</h2>
+        <div class="fill pairs headed future">
+          <b class="sub" data-b="0">研究限制</b><i></i><b class="em2" data-b="0">未來方向</b>
+          <div class="item" data-b="1" data-fx="left"><div><b>只有一所學校</b><span class="sub">樣本代表性有限</span></div></div>
+          <i data-icon="arrow" class="em" data-b="1" data-at="0.2"></i>
+          <div class="item em2" data-b="1" data-fx="left" data-at="0.4"><b>跨校抽樣</b></div>
+          <div class="item" data-b="2" data-fx="left"><div><b>相關設計</b><span class="sub">可能有壓力等其他因素</span></div></div>
+          <i data-icon="arrow" class="em" data-b="2" data-at="0.2"></i>
+          <div class="item em2" data-b="2" data-fx="left" data-at="0.4"><b>隨機分派的睡前手機介入實驗</b></div>
+          <div class="item" data-b="3" data-fx="left"><div><b>手環有測量誤差</b><span class="sub">清醒躺著可能算成睡眠</span></div></div>
+          <i data-icon="arrow" class="em" data-b="3" data-at="0.2"></i>
+          <div class="item em2" data-b="3" data-fx="left" data-at="0.4"><b>加入睡眠品質與多項睡眠檢查</b></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="參考文獻列在這裡。">
+        <div class="run"><span>睡眠時數與大學生學業表現</span><span>參考文獻</span></div>
+        <div class="kicker" data-b="0">References</div>
+        <h2 data-b="0">參考文獻</h2>
+        <ul class="apa" data-b="0">
+          <li>Curcio, G., Ferrara, M., &amp; De Gennaro, L. (2006). Sleep loss, learning capacity and academic performance. <i>Sleep Medicine Reviews, 10</i>(5), 323–337.</li>
+          <li>Exelmans, L., &amp; Van den Bulck, J. (2016). Bedtime mobile phone use and sleep in adults. <i>Social Science &amp; Medicine, 148</i>, 93–101.</li>
+          <li>Hershner, S. D., &amp; Chervin, R. D. (2014). Causes and consequences of sleepiness among college students. <i>Nature and Science of Sleep, 6</i>, 73–84.</li>
+          <li>Okano, K., Kaczmarzyk, J. R., Dave, N., Gabrieli, J. D. E., &amp; Grossman, J. C. (2019). Sleep quality, duration, and consistency are associated with better academic performance in college students. <i>npj Science of Learning, 4</i>, 16.</li>
+          <li>Preacher, K. J., &amp; Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. <i>Behavior Research Methods, 40</i>(3), 879–891.</li>
+        </ul>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="以上是我的報告，謝謝各位老師，敬請指教。">
+        <div class="page middle">
+          <h1 class="h-xl" data-b="0">謝謝聆聽</h1>
+          <div class="line" data-b="0" data-fx="wipe" data-at="0.3"></div>
+          <h3 data-b="0" data-at="0.5">睡前手機使用越久，睡得越少；睡得越少，成績越低。</h3>
+          <p class="sub" data-b="0" data-at="0.6">敬請各位老師指教 ・ 林大同</p>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

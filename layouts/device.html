@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：畫面展示</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="laptop" data-name="裝置畫面" data-fits="1"
+        data-tags="截圖 系統 筆電 demo"
+        data-use="展示系統或 App 截圖，放進筆電外框更有產品感。按一下出現功能標註。"
+        data-notes="這是實際的畫面。（按一下）……">
+        <div class="kicker" data-b="0">03 方案</div>
+        <h2 data-b="0">裝置畫面：截圖放進筆電外框</h2>
+        <div class="fill split wide-left">
+          <div class="laptop" data-b="0" data-fx="pop"><img src="../assets/photos/video-smile.jpg" alt="筆電畫面範例" /></div>
+          <div class="stack center-y">
+            <div class="pin" data-b="1" data-fx="left"><span class="num">1</span>功能一：一句話</div>
+            <div class="pin" data-b="1" data-fx="left" data-at="0.5"><span class="num">2</span>功能二：一句話</div>
+            <div class="pin" data-b="1" data-fx="left" data-at="1.0"><span class="num">3</span>功能三：一句話</div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="screenshot-zoom" data-name="截圖＋放大鏡" data-fits="1"
+        data-tags="截圖 放大 細節"
+        data-use="截圖太小看不清時，圈出重點並放大顯示在旁邊。"
+        data-notes="（按一下）（按一下）">
+        <div class="kicker" data-b="0">Zoom In</div>
+        <h2 data-b="0">圈起來的地方，放大給觀眾看</h2>
+        <div class="fill split wide-left" style="--x: 84%; --y: 62%">
+          <div class="browser" data-b="0">
+            <div class="bar"><i></i><i></i><i></i><span>example.com/course/heap</span></div>
+            <div class="view"><img src="../assets/photos/desk-laptop.jpg" alt="" /><i class="loupe-box" data-b="1" data-fx="zoom"></i></div>
+          </div>
+          <div class="loupe-view" style="background-image: url(../assets/photos/desk-laptop.jpg)" data-b="2" data-fx="zoom"></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="hotspots" data-name="圖片標註點" data-fits="1"
+        data-tags="標註 說明 部位 3點"
+        data-use="在照片或截圖上標出編號，旁邊逐一說明。"
+        data-notes="第一個……">
+        <div class="kicker" data-b="0">Anatomy</div>
+        <h2 data-b="0">一個好的學習環境</h2>
+        <div class="fill split wide-left">
+          <div class="photo" data-b="0">
+            <img src="../assets/photos/laptop-topview.jpg" alt="" />
+            <span class="hotspot" style="left: 30%; top: 40%" data-b="1" data-fx="zoom">1</span>
+            <span class="hotspot" style="left: 62%; top: 55%" data-b="2" data-fx="zoom">2</span>
+            <span class="hotspot" style="left: 78%; top: 26%" data-b="3" data-fx="zoom">3</span>
+          </div>
+          <div class="stack center-y wide-gap">
+            <div class="item" data-b="1" data-fx="left"><span class="num">1</span><div><b>螢幕</b><span class="sub">題目與互動區</span></div></div>
+            <div class="item" data-b="2" data-fx="left"><span class="num">2</span><div><b>筆記本</b><span class="sub">自動整理錯題</span></div></div>
+            <div class="item" data-b="3" data-fx="left"><span class="num">3</span><div><b>咖啡</b><span class="sub">每 25 分鐘提醒休息</span></div></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="phone-features" data-name="手機畫面＋功能說明" data-fits="1"
+        data-tags="手機 App 功能 4點"
+        data-use="展示 App：手機置中，左右各兩個功能說明。"
+        data-notes="這是 App 首頁……（按一下）（按一下）">
+        <div class="kicker center" data-b="0">Mobile App</div>
+        <h2 class="center" data-b="0">口袋裡的家教</h2>
+        <div class="fill app-tour">
+          <div class="stack to-right" data-b="1" data-fx="right">
+            <div class="feature">
+              <i data-icon="target" class="ic"></i>
+              <h3>每日任務</h3>
+              <p class="sub">依程度推一關，10 分鐘完成</p>
+            </div>
+            <div class="feature">
+              <i data-icon="bulb" class="ic"></i>
+              <h3>即時提示</h3>
+              <p class="sub">卡住時給方向，不直接給答案</p>
+            </div>
+          </div>
+          <div class="phone" data-b="0" data-fx="up">
+            <div class="scr app">
+              <small>今天的任務</small>
+              <h3>堆積排序<br />第 3 關</h3>
+              <div class="meter-bar" style="--v: 62%"></div>
+              <div class="photo"><img src="../assets/photos/open-book.jpg" alt="" /></div>
+              <p class="tip">💡 提示：父節點一定比子節點大</p>
+              <b class="btn">開始挑戰</b>
+            </div>
+          </div>
+          <div class="stack" data-b="2" data-fx="left">
+            <div class="feature">
+              <i data-icon="chart" class="ic"></i>
+              <h3>進度追蹤</h3>
+              <p class="sub">看得到自己每天在進步</p>
+            </div>
+            <div class="feature">
+              <i data-icon="users" class="ic"></i>
+              <h3>好友對戰</h3>
+              <p class="sub">下課五分鐘來一局</p>
+            </div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="three-phones" data-name="三支手機" data-fits="3"
+        data-tags="手機 App 畫面"
+        data-use="App 的三個主要畫面並排，中間那支稍微高一點。"
+        data-notes="先選課……">
+        <div class="kicker" data-b="0">Screens</div>
+        <h2 data-b="0">三個步驟開始學習</h2>
+        <div class="fill grid-3 phones">
+          <figure data-b="0" data-fx="up">
+            <div class="phone"><div class="scr"><img src="../assets/photos/open-book.jpg" alt="" /></div></div>
+            <figcaption><b>選課</b><span class="sub">依興趣挑主題</span></figcaption>
+          </figure>
+          <figure data-b="1" data-fx="up">
+            <div class="phone"><div class="scr"><img src="../assets/photos/laptop-notes.jpg" alt="" /></div></div>
+            <figcaption><b>學習</b><span class="sub">互動題型</span></figcaption>
+          </figure>
+          <figure data-b="2" data-fx="up">
+            <div class="phone"><div class="scr"><img src="../assets/photos/cafe-people.jpg" alt="" /></div></div>
+            <figcaption><b>對戰</b><span class="sub">同學即時 PK</span></figcaption>
+          </figure>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="browser-window" data-name="瀏覽器視窗" data-fits="1"
+        data-tags="網站 後台 瀏覽器"
+        data-use="展示網站或後台；截圖放進瀏覽器框，比直接貼截圖更有質感。"
+        data-notes="這是老師後台……（按一下）">
+        <div class="page split wide-left">
+          <div class="browser" data-b="0" data-fx="up">
+            <div class="bar"><i></i><i></i><i></i><span>example.com/teacher/dashboard</span></div>
+            <div class="view"><img src="../assets/photos/desk-laptop.jpg" alt="" /></div>
+          </div>
+          <div class="middle" data-b="1" data-fx="left">
+            <span class="kicker">Teacher Dashboard</span>
+            <h2>一眼看出誰需要幫忙</h2>
+            <ul class="checks sm">
+              <li>全班進度熱力圖</li>
+              <li>卡關學生自動標記</li>
+              <li>一鍵派補救關</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="video" data-name="影片頁" data-fits="1"
+        data-tags="影片 示範 demo"
+        data-use="播放示範影片；切到這頁會自動從頭播放，離開就暫停。也可以點影片暫停。"
+        data-notes="我們先看一段示範……">
+        <div class="kicker" data-b="0">Demo</div>
+        <h2 data-b="0">30 秒看懂本系統</h2>
+        <div class="fill split wide-left">
+          <div class="video" data-b="0"><video src="../assets/video/sample.mp4" poster="../assets/video/sample-poster.jpg" muted loop playsinline data-autoplay></video></div>
+          <div class="stack">
+            <div class="card" data-b="0"><h3>影片怎麼放</h3><p class="sub">mp4 放 assets/video/，改 src；建議 20 MB 以內。</p></div>
+            <div class="card" data-b="0"><h3>有聲音的影片</h3><p class="sub">拿掉 muted、加上 controls，點播放才有聲。</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="video-cover" data-name="影片封面＋播放鍵" data-fits="1"
+        data-tags="影片 YouTube 連結"
+        data-use="影片放在 YouTube 等外部網站時，用封面圖＋播放鍵＋連結。點畫面開啟連結。"
+        data-notes="（點擊播放影片）">
+        <a class="page video" href="https://www.youtube.com/" target="_blank" rel="noopener" data-b="0" data-fx="zoom">
+          <img src="../assets/photos/sea-dusk.jpg" alt="" />
+          <i class="play"></i>
+          <figcaption><b class="h-sm">系統介紹影片</b>▶ YouTube・3:24</figcaption>
+        </a>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

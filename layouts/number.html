@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：一個數字</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="big-number" data-name="大數字" data-fits="1-2"
+        data-tags="震撼 對照組 開場"
+        data-use="先講一個震撼的數字（進場時從 0 跳到目標值），按一下再出現對照組。"
+        data-notes="先看一個數字……（按一下）跟整體比，是三倍以上。">
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">標題寫成一句完整的主張，而不是名詞</h2>
+        <div class="fill middle center">
+          <div class="big" data-count="11.59" data-decimals="2" data-suffix="%" data-b="0" data-fx="pop">11.59%</div>
+          <p class="sub" data-b="0">15–24 歲失業率（範例數據，請換成真實數據並附來源）</p>
+        </div>
+        <figure class="short" data-chart="bars">
+          <script type="application/json">
+            {"items": [["15–24 歲", 11.59], ["全體", 3.36]], "unit": "%", "highlight": "15–24 歲", "beat": 1}
+          </script>
+        </figure>
+        <div class="src" data-b="0">資料來源：機構名稱〈報告名稱〉，年份</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="gauge" data-name="半圓儀表" data-fits="1"
+        data-tags="目標 達成率 儀表"
+        data-use="單一指標相對於目標的達成率（滿意度、完成度、預算使用）。"
+        data-notes="（按一下）">
+        <div class="kicker" data-b="0">Target</div>
+        <h2 data-b="0">年度目標已達成 72%</h2>
+        <figure class="fill" data-chart="gauge">
+          <script type="application/json">
+            {"value": 72}
+          </script>
+        </figure>
+        <div class="pill at-center" data-b="1"><span class="dot-i"></span>目標：12 月底前 1,000 位付費用戶，目前 720 位</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="pictogram" data-name="象形圖" data-fits="1"
+        data-tags="每十人 比例 象形"
+        data-use="把比例換成「每 10 人有幾人」，比百分比更有感。"
+        data-notes="想像一個十人的小組……（按一下）">
+        <div class="kicker" data-b="0">1 in 3</div>
+        <h2 data-b="0">每 10 位國中生，就有 3 位數學跟不上</h2>
+        <figure class="fill" data-chart="people">
+          <script type="application/json">
+            {"count": 10, "value": 3, "beat": 1}
+          </script>
+        </figure>
+        <div class="row baseline" data-b="1" data-at="0.6"><span class="big md">30%</span><span class="body-lg">的學生在七年級就出現明顯落後</span></div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="two-numbers" data-name="A vs B 大數字" data-fits="2"
+        data-tags="對決 有無 平均"
+        data-use="兩個數字正面對決（有 vs 沒有、我們 vs 平均）。"
+        data-notes="傳統教學的及格率……（按一下）使用之後……">
+        <div class="kicker" data-b="0">Head to Head</div>
+        <h2 data-b="0">使用本系統的班級，及格率高出 23 個百分點</h2>
+        <div class="fill duel">
+          <div data-b="0" data-fx="pop"><b class="sub">傳統教學</b><div class="big xl muted">58%</div><span class="sub">及格率</span></div>
+          <i>vs</i>
+          <div data-b="1" data-fx="pop"><b class="em">使用本系統</b><div class="big xl" data-count="81" data-suffix="%">81%</div><span class="sub">及格率</span></div>
+        </div>
+        <div class="callout" data-b="1" data-at="1">+23 個百分點，落後學生進步最多</div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="number-change" data-name="前後變化數字" data-fits="1"
+        data-tags="從到 改善 前後"
+        data-use="一個指標的「從 → 到」，加上變化幅度。"
+        data-notes="以前……（按一下）現在只要……">
+        <div class="kicker" data-b="0">Impact</div>
+        <h2 data-b="0">老師出一份考卷的時間</h2>
+        <div class="fill from-to">
+          <div data-b="0"><div class="big lg struck">6 小時</div><span class="sub">導入前</span></div>
+          <i data-icon="arrow" class="xl em" data-b="1" data-fx="left"></i>
+          <div data-b="1" data-fx="pop" data-at="0.3"><div class="big lg">20 分鐘</div><span class="sub">導入後</span></div>
+        </div>
+        <div class="callout" data-b="1" data-at="0.8">節省 94% 的時間</div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

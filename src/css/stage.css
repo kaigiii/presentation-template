@@ -1,0 +1,47 @@
+/* =====================================================================
+   STAGE — 每張投影片固定 1920×1080，自動等比縮放到任何螢幕
+   ===================================================================== */
+:root {
+  --warn: #e2a400; /* 黃燈；綠燈和紅燈用各配色的 --good、--bad */
+  --on-warn: #1b1600;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d12;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 36px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 96px 120px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+}
+.slide.current {
+  opacity: 1;
+  visibility: visible;
+}

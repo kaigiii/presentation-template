@@ -1,0 +1,90 @@
+/* =====================================================================
+   FORMULAS — 公式、推導、把帳算給人看
+   ===================================================================== */
+
+/* ---------- 公式：用瀏覽器內建的 <math>，不需要外部套件 ---------- */
+math {
+  font-size: 1.15em;
+}
+.formula {
+  font-size: 130px;
+  text-align: center;
+}
+.formula .c1,
+.formula .c2,
+.formula .c3,
+.formula .c4 {
+  color: var(--c);
+}
+.symbol {
+  font-size: 80px;
+  line-height: 1.2;
+  color: var(--c, var(--accent));
+}
+/* 一行算式、一行理由 */
+.derive {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.derive > div {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  align-items: center;
+  gap: 60px;
+  padding: 10px 0;
+  font-size: 56px;
+}
+.derive .sub {
+  font-size: 32px;
+}
+.derive .answer {
+  padding: 20px 40px;
+  border-radius: var(--radius);
+  background: var(--accent-l);
+}
+.solve {
+  justify-content: space-evenly;
+}
+.solve math {
+  font-size: 50px;
+}
+
+/* ---------- 一行算式：數字、運算符號、結果 ---------- */
+.sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.sum-row > div {
+  flex: 1;
+  text-align: center;
+}
+.sum-row b {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 92px;
+  font-weight: var(--w-head, 900);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sum-row .sub {
+  font-size: 32px;
+}
+.sum-row > i {
+  font-size: 70px;
+  font-style: normal;
+  font-weight: 900;
+  color: var(--sub);
+}
+.sum-row .total {
+  flex: 1.5;
+  padding: 50px 20px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.sum-row .total .sub {
+  color: inherit;
+}

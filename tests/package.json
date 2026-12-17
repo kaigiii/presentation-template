@@ -1,0 +1,14 @@
+{
+  "name": "presentation-template-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=3 --test-force-exit",
+    "shots": "node shots.mjs",
+    "diff": "node diff.mjs",
+    "thumbs": "node thumbs.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
+}

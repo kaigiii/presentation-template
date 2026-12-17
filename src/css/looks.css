@@ -1,0 +1,74 @@
+/* =====================================================================
+   LOOKS — 質感（data-look）：卡片的陰影、邊框、圓角
+   ===================================================================== */
+/* 扁平：沒有陰影和外框，只靠色塊 */
+body[data-look="flat"], body[data-look="flat"] .slide[data-theme] {
+  --shadow: none;
+  --card-bd: 1px solid transparent;
+  --radius: 20px;
+}
+/* 線框：透明底、細線、直角，學術或建築感 */
+body[data-look="line"], body[data-look="line"] .slide[data-theme] {
+  --shadow: none;
+  --card-bd: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  --card-bg: transparent;
+  --node-bg: var(--bg);
+  --radius: 0px;
+}
+/* 粗框硬陰影：黑粗框加位移陰影，大膽、年輕 */
+body[data-look="block"], body[data-look="block"] .slide[data-theme] {
+  --shadow: 10px 10px 0 var(--ink);
+  --card-bd: 4px solid var(--ink);
+  --radius: 0px;
+}
+body[data-look="block"] .slide .kicker {
+  width: fit-content;
+  padding: 4px 16px;
+  background: var(--ink);
+  color: var(--bg);
+}
+body[data-look="block"] .slide.on-photo .kicker {
+  background: #fff;
+  color: #14161c;
+}
+body[data-look="block"] .slide.dark .kicker {
+  background: var(--on-deep);
+  color: var(--deep);
+}
+/* 玻璃：半透明卡片，配深色或有底紋的背景 */
+body[data-look="glass"], body[data-look="glass"] .slide[data-theme] {
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  --card-bd: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  --card-bg: color-mix(in srgb, var(--paper) 62%, transparent);
+  --radius: 28px;
+}
+/* 大圓角：很圓、很軟，親子或健康主題 */
+body[data-look="round"], body[data-look="round"] .slide[data-theme] {
+  --shadow: 0 18px 44px color-mix(in srgb, var(--accent) 14%, transparent);
+  --card-bd: 0 solid transparent;
+  --radius: 48px;
+}
+/* 雜誌：沒有卡片，只有上緣一條粗線 */
+body[data-look="editorial"], body[data-look="editorial"] .slide[data-theme] {
+  --shadow: none;
+  --card-bd: 0 solid transparent;
+  --card-bg: transparent;
+  --node-bg: var(--bg);
+  --radius: 0px;
+}
+body[data-look="editorial"] .node {
+  border: 2px solid var(--ink);
+}
+body[data-look="editorial"] .card {
+  border-top: 5px solid var(--ink);
+}
+body[data-look="editorial"] .kicker {
+  letter-spacing: 0.2em;
+}
+/* 淡彩：卡片用重點色的淡色，溫和又有色彩 */
+body[data-look="tint"], body[data-look="tint"] .slide[data-theme] {
+  --shadow: none;
+  --card-bd: 1px solid transparent;
+  --card-bg: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --radius: 28px;
+}

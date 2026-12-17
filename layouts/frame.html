@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：分格框架</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="swot" data-name="SWOT 分析" data-fits="4"
+        data-tags="SWOT 優勢 劣勢"
+        data-use="內部優劣勢 × 外部機會威脅；一下一格。"
+        data-notes="先看優勢……">
+        <div class="kicker" data-b="0">SWOT</div>
+        <h2 data-b="0">我們的位置</h2>
+        <div class="fill quad">
+          <div class="c2" data-b="1" data-fx="pop"><h3>S 優勢</h3><ul><li>AI 自動出題，省老師時間</li><li>12 種互動題型</li><li>語音回饋，業界少見</li></ul></div>
+          <div class="c1" data-b="2" data-fx="pop"><h3>W 劣勢</h3><ul><li>團隊只有 4 人</li><li>內容需要老師審核</li><li>硬體成本高</li></ul></div>
+          <div class="c4" data-b="3" data-fx="pop"><h3>O 機會</h3><ul><li>新課綱強調素養</li><li>偏鄉師資不足</li><li>生成式 AI 成本下降</li></ul></div>
+          <div class="c3" data-b="4" data-fx="pop"><h3>T 威脅</h3><ul><li>大廠推出同類產品</li><li>學校採購流程長</li><li>隱私法規趨嚴</li></ul></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="priority-matrix" data-name="2×2 優先矩陣" data-fits="4"
+        data-tags="優先 取捨 象限"
+        data-use="重要性 × 緊急性（或影響 × 成本）分成四類，說明取捨。"
+        data-notes="左上是……">
+        <div class="kicker" data-b="0">Priorities</div>
+        <h2 data-b="0">決賽前兩週，我們這樣排優先順序</h2>
+        <div class="fill quad">
+          <div class="c1" data-b="1" data-fx="pop"><span class="sub">重要 × 緊急</span><h3>立刻做</h3><ul><li>決賽簡報</li><li>修正登入錯誤</li></ul></div>
+          <div class="c2" data-b="2" data-fx="pop"><span class="sub">重要 × 不緊急</span><h3>排時間做</h3><ul><li>補救題型研究</li><li>寫技術文件</li></ul></div>
+          <div class="c4" data-b="3" data-fx="pop"><span class="sub">不重要 × 緊急</span><h3>交給別人</h3><ul><li>回覆合作信件</li><li>訂場地</li></ul></div>
+          <div class="c3" data-b="4" data-fx="pop"><span class="sub">不重要 × 不緊急</span><h3>不做</h3><ul><li>改 Logo 配色</li><li>新增第 13 種題型</li></ul></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="business-model" data-name="商業模式圖" data-fits="9"
+        data-tags="商業模式 BMC"
+        data-use="九宮格商業模式畫布；先出中間的價值主張，再出其他格。"
+        data-notes="核心價值是……（按一下）">
+        <div class="kicker" data-b="0">Business Model Canvas</div>
+        <h2 data-b="0">商業模式一頁看完</h2>
+        <div class="fill bmc">
+          <div data-b="1" data-fx="pop" data-at="0.00"><b>關鍵夥伴</b>教育局、出版社、LLM 供應商</div>
+          <div data-b="1" data-fx="pop" data-at="0.06"><b>關鍵活動</b>題型研發、內容審核</div>
+          <div data-b="1" data-fx="pop" data-at="0.12"><b>關鍵資源</b>題型引擎、教師社群</div>
+          <div data-b="0" data-fx="pop" data-at="0.18"><b>價值主張</b>老師備課省 90% 時間；學生依程度學習</div>
+          <div data-b="1" data-fx="pop" data-at="0.24"><b>顧客關係</b>教師社群、線上客服</div>
+          <div data-b="1" data-fx="pop" data-at="0.30"><b>通路</b>學校採購、教師推薦</div>
+          <div data-b="1" data-fx="pop" data-at="0.36"><b>目標客群</b>國高中老師、補教業</div>
+          <div data-b="1" data-fx="pop" data-at="0.42"><b>成本結構</b>LLM 用量、伺服器、人事</div>
+          <div data-b="1" data-fx="pop" data-at="0.48"><b>收益來源</b>學校授權、個人訂閱</div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="kanban" data-name="看板（專案進度）" data-fits="4"
+        data-tags="看板 待辦 進度 專案"
+        data-use="專案目前的任務狀態：待辦 → 進行中 → 審查中 → 完成。"
+        data-notes="（按一下）這週要完成的是……">
+        <div class="kicker" data-b="0">Status</div>
+        <h2 data-b="0">決賽前，九項任務完成三項</h2>
+        <div class="fill kanban">
+          <div class="muted" data-b="0" data-fx="up" data-at="0.0">
+            <h3>待辦<small>3</small></h3>
+            <p><b>新增語音題型</b>AI 組</p>
+            <p><b>教師手冊</b>全組</p>
+            <p><b>隱私政策審閱</b>組長</p>
+          </div>
+          <div class="c3" data-b="0" data-fx="up" data-at="0.1">
+            <h3>進行中<small>2</small></h3>
+            <p><b>疲勞提醒</b>硬體組・剩 3 天</p>
+            <p><b>競技場排位</b>後端組</p>
+          </div>
+          <div class="c4" data-b="0" data-fx="up" data-at="0.2">
+            <h3>審查中<small>1</small></h3>
+            <p><b>補救關生成</b>AI 組</p>
+          </div>
+          <div class="c2" data-b="0" data-fx="up" data-at="0.3">
+            <h3>完成<small>3</small></h3>
+            <p><b>題型引擎 v2</b>後端組</p>
+            <p><b>教師後台</b>前端組</p>
+            <p><b>兩校試行</b>全組</p>
+          </div>
+        </div>
+        <div class="pill at-right" data-b="1"><span class="dot-i"></span>本週重點：疲勞提醒（剩 3 天）</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="risk-matrix" data-name="風險矩陣" data-fits="3-6"
+        data-tags="風險 可能性 影響 評估"
+        data-use="風險依「多容易發生 × 有多嚴重」放進格子；右上角先處理。編號對應右邊清單。"
+        data-notes="右上角是最需要處理的……（按一下）第一個……">
+        <div class="kicker" data-b="0">Risks</div>
+        <h2 data-b="0">四個風險，兩個要現在處理</h2>
+        <div class="fill split">
+          <figure data-chart="risk">
+            <script type="application/json">
+              {"items": [{"name": "金流商延遲", "x": 4, "y": 5}, {"name": "關鍵人員離職", "x": 4, "y": 4}, {"name": "伺服器成本超支", "x": 4, "y": 2}, {"name": "競品提前上市", "x": 2, "y": 3}], "beat": 1, "step": true}
+            </script>
+          </figure>
+          <div class="rows">
+            <div class="item" data-b="1" data-fx="left"><span class="num">1</span><div><b>金流商延遲</b><span class="sub">備案：先開放轉帳付款</span></div></div>
+            <div class="item" data-b="2" data-fx="left"><span class="num">2</span><div><b>關鍵人員離職</b><span class="sub">每個模組至少兩人熟悉</span></div></div>
+            <div class="item" data-b="3" data-fx="left"><span class="num">3</span><div><b>伺服器成本超支</b><span class="sub">設定用量上限與警示</span></div></div>
+            <div class="item" data-b="4" data-fx="left"><span class="num">4</span><div><b>競品提前上市</b><span class="sub">每月檢視一次即可</span></div></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="pestel" data-name="外部環境 PESTEL" data-fits="6"
+        data-tags="PEST 總體環境 政治 經濟 社會 科技 策略"
+        data-use="從六個方向看外部環境對自己的影響：政治、經濟、社會、科技、環境、法律。"
+        data-notes="先看政治和經濟……（按一下）……">
+        <div class="kicker" data-b="0">PESTEL</div>
+        <h2 data-b="0">六個外部力量，科技和法規影響最大</h2>
+        <div class="fill grid-3">
+          <div class="card c4" data-b="1" data-fx="up"><div class="row mid"><span class="disp-num xs">P</span><h3>政治</h3></div><p class="sub">數位學習列入四年計畫</p></div>
+          <div class="card c4" data-b="1" data-fx="up"><div class="row mid"><span class="disp-num xs">E</span><h3>經濟</h3></div><p class="sub">家庭教育支出持平</p></div>
+          <div class="card c2" data-b="2" data-fx="up"><div class="row mid"><span class="disp-num xs">S</span><h3>社會</h3></div><p class="sub">少子化，重視個人化</p></div>
+          <div class="card c1" data-b="2" data-fx="up"><div class="row mid"><span class="disp-num xs">T</span><h3>科技</h3></div><p class="sub">生成式 AI 成本快速下降</p></div>
+          <div class="card c2" data-b="3" data-fx="up"><div class="row mid"><span class="disp-num xs">E</span><h3>環境</h3></div><p class="sub">無紙化成為採購條件</p></div>
+          <div class="card c1" data-b="3" data-fx="up"><div class="row mid"><span class="disp-num xs">L</span><h3>法律</h3></div><p class="sub">未成年個資規定更嚴</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="five-forces" data-name="五力分析" data-fits="5"
+        data-tags="波特 產業 競爭 策略 porter"
+        data-use="看一個產業好不好賺：中間是現有競爭，四周是供應商、買方、新進者和替代品。"
+        data-notes="中間是現在的對手……（按一下）供應商……">
+        <div class="kicker" data-b="0">Five Forces</div>
+        <h2 data-b="0">這個市場最大的壓力來自替代品</h2>
+        <div class="fill forces">
+          <div class="card" data-b="0" data-fx="pop"><h3>現有競爭：強</h3><p class="sub">六家品牌功能相近</p></div>
+          <div class="card" data-b="1" data-fx="pop"><h3>新進者：中</h3><p class="sub">技術門檻低，通路難</p></div>
+          <div class="card" data-b="2" data-fx="pop"><h3>供應商：弱</h3><p class="sub">雲端服務可以隨時換</p></div>
+          <div class="card" data-b="3" data-fx="pop"><h3>買方：強</h3><p class="sub">學校集中採購、議價力高</p></div>
+          <div class="card hl-card" data-b="4" data-fx="pop"><h3>替代品：很強</h3><p class="sub">免費影片與通用 AI 助理</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="empathy-map" data-name="同理心地圖" data-fits="4"
+        data-tags="使用者 訪談 設計思考 體驗 empathy"
+        data-use="把訪談整理成四格：他說什麼、想什麼、做什麼、感受什麼；中間是誰。"
+        data-notes="我們訪談了 12 位老師……（按一下）他們說……">
+        <div class="kicker" data-b="0">Empathy Map</div>
+        <h2 data-b="0">老師不是不想用，是怕多一件事</h2>
+        <div class="fill quad centered">
+          <div class="c4" data-b="1" data-fx="pop"><h3>他說</h3><ul><li>「我再看看有沒有時間」</li><li>「學生會不會分心？」</li></ul></div>
+          <div class="c1" data-b="2" data-fx="pop"><h3>他想</h3><ul><li>又要學一套新系統</li><li>出事的話誰負責</li></ul></div>
+          <div class="c2" data-b="3" data-fx="pop"><h3>他做</h3><ul><li>沿用去年的講義</li><li>下班後才批改作業</li></ul></div>
+          <div class="c3" data-b="4" data-fx="pop"><h3>他感受</h3><ul><li>疲累，但在意學生</li><li>看到進步會很有成就感</li></ul></div>
+          <div class="core" data-b="0" data-fx="pop"><b>國中老師</b><small>帶 4 個班</small></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="concept-frame" data-name="概念辨析" data-fits="4"
+        data-tags="定義 概念 例子 反例 特徵 Frayer 名詞"
+        data-use="一個概念放中間，四周是定義、特徵、例子、不是的例子；反例最能釐清。"
+        data-notes="什麼是哺乳類？（按一下）……（按一下）">
+        <div class="kicker" data-b="0">Concept</div>
+        <h2 data-b="0">鯨魚是哺乳類，企鵝不是</h2>
+        <div class="fill quad centered">
+          <div class="c4" data-b="1" data-fx="pop"><h3>定義</h3><ul><li>用乳汁餵養下一代的動物</li></ul></div>
+          <div class="c2" data-b="2" data-fx="pop"><h3>特徵</h3><ul><li>有毛髮</li><li>體溫固定、用肺呼吸</li></ul></div>
+          <div class="c3" data-b="3" data-fx="pop"><h3>是</h3><ul><li>鯨魚、蝙蝠、人</li><li>鴨嘴獸（會下蛋也算）</li></ul></div>
+          <div class="c1" data-b="4" data-fx="pop"><h3>不是</h3><ul><li>企鵝：有羽毛、不餵乳汁</li><li>鯊魚：用鰓呼吸</li></ul></div>
+          <div class="core" data-b="0" data-fx="pop"><b>哺乳類</b></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

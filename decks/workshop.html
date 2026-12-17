@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>工作坊：一小時學會用 AI 備課</title>
+    <meta name="description" content="流程表 → 投票 → 示範 → 實作計時 → 休息 → 測驗 → 抽籤分享" />
+    <link rel="stylesheet" href="../engine/deck.css" />
+    <style>
+      /* 這份範本自己的風格；想回到主題預設，刪掉整段 style 即可 */
+
+      /* 工作坊：粗黑框、硬陰影、右上角時間牌，坐在最後一排也看得清楚 */
+      body[data-theme] { --radius: 0px; --yellow: #ffe14d; --box: 4px solid var(--ink); }
+      h2 { font-size: 68px; }
+      .card, .opt, .steps li, .box { box-sizing: border-box; border: var(--box); }
+      .card { box-shadow: 10px 10px 0 var(--ink); }
+      .card h3 { font-size: 88px; font-weight: 900; line-height: 1.1; }
+      .y { background: var(--yellow); }
+      .cut { margin-top: 34px; padding-top: 30px; border-top: var(--box); }
+      .clock { position: absolute; top: 80px; right: 120px; display: flex; border: var(--box); font-size: 30px; font-weight: 900; }
+      .clock > * { padding: 12px 20px; }
+      .clock b { background: var(--ink); color: var(--bg); }
+      .clock span { background: var(--yellow); }
+
+      /* 封面與結尾 */
+      h1.cover { font-size: 210px; line-height: 1.15; }
+      .strip { padding-top: 40px; border-top: 8px solid var(--ink); font-size: 42px; font-weight: 900; line-height: 1.9; }
+      .qr img { border: 6px solid var(--ink); border-radius: 0; box-shadow: none; }
+
+      /* 一小時怎麼分配：欄寬就是分鐘數 */
+      .hour { display: grid; grid-template-columns: 10fr 15fr 15fr 5fr 10fr 5fr; border: var(--box); }
+      .hour > div { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 20px; font-size: 32px; font-weight: 800; white-space: nowrap; }
+      .hour > div + div { border-left: var(--box); }
+      .hour b { font-size: 46px; font-weight: 900; }
+      .hour small { position: absolute; top: calc(100% + 16px); left: 0; font-size: 30px; }
+      .hour .break { background: var(--line); }
+      .key-line { margin-top: 110px; padding-bottom: 60px; font-weight: 700; }
+      .key-line i { width: 40px; height: 40px; border: var(--box); }
+
+      /* 兩種問法、四個零件 */
+      .ask { padding: 44px 50px; font-size: 34px; line-height: 1.6; }
+      .ask .said { min-height: 180px; margin: 20px 0 0; font-size: 42px; font-weight: 900; line-height: 1.45; }
+      .ask ul { margin: 0; padding-left: 40px; }
+      .parts .card { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px; font-size: 40px; }
+      .parts .y { padding: 10px 24px; }
+      .item .disp-num { color: inherit; }
+
+      /* 投票與測驗 */
+      .opt { font-size: 48px; font-weight: 800; }
+      .opt .key { width: 90px; height: 90px; border-radius: 0; font-size: 56px; }
+      .opt .meter { background: var(--line); }
+      .opt.top .meter { background: var(--yellow); }
+      .poll .key { background: none; color: inherit; font-size: 76px; }
+      .poll .opt > b { font-size: 72px; font-weight: 900; color: inherit; }
+      .slide > .why { color: inherit; font-size: 42px; }
+      .reveal-right.on ~ .opts .opt.right { background: var(--yellow); border-color: var(--ink); }
+      @media print { .reveal-right ~ .opts .opt.right { background: var(--yellow); border-color: var(--ink); } }
+
+      /* 實作步驟與倒數 */
+      .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+      .steps li { display: flex; align-items: center; gap: 36px; background: var(--paper); font-size: 43px; font-weight: 800; }
+      .steps li::before { content: counter(step); counter-increment: step; display: grid; place-items: center; align-self: stretch; width: 140px; background: var(--ink); color: var(--bg); font-size: 60px; font-weight: 900; }
+      .split.hands-on { grid-template-columns: 1fr 720px; gap: 60px; }
+      .hands-on .box { font-weight: 800; }
+      .hands-on .timer { font-size: 230px; }
+      .pause { background: var(--ink); color: #fff; }
+      .pause .timer { font-size: 500px; color: var(--yellow); }
+      .pause h2 { font-size: 110px; }
+      .pause p { font-size: 44px; font-weight: 800; }
+      #ws-draw { font-size: 190px; font-weight: 900; line-height: 1.3; }
+    </style>
+  </head>
+  <body data-theme="ink" data-font="sans" data-look="soft" data-bg="none">
+    <!-- 整份範本：實作工作坊（60 分鐘）：暖身 → 示範 → 實作一 → 休息 → 實作二 → 分享
+         用法：複製這個檔案（留在 decks/ 裡，或搬到上一層並把 ../ 路徑改掉），再換成你的內容。
+         內容、數據、人名都是虛構的示意。講稿在每張的 data-notes，按 N 顯示。 -->
+    <div id="stage">
+      <section class="slide y" data-notes="各位老師好，歡迎來到今天的工作坊。請拿出你帶來的講義，一小時後，它會變成一份互動課程。">
+        <div class="page between-y">
+          <b data-b="0">教師增能工作坊 ・ 2026/12/20</b>
+          <h1 class="cover" data-b="0">一小時，<br />學會用 AI 備課</h1>
+          <div class="strip between" data-b="0" data-at="0.4"><span>帶來：一份你的講義</span><span>帶走：一份互動課程</span><span>講師：王小明</span></div>
+        </div>
+      </section>
+      <section class="slide" data-notes="今天六十分鐘裡，有二十五分鐘是大家動手做。黃色的時段請打開筆電。">
+        <div class="kicker" data-b="0">Schedule</div>
+        <h2 data-b="0">60 分鐘裡，有 25 分鐘是你在動手</h2>
+        <div class="fill hour" data-b="0">
+          <div><b>暖身</b>10 分<small>13:00</small></div>
+          <div><b>示範</b>15 分<small>13:10</small></div>
+          <div class="y"><b>實作一</b>15 分<small>13:25</small></div>
+          <div class="break"><b>休</b>5 分<small>13:40</small></div>
+          <div class="y"><b>實作二</b>10 分<small>13:45</small></div>
+          <div><b>分享</b>5 分<small>13:55</small></div>
+        </div>
+        <div class="row mid key-line" data-b="0" data-at="0.5"><i class="y"></i>黃色是實作時間，請打開筆電。其他時間可以先闔上。</div>
+        <div class="clock"><b>13:00</b><span>暖身</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="先暖身一下，請大家舉手。（按一下）這是上一梯次的結果，將近一半的人只用過幾次，所以不用擔心跟不上。">
+        <div class="kicker" data-b="0">Warm-up</div>
+        <h2 data-b="0">你多常用 AI 備課？請舉手</h2>
+        <div class="fill rows opts poll">
+          <div class="opt" data-b="0"><span class="meter" style="--v: 22%" data-b="1" data-fx="grow"></span><span class="key">A</span>從來沒用過<b data-b="1" data-at="0.4">22%</b></div>
+          <div class="opt top" data-b="0" data-at="0.08"><span class="meter" style="--v: 46%" data-b="1" data-fx="grow" data-at="0.12"></span><span class="key">B</span>用過幾次<b data-b="1" data-at="0.52">46%</b></div>
+          <div class="opt" data-b="0" data-at="0.16"><span class="meter" style="--v: 24%" data-b="1" data-fx="grow" data-at="0.24"></span><span class="key">C</span>每週都會用<b data-b="1" data-at="0.64">24%</b></div>
+          <div class="opt" data-b="0" data-at="0.24"><span class="meter" style="--v: 8%" data-b="1" data-fx="grow" data-at="0.36"></span><span class="key">D</span>每天都在用<b data-b="1" data-at="0.76">8%</b></div>
+        </div>
+        <div class="src" data-b="1">上一梯次 41 位學員的結果，範例數據</div>
+        <div class="clock"><b>13:03</b><span>暖身</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="同一個 AI，差別在怎麼問。（按一下）如果只說幫我出五題數學，難度和進度都不對。（按一下）改成這樣問，結果完全不同。">
+        <div class="kicker" data-b="0">Demo</div>
+        <h2 data-b="0">同一個 AI，差別在你怎麼問</h2>
+        <div class="fill grid-2 wide-gap">
+          <div class="card ask" data-b="1">
+            <b class="sub">這樣問</b>
+            <p class="said">「幫我出 5 題數學。」</p>
+            <div class="cut">得到：<ul><li>難度忽高忽低</li><li>和課本進度無關</li><li>全部是計算題</li></ul></div>
+          </div>
+          <div class="card ask y" data-b="2">
+            <b>改成這樣問</b>
+            <p class="said" data-type="55">「用八年級聽得懂的方式，出 5 題一次函數，情境是手搖飲料店，由易到難，附上常見錯誤。」</p>
+            <div class="cut">得到：<ul><li>學生看得懂的生活題</li><li>難度一題一題往上</li><li>知道學生會錯在哪</li></ul></div>
+          </div>
+        </div>
+        <div class="clock"><b>13:10</b><span>示範</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="拆開來看，好的提示有四個零件。（按一下）對象，誰要學。（按一下）內容，學什麼。（按一下）情境，用什麼例子。（按一下）格式，要長什麼樣子。">
+        <div class="kicker" data-b="0">Demo</div>
+        <h2 data-b="0">好的提示，有四個零件</h2>
+        <div class="fill grid-2 wide-gap parts">
+          <div class="card" data-b="1" data-fx="pop"><div class="row baseline"><h3>對象</h3><b class="sub">誰要學？</b></div><b class="y">八年級、程度中等</b></div>
+          <div class="card" data-b="2" data-fx="pop"><div class="row baseline"><h3>內容</h3><b class="sub">學什麼？</b></div><b class="y">一次函數的斜率</b></div>
+          <div class="card" data-b="3" data-fx="pop"><div class="row baseline"><h3>情境</h3><b class="sub">用什麼例子？</b></div><b class="y">手搖飲料店</b></div>
+          <div class="card" data-b="4" data-fx="pop"><div class="row baseline"><h3>格式</h3><b class="sub">要長什麼樣子？</b></div><b class="y">5 題、由易到難、附解析</b></div>
+        </div>
+        <div class="clock"><b>13:15</b><span>示範</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="現在換大家動手，十五分鐘。照著左邊四個步驟做，卡住就舉手。">
+        <div class="kicker" data-b="0">Hands-on 1</div>
+        <h2 data-b="0">生成你的第一份課程</h2>
+        <div class="fill split hands-on">
+          <ol class="steps rows">
+            <li data-b="0" data-fx="left">打開 studymate.example</li>
+            <li data-b="0" data-fx="left" data-at="0.12">上傳你帶來的講義</li>
+            <li data-b="0" data-fx="left" data-at="0.24">用四個零件寫提示</li>
+            <li data-b="0" data-fx="left" data-at="0.36">按「生成」，看看結果</li>
+          </ol>
+          <div class="box y middle center" data-b="0" data-at="0.3"><div class="timer" data-timer="900">15:00</div><p>卡住就舉手，<br />助教會過去</p></div>
+        </div>
+        <div class="clock"><b>13:25</b><span>實作一</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide pause" data-notes="休息五分鐘，一點四十五分準時開始。">
+        <div class="page between-y">
+          <h2 data-b="0">休息一下</h2>
+          <div class="timer" data-timer="300" data-b="0" data-at="0.2">05:00</div>
+          <p data-b="0" data-at="0.4">13:45 準時開始 ・ 茶水在教室後方</p>
+        </div>
+      </section>
+      <section class="slide" data-notes="回來先考大家一題，請舉手。（按一下）答案是 B。（按一下）因為知道學生會錯在哪，AI 才能把錯誤設計成選項，也寫得出補救說明。">
+        <div class="kicker" data-b="0">Quiz</div>
+        <h2 data-b="0">怎麼做，AI 出的題目最貼近你的學生？</h2>
+        <i class="reveal-right" data-b="1"></i>
+        <div class="fill grid-2 opts">
+          <div class="opt" data-b="0"><span class="key">A</span>請 AI 出「很難」的題目</div>
+          <div class="opt right" data-b="0"><span class="key">B</span>告訴 AI 學生常犯的錯</div>
+          <div class="opt" data-b="0"><span class="key">C</span>一次要求 100 題</div>
+          <div class="opt" data-b="0"><span class="key">D</span>什麼都不給，看它發揮</div>
+        </div>
+        <div class="callout left box y why" data-b="2">知道學生會錯在哪，AI 才能把錯誤設計成選項，也才寫得出對應的補救說明。</div>
+        <div class="clock"><b>13:45</b><span>實作二</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="第二輪八分鐘。挑一題你最不滿意的，告訴 AI 學生常犯什麼錯，再換一種題型。做完可以和隔壁交換試做。">
+        <div class="kicker" data-b="0">Hands-on 2</div>
+        <h2 data-b="0">把課程改成你的版本</h2>
+        <div class="fill split hands-on">
+          <ol class="steps rows">
+            <li data-b="0" data-fx="left">挑一題最不滿意的</li>
+            <li data-b="0" data-fx="left" data-at="0.12">告訴 AI 學生常犯的錯</li>
+            <li data-b="0" data-fx="left" data-at="0.24">換一種題型試試看</li>
+          </ol>
+          <div class="box y middle center" data-b="0" data-at="0.3"><div class="timer" data-timer="480">08:00</div><p>做完的老師，<br />和隔壁交換試做</p></div>
+        </div>
+        <div class="clock"><b>13:47</b><span>實作二</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="我們來抽兩桌分享，點一下轉盤。請說說原本的題目、你跟 AI 說了什麼、改完好在哪裡。">
+        <div class="kicker" data-b="0">Share</div>
+        <h2 data-b="0">抽兩桌，分享改得最滿意的一題</h2>
+        <div class="fill grid-2">
+          <div class="wheel" data-items="第 1 桌,第 2 桌,第 3 桌,第 4 桌,第 5 桌,第 6 桌" data-out="ws-draw" data-b="0" data-fx="zoom"></div>
+          <div class="card" data-b="0" data-at="0.2">
+            <b>這次抽到</b>
+            <div id="ws-draw">？</div>
+            <div class="cut">1. 原本的題目是什麼？<br />2. 你跟 AI 說了什麼？<br />3. 改完好在哪裡？</div>
+          </div>
+        </div>
+        <div class="clock"><b>13:55</b><span>分享</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="最後帶回去三件事。（按一下）四個零件。（按一下）老師把關，AI 會出錯，每題都要算過。（按一下）從下週要上的那一課開始，先做五題就好。">
+        <div class="kicker" data-b="0">Takeaways</div>
+        <h2 data-b="0">回去之後，下週就試一次</h2>
+        <div class="fill rows">
+          <div class="card item lg" data-b="1" data-fx="left"><span class="disp-num sm">1</span><div><b>四個零件</b><span class="sub">對象、內容、情境、格式，缺一個就補一個</span></div></div>
+          <div class="card item lg" data-b="2" data-fx="left"><span class="disp-num sm">2</span><div><b>老師把關</b><span class="sub">AI 會出錯，每一題都要自己算過一遍</span></div></div>
+          <div class="card item lg y" data-b="3" data-fx="left"><span class="disp-num sm">3</span><div><b>從一個單元開始</b><span class="sub">下週要上的那一課，先做 5 題就好</span></div></div>
+        </div>
+        <div class="clock"><b>13:58</b><span>收尾</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide y" data-notes="謝謝各位老師。掃這個 QR code，可以下載講義、填問卷、加入社群。">
+        <div class="page split wide-left mid wide-gap">
+          <div class="middle">
+            <h1 class="h-xl" data-b="0">謝謝老師，<br />下課！</h1>
+            <div class="strip" data-b="0" data-at="0.3">① 掃碼下載今天的講義與提示範本<br />② 填回饋問卷，一分鐘<br />③ 加入教師社群，分享你的作品</div>
+          </div>
+          <figure class="qr" data-b="0" data-fx="pop" data-at="0.4"><img src="../assets/qr-sample.svg" alt="QR code" /><figcaption>講義・問卷・社群</figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

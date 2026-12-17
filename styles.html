@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>調配外觀 · Presentation Template</title>
+    <style>
+      :root { --bg: #f6f5f1; --card: #fff; --ink: #12223d; --sub: rgba(18, 34, 61, 0.68); --line: rgba(18, 34, 61, 0.14); --accent: #c93f28; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #12161f; --card: #1c2230; --ink: #eef0f4; --sub: rgba(238, 240, 244, 0.7); --line: rgba(255, 255, 255, 0.14); --accent: #ff8a70; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+      a { color: inherit; }
+      h1 { margin: 0; font-size: 22px; }
+      h1 a { text-decoration: none; }
+      button, select, input { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; }
+      button { cursor: pointer; }
+      button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      code { font: 14px/1.5 ui-monospace, Menlo, monospace; }
+      .app { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
+      aside { overflow: auto; padding: 18px 20px 40px; border-right: 1px solid var(--line); }
+      main { overflow: auto; padding: 18px 24px 40px; }
+      h2 { font-size: 15px; margin: 24px 0 8px; }
+      h2 small { color: var(--sub); font-weight: 400; }
+      .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .opts button { text-align: left; padding: 7px 10px; font-size: 14px; line-height: 1.35; }
+      .sw { display: flex; height: 12px; margin-bottom: 5px; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+      .sw i { flex: 1; }
+      .sw i:first-child { flex: 3; }
+      .opts small { display: block; opacity: 0.7; font-size: 12px; }
+      .prev { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; background: #000; display: block; }
+      iframe:first-child { grid-column: 1 / -1; }
+      .out { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; flex-wrap: wrap; }
+      .out code { flex: 1 1 300px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; overflow-wrap: anywhere; user-select: all; }
+      @media (max-width: 900px) {
+        .app { display: block; height: auto; }
+        aside { border: 0; }
+        main { padding-top: 0; }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <h1><a href="index.html">調配外觀</a></h1>
+        <p style="color: var(--sub); margin: 6px 0 0">先選一組現成搭配，再個別換配色、字體、質感、底紋。四個可以任意組合。</p>
+        <h2>現成搭配 <small>30</small></h2><div class="opts" id="combos"></div>
+        <h2>配色 <small>30・data-theme</small></h2><div class="opts" id="theme"></div>
+        <h2>字體 <small>18・data-font</small></h2><div class="opts" id="font"></div>
+        <h2>質感 <small>8・data-look</small></h2><div class="opts" id="look"></div>
+        <h2>底紋 <small>10・data-bg</small></h2><div class="opts" id="bg"></div>
+      </aside>
+      <main>
+        <div class="out"><code id="out"></code><button id="copy">複製</button></div>
+        <div class="prev" id="prev"></div>
+      </main>
+    </div>
+    <script>
+      const DATA = {"theme": [{"id": "report", "name": "報告米灰", "kind": "light", "mood": ["穩重", "數據", "經濟", "商業", "通用"], "colors": ["#f6f5f1", "#ffffff", "#12223d", "#d9472f", "#127a66", "#c98a16", "#3d6fb6", "#8d97a8"]}, {"id": "cream", "name": "米白金", "kind": "light", "mood": ["人文", "禮儀", "溫柔", "質感"], "colors": ["#f8f3ea", "#fffdf8", "#2f3b52", "#a67c3a", "#6e8f69", "#c47f6e", "#6f86a8", "#b3aa9b"]}, {"id": "ink", "name": "黑白電光藍", "kind": "light", "mood": ["極簡", "設計", "科技", "新創"], "colors": ["#fafaf8", "#ffffff", "#111111", "#2952ff", "#111111", "#ff6b35", "#00a88f", "#b8b8b8"]}, {"id": "mint", "name": "薄荷", "kind": "light", "mood": ["清爽", "教育", "健康", "永續"], "colors": ["#eef6f2", "#ffffff", "#133a32", "#0f8f6e", "#e8912c", "#4a7fd6", "#d9576b", "#9db5ad"]}, {"id": "vermilion", "name": "朱印", "kind": "light", "mood": ["東方", "文化", "歷史", "典雅"], "colors": ["#faf6ef", "#fffdf9", "#221a17", "#c8321f", "#2f5d50", "#b8862b", "#3f5f8a", "#a89f94"]}, {"id": "sky", "name": "晴空藍", "kind": "light", "mood": ["專業", "企業", "醫療", "信任"], "colors": ["#f1f6fc", "#ffffff", "#0e2a47", "#1769d2", "#0a8f8f", "#e98a15", "#8b5bd6", "#9aaabd"]}, {"id": "sakura", "name": "櫻花", "kind": "light", "mood": ["甜美", "女性", "節慶", "溫柔"], "colors": ["#fdf3f4", "#ffffff", "#43262f", "#c93b63", "#5a8a6a", "#d98a2b", "#6a78c2", "#c2aab0"]}, {"id": "terracotta", "name": "陶土", "kind": "light", "mood": ["溫暖", "手作", "旅行", "土地"], "colors": ["#f7efe6", "#fffaf4", "#3a251b", "#b5502c", "#5f7245", "#c7923a", "#3e7280", "#b5a394"]}, {"id": "matcha", "name": "抹茶", "kind": "light", "mood": ["自然", "農業", "飲食", "安靜"], "colors": ["#f3f4e6", "#fdfdf5", "#2c3520", "#5f7f2a", "#a8552f", "#b58f1e", "#3c7a85", "#aeb29a"]}, {"id": "lavender", "name": "薰衣草", "kind": "light", "mood": ["夢幻", "心理", "創意", "柔和"], "colors": ["#f5f2fb", "#ffffff", "#2c2247", "#6d47c9", "#1d8a7a", "#d0588f", "#3a78d0", "#aca3c2"]}, {"id": "latte", "name": "拿鐵", "kind": "light", "mood": ["咖啡", "生活", "溫暖", "閱讀"], "colors": ["#f4ece2", "#fdf8f1", "#35261c", "#7c4a2a", "#4f7569", "#c9822f", "#5c6f9c", "#b3a392"]}, {"id": "concrete", "name": "水泥灰紅", "kind": "light", "mood": ["建築", "工業", "設計", "冷靜"], "colors": ["#e9e9e7", "#f7f7f5", "#1c1c1c", "#d4281c", "#3b3b3b", "#8a6d1f", "#2f5f96", "#a3a3a0"]}, {"id": "coral", "name": "珊瑚", "kind": "light", "mood": ["活潑", "社群", "行銷", "年輕"], "colors": ["#fff5f0", "#ffffff", "#3b2030", "#dd4a3e", "#16808a", "#e09a1f", "#6a56b8", "#c2aca6"]}, {"id": "lagoon", "name": "潟湖", "kind": "light", "mood": ["海洋", "環境", "旅遊", "清涼"], "colors": ["#eaf6f6", "#ffffff", "#0d3440", "#0b7c8c", "#e0603e", "#cf9416", "#5a5fc4", "#98b3b6"]}, {"id": "mono", "name": "純黑白", "kind": "light", "mood": ["極簡", "攝影", "列印", "冷靜"], "colors": ["#ffffff", "#f5f5f5", "#000000", "#000000", "#4d4d4d", "#808080", "#a6a6a6", "#cfcfcf"]}, {"id": "newsprint", "name": "報紙", "kind": "light", "mood": ["新聞", "歷史", "評論", "復古"], "colors": ["#f1ece0", "#f8f4ea", "#1b1917", "#8c1c13", "#2d4a5e", "#97731f", "#5b6b3a", "#aaa292"]}, {"id": "navy", "name": "深藍金", "kind": "dark", "mood": ["競賽", "產品", "張力", "正式"], "colors": ["#16213f", "#22305a", "#ffffff", "#f5be3c", "#7ac7c4", "#e0532c", "#9aa8ff", "#5d6a8f"]}, {"id": "dusk", "name": "暮紫", "kind": "dark", "mood": ["科技", "AI", "夜晚", "發表會"], "colors": ["#14121f", "#221e35", "#f4f1ff", "#a78bfa", "#34d399", "#f472b6", "#60a5fa", "#4d4769"]}, {"id": "neon", "name": "霓虹黑", "kind": "dark", "mood": ["遊戲", "音樂", "潮流", "科技"], "colors": ["#0c0d10", "#181a20", "#f3f5f0", "#c6f135", "#38d6e8", "#ff5fa2", "#9d8bff", "#4c505c"]}, {"id": "forest", "name": "深林金", "kind": "dark", "mood": ["永續", "自然", "高級", "沉穩"], "colors": ["#10261f", "#1a3930", "#f2efe2", "#e2b653", "#7fcf9b", "#ee8a5c", "#86b8e6", "#4d6a5f"]}, {"id": "wine", "name": "酒紅", "kind": "dark", "mood": ["晚宴", "餐飲", "藝文", "奢華"], "colors": ["#2b0f1a", "#421b2a", "#fbeee6", "#f2a65a", "#f08a9b", "#8fc9b5", "#c3a6f0", "#774a5a"]}, {"id": "carbon", "name": "碳黑橘", "kind": "dark", "mood": ["工程", "汽車", "運動", "力量"], "colors": ["#17181a", "#242629", "#f2f2f0", "#ff7a2f", "#5fc3e8", "#f3c63f", "#a9de7c", "#565a60"]}, {"id": "abyss", "name": "深海珊瑚", "kind": "dark", "mood": ["海洋", "科學", "神祕", "沉浸"], "colors": ["#06222e", "#0e3443", "#e9f7f8", "#ff8a70", "#4fd1c5", "#f6c85f", "#8fb4ff", "#3f6473"]}, {"id": "chalkboard", "name": "黑板", "kind": "dark", "mood": ["教學", "校園", "懷舊", "親切"], "colors": ["#24372f", "#2e453b", "#f4f3ea", "#ffd866", "#ff9e9e", "#9fdcf5", "#b9e59a", "#5f7a6e"]}, {"id": "aurora", "name": "極光", "kind": "dark", "mood": ["太空", "未來", "AI", "夢幻"], "colors": ["#0b1030", "#171e4a", "#eef1ff", "#5ce1e6", "#ff7ac3", "#ffd166", "#9b8cff", "#464f86"]}, {"id": "espresso", "name": "濃縮咖啡", "kind": "dark", "mood": ["質感", "餐飲", "爵士", "溫暖"], "colors": ["#1f1713", "#30251f", "#f6ece0", "#e0a878", "#9cc0a4", "#e3766a", "#9fb3d9", "#655349"]}, {"id": "sun", "name": "太陽黃", "kind": "vivid", "mood": ["大膽", "活動", "海報", "歡樂"], "colors": ["#ffd43b", "#fff8dc", "#1a1708", "#b3210f", "#1a1708", "#0b6e69", "#3d3fb0", "#b89a2a"]}, {"id": "cobalt", "name": "鈷藍", "kind": "vivid", "mood": ["大膽", "品牌", "科技", "清晰"], "colors": ["#1b3bdb", "#2a49e4", "#ffffff", "#ffe14a", "#8ff0d0", "#ff9fb8", "#b9c6ff", "#6f87f0"]}, {"id": "tomato", "name": "番茄紅", "kind": "vivid", "mood": ["熱情", "宣言", "餐飲", "海報"], "colors": ["#b92b1a", "#9f2213", "#fff6ec", "#ffe08a", "#ffc2a8", "#b8f0dc", "#d9d0ff", "#dd7a69"]}, {"id": "grape", "name": "葡萄紫", "kind": "vivid", "mood": ["創意", "娛樂", "青年", "大膽"], "colors": ["#5b2a86", "#6b389a", "#ffffff", "#ffd54a", "#7ff0c8", "#ff9ecb", "#a9c8ff", "#9a74bf"]}], "font": [{"id": "sans", "name": "思源黑體", "mood": ["通用", "清楚", "專業"], "note": "最穩，什麼場合都能用", "css": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"}, {"id": "light", "name": "細黑體", "mood": ["優雅", "現代", "時尚", "留白"], "note": "標題很細，字要大、頁面要空", "css": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap"}, {"id": "heavy", "name": "特黑", "mood": ["強烈", "海報", "宣言"], "note": "英數特別粗，適合大數字", "css": "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"}, {"id": "tech", "name": "科技黑體", "mood": ["科技", "新創", "AI", "產品"], "note": "英數有個性，適合產品名", "css": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"}, {"id": "geo", "name": "幾何黑體", "mood": ["俐落", "品牌", "現代"], "note": "昭源黑體＋幾何英文；部分字形為香港標準", "css": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Chiron+Hei+HK:wght@400;600;800&display=swap"}, {"id": "serif", "name": "宋體標題", "mood": ["人文", "正式", "報告"], "note": "標題宋體、內文黑體，好讀又有份量", "css": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"}, {"id": "book", "name": "全宋體", "mood": ["書籍", "文學", "歷史", "學術"], "note": "整份都是襯線字，像一本書", "css": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Noto+Serif+TC:wght@400;500;700;900&display=swap"}, {"id": "classic", "name": "雜誌宋體", "mood": ["時尚", "雜誌", "高級"], "note": "英數粗細對比大，數字很漂亮", "css": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"}, {"id": "sung", "name": "昭源宋體", "mood": ["典雅", "藝文", "品牌"], "note": "比思源宋柔和；部分字形為香港標準", "css": "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;800&family=Chiron+Sung+HK:wght@400;600;800&display=swap"}, {"id": "ming", "name": "仙人掌明體", "mood": ["東方", "古典", "詩意"], "note": "只有一種粗細，標題靠大小區分", "css": "https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;500;700&display=swap"}, {"id": "kai", "name": "霞鶩文楷", "mood": ["溫暖", "故事", "書信", "教育"], "note": "楷書，像手寫信；國小教材也適合", "css": "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap"}, {"id": "kai-head", "name": "文楷標題", "mood": ["文化", "東方", "親切"], "note": "標題楷體、內文黑體", "css": "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"}, {"id": "round", "name": "圓體", "mood": ["可愛", "親子", "健康", "友善"], "note": "有完整粗細的圓體", "css": "https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Chiron+GoRound+TC:wght@400;700;900&display=swap"}, {"id": "huninn", "name": "粉圓體", "mood": ["可愛", "活潑", "校園", "生活"], "note": "台灣常見的圓體，只有一種粗細", "css": "https://fonts.googleapis.com/css2?family=Huninn&display=swap"}, {"id": "hand", "name": "芫荽手寫", "mood": ["手寫", "日記", "活動", "輕鬆"], "note": "標題手寫感，內文用文楷維持好讀", "css": "https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap"}, {"id": "poster", "name": "滑油海報", "mood": ["海報", "復古", "運動", "標語"], "note": "標題窄而高，適合短句大字", "css": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=WDXL+Lubrifont+TC&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"}, {"id": "retro", "name": "朱古力黑體", "mood": ["復古", "電影", "文青"], "note": "舊電影字幕的味道，只有一種粗細", "css": "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Chocolate+Classical+Sans&display=swap"}, {"id": "mono", "name": "等寬", "mood": ["程式", "技術", "極客"], "note": "英數等寬；英文長句會變寬，注意換行", "css": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"}], "look": [{"id": "soft", "name": "柔和", "use": "預設：白卡片、淡陰影、圓角"}, {"id": "flat", "name": "扁平", "use": "沒有陰影和外框，只靠色塊"}, {"id": "line", "name": "線框", "use": "透明底、細線、直角，學術或建築感"}, {"id": "block", "name": "粗框硬陰影", "use": "黑粗框加位移陰影，大膽、年輕"}, {"id": "glass", "name": "玻璃", "use": "半透明卡片，配深色或有底紋的背景"}, {"id": "round", "name": "大圓角", "use": "很圓、很軟，親子或健康主題"}, {"id": "editorial", "name": "雜誌", "use": "沒有卡片，只有上緣一條粗線"}, {"id": "tint", "name": "淡彩", "use": "卡片用重點色的淡色，溫和又有色彩"}], "bg": [{"id": "none", "name": "素色", "use": "預設"}, {"id": "grid", "name": "方格", "use": "設計稿、工程、數學"}, {"id": "dots", "name": "圓點", "use": "筆記本、輕鬆"}, {"id": "lines", "name": "橫線", "use": "稿紙、書寫"}, {"id": "diagonal", "name": "斜紋", "use": "活動、運動"}, {"id": "glow", "name": "光暈", "use": "發表會、科技；深色最好看"}, {"id": "mesh", "name": "漸層", "use": "品牌、創意、柔和"}, {"id": "circles", "name": "大圓", "use": "幾何裝飾，留白多的頁面"}, {"id": "band", "name": "側邊色條", "use": "左緣一條重點色，有系列感"}, {"id": "frame", "name": "內框", "use": "邀請函、典雅、證書感"}], "combos": [{"id": "safe-report", "name": "穩重報告", "mood": ["期末報告", "數據", "商業", "正式"], "theme": "report", "font": "sans", "look": "soft", "bg": "none"}, {"id": "corporate", "name": "企業提案", "mood": ["企業", "醫療", "信任", "專業"], "theme": "sky", "font": "geo", "look": "soft", "bg": "band"}, {"id": "academic", "name": "學術論文", "mood": ["研究", "口試", "論文", "嚴謹"], "theme": "newsprint", "font": "book", "look": "line", "bg": "none"}, {"id": "gallery-white", "name": "美術館", "mood": ["極簡", "攝影", "作品集", "冷靜"], "theme": "mono", "font": "light", "look": "editorial", "bg": "none"}, {"id": "architect", "name": "建築圖面", "mood": ["建築", "工業", "設計", "理性"], "theme": "concrete", "font": "geo", "look": "line", "bg": "grid"}, {"id": "keynote-dark", "name": "產品發表會", "mood": ["發表會", "產品", "科技", "晚上"], "theme": "dusk", "font": "tech", "look": "glass", "bg": "glow"}, {"id": "final-stage", "name": "決賽舞台", "mood": ["競賽", "決賽", "張力", "正式"], "theme": "navy", "font": "heavy", "look": "glass", "bg": "glow"}, {"id": "ai-future", "name": "未來感", "mood": ["AI", "太空", "未來", "科技"], "theme": "aurora", "font": "tech", "look": "glass", "bg": "mesh"}, {"id": "hacker", "name": "終端機", "mood": ["程式", "資安", "技術", "極客"], "theme": "neon", "font": "mono", "look": "line", "bg": "grid"}, {"id": "engineering", "name": "工程橘", "mood": ["工程", "汽車", "運動", "力量"], "theme": "carbon", "font": "heavy", "look": "flat", "bg": "diagonal"}, {"id": "neo-brutal", "name": "粗框海報", "mood": ["大膽", "年輕", "工作坊", "活動"], "theme": "sun", "font": "heavy", "look": "block", "bg": "none"}, {"id": "bold-brand", "name": "滿版品牌", "mood": ["品牌", "宣言", "大膽", "行銷"], "theme": "cobalt", "font": "geo", "look": "flat", "bg": "circles"}, {"id": "manifesto", "name": "紅色宣言", "mood": ["宣言", "倡議", "熱情", "海報"], "theme": "tomato", "font": "poster", "look": "flat", "bg": "none"}, {"id": "party", "name": "派對紫", "mood": ["娛樂", "青年", "活動", "歡樂"], "theme": "grape", "font": "round", "look": "round", "bg": "dots"}, {"id": "magazine", "name": "時尚雜誌", "mood": ["雜誌", "時尚", "品牌", "高級"], "theme": "cream", "font": "classic", "look": "editorial", "bg": "none"}, {"id": "oriental", "name": "朱印文人", "mood": ["東方", "文化", "歷史", "書法"], "theme": "vermilion", "font": "ming", "look": "line", "bg": "frame"}, {"id": "storybook", "name": "故事書", "mood": ["故事", "教育", "溫暖", "閱讀"], "theme": "latte", "font": "kai", "look": "tint", "bg": "none"}, {"id": "classroom", "name": "黑板教室", "mood": ["教學", "校園", "懷舊", "國小"], "theme": "chalkboard", "font": "hand", "look": "line", "bg": "none"}, {"id": "notebook", "name": "手帳", "mood": ["手寫", "日記", "旅行", "輕鬆"], "theme": "terracotta", "font": "hand", "look": "tint", "bg": "dots"}, {"id": "kids", "name": "親子圓滾滾", "mood": ["親子", "可愛", "健康", "友善"], "theme": "coral", "font": "round", "look": "round", "bg": "circles"}, {"id": "sweet", "name": "櫻花甜點", "mood": ["甜美", "節慶", "可愛", "溫柔"], "theme": "sakura", "font": "huninn", "look": "round", "bg": "dots"}, {"id": "green-life", "name": "綠色生活", "mood": ["環境", "永續", "健康", "教育"], "theme": "mint", "font": "round", "look": "soft", "bg": "circles"}, {"id": "teahouse", "name": "茶席", "mood": ["飲食", "自然", "安靜", "農業"], "theme": "matcha", "font": "kai-head", "look": "flat", "bg": "frame"}, {"id": "seaside", "name": "海邊", "mood": ["旅遊", "海洋", "環境", "清涼"], "theme": "lagoon", "font": "geo", "look": "round", "bg": "mesh"}, {"id": "deep-sea", "name": "深海科普", "mood": ["科學", "海洋", "沉浸", "紀錄片"], "theme": "abyss", "font": "serif", "look": "glass", "bg": "glow"}, {"id": "nature-premium", "name": "深林高級", "mood": ["永續", "高級", "沉穩", "品牌"], "theme": "forest", "font": "sung", "look": "flat", "bg": "frame"}, {"id": "banquet", "name": "晚宴", "mood": ["晚宴", "餐飲", "藝文", "奢華"], "theme": "wine", "font": "classic", "look": "editorial", "bg": "frame"}, {"id": "jazz-bar", "name": "爵士酒吧", "mood": ["餐飲", "爵士", "復古", "電影"], "theme": "espresso", "font": "retro", "look": "flat", "bg": "glow"}, {"id": "soft-dream", "name": "柔和夢境", "mood": ["心理", "創意", "夢幻", "柔和"], "theme": "lavender", "font": "sung", "look": "glass", "bg": "mesh"}, {"id": "startup", "name": "新創極簡", "mood": ["新創", "設計", "科技", "極簡"], "theme": "ink", "font": "tech", "look": "flat", "bg": "none"}]};
+      const AXES = ["theme", "font", "look", "bg"];
+      const PREVIEWS = ["layouts/points.html#1", "layouts/cover.html#1", "layouts/category.html#1", "layouts/statement.html#3", "layouts/schedule.html#4"];
+      const $ = (id) => document.getElementById(id);
+      const current = { theme: "report", font: "sans", look: "soft", bg: "none" };
+
+      const query = new URLSearchParams(location.search);
+      for (const axis of AXES) {
+        if (DATA[axis].some((x) => x.id === query.get(axis))) current[axis] = query.get(axis);
+      }
+
+      function swatch(theme) {
+        const { colors } = DATA.theme.find((t) => t.id === theme);
+        return `<span class="sw">${[0, 2, 3, 4, 5, 6].map((i) => `<i style="background: ${colors[i]}"></i>`).join("")}</span>`;
+      }
+
+      function addButton(box, item, picture, choose) {
+        const button = document.createElement("button");
+        button.innerHTML = `${picture}${item.name}<small>${(item.mood ?? [item.use]).join("・")}</small>`;
+        button.dataset.id = item.id;
+        button.onclick = () => {
+          Object.assign(current, choose);
+          draw();
+        };
+        $(box).append(button);
+      }
+
+      function draw() {
+        const style = new URLSearchParams(current);
+        for (const frame of document.querySelectorAll("iframe")) {
+          const [file, page] = frame.dataset.u.split("#");
+          frame.contentWindow.location.replace(new URL(`${file}?${style}&show=all#${page}`, location.href).href);
+        }
+        for (const axis of AXES) {
+          for (const b of $(axis).children) b.classList.toggle("on", b.dataset.id === current[axis]);
+        }
+        DATA.combos.forEach((c, i) => $("combos").children[i].classList.toggle("on", AXES.every((axis) => c[axis] === current[axis])));
+        $("out").textContent = `<body ${AXES.map((axis) => `data-${axis}="${current[axis]}"`).join(" ")}>`;
+      }
+
+      for (const { theme, font, look, bg, ...combo } of DATA.combos) addButton("combos", combo, swatch(theme), { theme, font, look, bg });
+      for (const axis of AXES) {
+        for (const item of DATA[axis]) addButton(axis, item, axis === "theme" ? swatch(item.id) : "", { [axis]: item.id });
+      }
+      for (const u of PREVIEWS) {
+        const frame = Object.assign(document.createElement("iframe"), { title: "預覽" });
+        frame.dataset.u = u;
+        $("prev").append(frame);
+      }
+      $("copy").onclick = async () => {
+        await navigator.clipboard.writeText($("out").textContent);
+        $("copy").textContent = "已複製";
+        setTimeout(() => ($("copy").textContent = "複製"), 1200);
+      };
+      draw();
+    </script>
+  </body>
+</html>

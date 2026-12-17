@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>專題決賽：StudyMate</title>
+    <meta name="description" content="畢業專題／競賽發表：問題 → 解法 → Demo → 成果 → 比較 → 未來" />
+    <link rel="stylesheet" href="../engine/deck.css" />
+    <style>
+      /* 這份範本自己的風格；想回到主題預設，刪掉整段 style 即可 */
+
+      /* 產品發表會：光暈背景、玻璃卡片、大標題 */
+      .slide { background: radial-gradient(1100px 760px at 88% -8%, rgba(122, 199, 196, 0.26), transparent 70%), radial-gradient(1000px 700px at 4% 108%, rgba(245, 190, 60, 0.15), transparent 70%), var(--bg); }
+      h2 { font-size: 68px; }
+      .card, .node:not(.fill), table.matrix { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); }
+
+      /* 卡片裡的系統畫面 */
+      .ui { --sub: #66708c; display: flex; flex-direction: column; justify-content: center; gap: 18px; box-sizing: border-box; padding: 26px; border-radius: 18px; background: #f7f8fc; color: #1b2542; font-size: 31px; line-height: 1.5; }
+      .ui p { padding: 20px 24px; border: 1px solid #e2e6f0; border-radius: 14px; background: #fff; }
+      .ui b { display: block; }
+      .ui .ok { background: #e3f3f1; }
+      .ui .note { background: #fdf3da; }
+      .ui .wrong { border-color: #e0532c; }
+      .ui .wrong b { color: #c23b1c; }
+      .product { display: flex; flex-direction: column; gap: 30px; }
+      .product .ui { flex: 1; }
+      .product .item { gap: 24px; }
+      .product h3 + .sub { font-size: 28px; }
+
+      /* 教師後台 */
+      .admin { display: grid; grid-template-columns: 190px 1fr; gap: 22px; height: 100%; border-radius: 0; font-size: 24px; }
+      .admin nav { padding: 22px 18px; border-radius: 14px; background: #fff; line-height: 2.2; color: var(--sub); }
+      .admin nav b { color: #1b2542; }
+      .admin nav b:first-child { color: #3d5bd9; }
+      .admin .stack { gap: 18px; }
+      .admin .grid-3 { gap: 18px; }
+      .admin .grid-3 b { font-size: 38px; line-height: 1.2; }
+      .admin .heatmap { display: grid; flex: 1; align-content: space-evenly; grid-template-columns: 120px repeat(8, 1fr); gap: 6px; align-items: center; font-size: 22px; }
+      .heatmap i { height: 46px; border-radius: 7px; background: #f7d488; }
+      .heatmap .l1 { background: #a9ddd9; }
+      .heatmap .l2 { background: #4fb3ae; }
+      .heatmap .l3 { background: #e0532c; }
+      .heatmap h3 { grid-column: 1 / -1; font-size: 26px; }
+      .feature-list .card { gap: 10px; padding: 24px 30px; }
+      .feature-list .card h3 { font-size: 36px; color: var(--accent); }
+      .feature-list .sub { font-size: 29px; }
+    </style>
+  </head>
+  <body data-theme="navy" data-font="sans" data-look="soft" data-bg="none">
+    <!-- 整份範本：畢業專題決賽／競賽發表（約 10 分鐘）：問題 → 解法 → Demo → 架構 → 成果 → 未來
+         用法：複製這個檔案（留在 decks/ 裡，或搬到上一層並把 ../ 路徑改掉），再換成你的內容。
+         內容、數據、人名都是虛構的示意。講稿在每張的 data-notes，按 N 顯示。 -->
+    <div id="stage">
+      <section class="slide on-photo" data-notes="各位評審好，我們是第三組，作品叫 StudyMate。">
+        <div class="photo bleed" data-b="0" data-fx="zoom"><img src="../assets/photos/laptop-notes.jpg" alt="" /></div>
+        <div class="shade side"></div>
+        <div class="page middle">
+          <div class="kicker" data-b="0">2026 實務專題決賽 ・ 第 3 組</div>
+          <h1 class="h-xl" data-b="0">StudyMate<br />知道你<span class="em">卡在哪</span><br />的 AI 學伴</h1>
+          <p class="sub" data-b="0" data-at="0.4">從一份講義，自動生成個人化的互動課程</p>
+          <div class="team" data-b="0" data-at="0.6"><b>王小明</b><b>陳小華</b><b>林大同</b><b>張美玲</b></div>
+        </div>
+        <div class="src" data-b="0">照片：Unsplash</div>
+      </section>
+      <section class="slide" data-notes="這是一個三十人的班級。（按一下）有九個人卡住了，但沒有舉手。（按一下）另外六個人早就會了，正在發呆。老師只有一個。">
+        <div class="page split">
+          <div class="middle">
+            <div class="kicker" data-b="0">The Problem</div>
+            <h2 data-b="0">一個老師，<br />面對 30 種進度</h2>
+            <div class="item c3" data-b="1" data-fx="left"><span class="disp-num sm">9</span><b>人卡住了，但沒有舉手</b></div>
+            <div class="item c2" data-b="2" data-fx="left"><span class="disp-num sm">6</span><b>人早就會了，正在發呆</b></div>
+          </div>
+          <figure data-chart="people">
+            <script type="application/json">
+              {
+                "count": 30,
+                "rows": 5,
+                "groups": [
+                  {"at": [2, 8, 11, 13, 18, 20, 23, 27, 29], "color": "accent-3", "beat": 1},
+                  {"at": [3, 6, 10, 15, 21, 24], "color": "accent-2", "beat": 2}
+                ]
+              }
+            </script>
+          </figure>
+        </div>
+        <div class="src" data-b="0">一個班級的示意，非實際數據</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="我們的做法分成三步。（按一下）老師上傳講義。（按一下）兩個 AI 代理人，一個出題、一個審題。（按一下）學生答錯時，換一種方式再教一次。">
+        <div class="kicker" data-b="0">Our Solution</div>
+        <h2 data-b="0">三步驟，課程自己長出來</h2>
+        <div class="fill grid-3">
+          <div class="card product" data-b="1">
+            <div class="item"><span class="disp-num sm">1</span><div><h3>上傳講義</h3><p class="sub">PDF、投影片都可以</p></div></div>
+            <div class="ui"><p class="center"><b>⬆</b><b>一次函數講義.pdf</b><span class="sub">24 頁 ・ 6 個重點</span></p></div>
+          </div>
+          <div class="card product" data-b="2">
+            <div class="item"><span class="disp-num sm">2</span><div><h3>AI 出題與審題</h3><p class="sub">一個出題，一個把關</p></div></div>
+            <div class="ui"><p><b>出題代理人</b><span class="sub">y = 3x + 2 的斜率是？</span></p><p class="note"><b>審題代理人</b><span class="sub">通過，建議加圖形選項</span></p></div>
+          </div>
+          <div class="card product" data-b="3">
+            <div class="item"><span class="disp-num sm">3</span><div><h3>依程度補救</h3><p class="sub">答錯就換一種方式教</p></div></div>
+            <div class="ui"><p class="wrong"><b>✕ 截距看成斜率</b><span class="sub">系統判斷：觀念混淆</span></p><p class="ok"><b>補救關：拖曳直線</b><span class="sub">換一種題型再學一次</span></p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">介面為示意，請換成系統實際畫面</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="這是老師的後台。（按一下）熱力圖裡紅色的格子，代表還沒學會。（按一下）系統標出兩位同學，都卡在單元四和五。（按一下）老師確認後，可以一鍵派送補救關。">
+        <div class="kicker" data-b="0">Demo ・ 老師端</div>
+        <h2 data-b="0">打開後台，一眼看出誰需要幫忙</h2>
+        <div class="fill split wide-left">
+          <div class="browser" data-b="0">
+            <div class="bar"><i></i><i></i><i></i><span>studymate.example/class/802</span></div>
+            <div class="view">
+              <div class="ui admin">
+                <nav><b>StudyMate</b><b>班級總覽</b>課程<br />題庫<br />報表</nav>
+                <div class="stack">
+                  <div class="grid-3">
+                    <p><span class="sub">平均進度</span><b>72%</b></p>
+                    <p><span class="sub">今日上線</span><b>26 / 30</b></p>
+                    <p><span class="sub">需要幫忙</span><b>2 人</b></p>
+                  </div>
+                  <div class="heatmap">
+                    <h3>八年二班 ・ 掌握度</h3>
+                    <span></span><span class="sub">單元 1</span><span class="sub">單元 2</span><span class="sub">單元 3</span><span class="sub">單元 4</span><span class="sub">單元 5</span><span class="sub">單元 6</span><span class="sub">單元 7</span><span class="sub">單元 8</span>
+                    <b>王○明</b><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i>
+                    <b>陳○華</b><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i>
+                    <b>林○同</b><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i>
+                    <b>張○玲</b><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i>
+                    <b>李○豪</b><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i>
+                    <b>黃○君</b><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rows feature-list">
+            <div class="card middle" data-b="1" data-fx="left"><h3>掌握度熱力圖</h3><p class="sub">紅色是還沒學會的單元</p></div>
+            <div class="card middle" data-b="2" data-fx="left"><h3>自動標記卡關學生</h3><p class="sub">兩位同學都卡在單元 4、5</p></div>
+            <div class="card middle" data-b="3" data-fx="left"><h3>一鍵派送補救關</h3><p class="sub">老師確認後才會送出</p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">介面為示意，請換成系統實際畫面</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="架構分成三層，最上面是使用者。（按一下）中間是服務端，核心是出題和審題兩個代理人，互相把關。（按一下）下面是資料層，講義存在向量資料庫裡，出題時會先檢索。">
+        <div class="kicker" data-b="0">Architecture</div>
+        <h2 data-b="0">兩個代理人互相把關，是系統的核心</h2>
+        <figure class="fill" data-chart="layers">
+          <script type="application/json">
+            {
+              "layers": [
+                {"name": "使用者端", "nodes": [{"text": "學生端", "sub": "Next.js"}, {"text": "教師後台", "sub": "Next.js"}]},
+                {"name": "服務端", "nodes": [{"text": "API", "sub": "FastAPI"}, {"text": "出題代理人", "sub": "LLM", "tone": "strong"}, {"text": "審題代理人", "sub": "LLM", "tone": "strong"}, {"text": "背景任務", "sub": "Celery"}]},
+                {"name": "資料層", "nodes": [{"text": "PostgreSQL", "sub": "課程與作答"}, {"text": "向量資料庫", "sub": "講義檢索"}, {"text": "Redis", "sub": "佇列與快取"}]}
+              ],
+              "links": [["學生端", "API"], ["教師後台", "API"], ["API", "PostgreSQL"], ["出題代理人", "向量資料庫"], ["背景任務", "Redis"]],
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="我們在兩所學校試行八週。（按一下）三組都有進步，後段學生進步最多，從 31% 到 70%。（按一下）全體平均提升 23 個百分點。要說明的是，這次沒有對照組，下一階段會補上。">
+        <div class="kicker" data-b="0">Results</div>
+        <h2 data-b="0">後段學生進步最多：及格率從 31% 到 70%</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="dumbbell">
+            <script type="application/json">
+              {
+                "names": ["試行前", "第 8 週"],
+                "items": [["前段", 82, 91], ["中段", 61, 82], ["後段", 31, 70]],
+                "unit": "%",
+                "ticks": [20, 40, 60, 80, 100],
+                "values": true,
+                "beat": 1
+              }
+            </script>
+          </figure>
+          <div class="card middle" data-b="2" data-fx="left"><span class="disp-num sm">+23</span><h3>個百分點</h3><p class="sub">全體 58% → 81%<br />312 位學生、8 週</p></div>
+        </div>
+        <div class="src" data-b="0">數學及格率，三組人數相同；沒有對照組，僅呈現前後變化。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="和現有方案比較。（按一下）個人化，家教做得到，但很貴。（按一下）互動題型……（按一下）老師可編輯……（按一下）自動補救。四項都有的只有我們。">
+        <div class="kicker" data-b="0">Comparison</div>
+        <h2 data-b="0">四項都做到的，只有 StudyMate</h2>
+        <table class="matrix fill">
+          <thead>
+            <tr><th></th><th class="us em">StudyMate</th><th>影音課程</th><th>題庫 App</th><th>家教</th></tr>
+          </thead>
+          <tbody>
+            <tr data-b="1" data-fx="left"><td>依程度個人化</td><td class="us"><span class="yes"></span></td><td><span class="no"></span></td><td><span class="part"></span></td><td><span class="yes"></span></td></tr>
+            <tr data-b="2" data-fx="left"><td>互動題型</td><td class="us"><span class="yes"></span></td><td><span class="part"></span></td><td><span class="no"></span></td><td><span class="no"></span></td></tr>
+            <tr data-b="3" data-fx="left"><td>老師可編輯內容</td><td class="us"><span class="yes"></span></td><td><span class="no"></span></td><td><span class="no"></span></td><td><span class="part"></span></td></tr>
+            <tr data-b="4" data-fx="left"><td>自動補救</td><td class="us"><span class="yes"></span></td><td><span class="no"></span></td><td><span class="part"></span></td><td><span class="yes"></span></td></tr>
+            <tr data-b="4" data-fx="left"><td>每月費用</td><td class="us"><b>$290</b></td><td>$599</td><td>$199</td><td>$4,800</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-b="0">✓ 有　△ 部分　✕ 無。價格與功能為虛構示意</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）我們一月開始訪談老師，四月做出第一版。六月發現單一 AI 出的題目錯誤太多，決定推翻重做，改成兩個代理人互相檢查。九月到兩所學校試行，然後走到今天。">
+        <div class="kicker" data-b="0">Journey</div>
+        <h2 data-b="0">最重要的一步，是六月決定推翻重做</h2>
+        <div class="fill tl-h">
+          <div data-b="1" data-fx="pop"><span class="when">01 月</span><b>訪談 12 位老師</b><span class="sub">確認「出題太花時間」</span></div>
+          <div data-b="1" data-fx="pop" data-at="0.15"><span class="when">04 月</span><b>第一版上線</b><span class="sub">3 種題型、20 人測試</span></div>
+          <div class="c3" data-b="1" data-fx="pop" data-at="0.3"><span class="when">06 月</span><b>推翻重做</b><span class="sub">單一 AI 錯題率太高，改成雙代理人</span></div>
+          <div data-b="1" data-fx="pop" data-at="0.45"><span class="when">09 月</span><b>兩校試行</b><span class="sub">312 位學生、8 週</span></div>
+          <div data-b="1" data-fx="pop" data-at="0.6"><span class="when">12 月</span><b>決賽</b><span class="sub">今天</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="接下來三件事。（按一下）先加入對照組，確認成效。（按一下）再擴大到十所學校。（按一下）最後加入新學科。">
+        <div class="kicker" data-b="0">What's Next</div>
+        <h2 data-b="0">下一步：先驗證，再擴大</h2>
+        <div class="fill grid-3">
+          <div class="card between-y" data-b="1"><i data-icon="chart" class="ic lg"></i><div><div class="kicker">2027 Q1</div><h3>加入對照組</h3><p class="sub">同一年級分兩組，確認進步來自系統</p></div></div>
+          <div class="card between-y" data-b="2"><i data-icon="users" class="ic lg"></i><div><div class="kicker">2027 Q2</div><h3>擴大到 10 所學校</h3><p class="sub">其中 4 所在偏鄉，測試離線模式</p></div></div>
+          <div class="card between-y" data-b="3"><i data-icon="puzzle" class="ic lg"></i><div><div class="kicker">2027 Q3</div><h3>自然與英文</h3><p class="sub">新增 6 種題型，開放老師自製</p></div></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="這是我們的團隊。">
+        <div class="kicker" data-b="0">Team</div>
+        <h2 data-b="0">組員與分工</h2>
+        <div class="fill grid-4">
+          <div class="card person c1" data-b="0" data-at="0.0"><span class="avatar">王</span><h3>王小明</h3><p class="sub">組長・後端</p><ul><li>系統架構與 API</li><li>部署與監控</li></ul></div>
+          <div class="card person c2" data-b="0" data-at="0.1"><span class="avatar">陳</span><h3>陳小華</h3><p class="sub">前端</p><ul><li>學生端與教師後台</li><li>互動題型</li></ul></div>
+          <div class="card person c3" data-b="0" data-at="0.2"><span class="avatar">林</span><h3>林大同</h3><p class="sub">AI</p><ul><li>雙代理人流程</li><li>講義檢索</li></ul></div>
+          <div class="card person c4" data-b="0" data-at="0.3"><span class="avatar">張</span><h3>張美玲</h3><p class="sub">研究</p><ul><li>訪談與試行</li><li>數據分析</li></ul></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="我們希望讓每個人都有自己的老師。謝謝評審。">
+        <div class="page split wide-left mid">
+          <div class="middle">
+            <h1 data-b="0">讓每個人<br />都有<span class="em">自己的老師</span></h1>
+            <p class="sub body-lg" data-b="0" data-at="0.4">謝謝評審，歡迎提問</p>
+          </div>
+          <figure class="qr" data-b="0" data-fx="pop" data-at="0.5"><img src="../assets/qr-sample.svg" alt="QR code" /><figcaption>掃碼試用</figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

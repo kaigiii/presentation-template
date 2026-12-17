@@ -1,0 +1,451 @@
+/* =====================================================================
+   LAYOUT — 內容怎麼擺：填滿、分欄、對齊。位置用這些類別排，不要寫座標
+   ===================================================================== */
+
+/* ---------- 標題以下用 .fill 填滿；沒有上方標題的整頁用 .page ---------- */
+.slide:has(> .fill, > .page) {
+  display: flex;
+  flex-direction: column;
+}
+.slide > .fill,
+.stack > .fill {
+  flex: 1;
+  min-height: 0;
+  margin-top: 40px;
+}
+.slide > .page {
+  flex: 1;
+  min-height: 0;
+}
+/* 最下面有資料來源時讓出位置 */
+.slide:has(> .fill + .src) {
+  padding-bottom: 100px;
+}
+
+/* ---------- 欄與列 ---------- */
+.grid-2,
+.grid-3,
+.grid-4,
+.grid-5 {
+  display: grid;
+  gap: 32px;
+}
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.fill:is(.grid-2, .grid-3, .grid-4, .grid-5),
+.rows {
+  grid-auto-rows: minmax(0, 1fr);
+}
+.rows {
+  display: grid;
+  gap: 26px;
+}
+.row {
+  display: flex;
+  gap: 36px;
+}
+.row.mid {
+  align-items: center;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.page > .stack {
+  gap: 32px;
+}
+/* 內容在中間、靠下、或上下分開 */
+.middle,
+.between-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+.middle.bottom {
+  justify-content: flex-end;
+  padding-bottom: 60px;
+}
+.between-y {
+  justify-content: space-between;
+  padding: 50px 0 70px;
+}
+.card.between-y {
+  padding: 40px 44px;
+}
+.middle > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.middle > :is(.tag, .pill, .rule) {
+  align-self: flex-start;
+}
+.middle.center {
+  align-items: center;
+}
+.middle.center > :is(.tag, .pill, .rule) {
+  align-self: center;
+}
+.middle > .full {
+  width: 100%;
+}
+.card.middle h3 {
+  font-size: 52px;
+}
+.page.middle > .sub {
+  font-size: 40px;
+}
+.center {
+  text-align: center;
+}
+.center .team {
+  justify-content: center;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.center-y {
+  justify-content: center;
+}
+.baseline {
+  align-items: baseline;
+}
+.wide-gap {
+  gap: 60px;
+}
+.tags {
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+.below {
+  margin-top: 30px;
+}
+.overlay {
+  display: grid;
+}
+.overlay > * {
+  grid-area: 1 / 1;
+}
+.slide > .at-right {
+  position: absolute;
+  top: 130px;
+  right: 120px;
+}
+.slide > .at-center {
+  align-self: center;
+}
+
+/* ---------- 左右分欄；wide-left / wide-right 讓一邊是主角 ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 50px;
+}
+.split.wide-gap {
+  gap: 100px;
+}
+.split.wide-left {
+  grid-template-columns: minmax(0, 1fr) 460px;
+}
+.split.wide-right {
+  grid-template-columns: 460px minmax(0, 1fr);
+}
+.split.portrait {
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 100px;
+}
+.split.chapter {
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 140px;
+}
+.split.map-page {
+  grid-template-columns: 700px minmax(0, 1fr);
+  gap: 120px;
+}
+.split.mid {
+  align-items: center;
+}
+.split > * {
+  min-width: 0;
+  min-height: 0;
+}
+/* 左右成對，中間放箭頭；每三個一列 */
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 26px 0;
+  align-items: stretch;
+}
+.pairs.headed {
+  grid-template-rows: auto;
+}
+.pairs > i {
+  place-self: center;
+}
+.duel,
+.from-to {
+  display: grid;
+  grid-template-columns: 1fr 140px 1fr;
+  align-items: center;
+  text-align: center;
+}
+.duel b {
+  font-size: 40px;
+}
+.duel i {
+  font-size: 70px;
+  font-style: normal;
+  font-weight: 900;
+  color: var(--sub);
+}
+.from-to .icon {
+  justify-self: center;
+}
+
+/* ---------- 出血：照片或色塊貼齊投影片邊緣，內容自動讓位 ---------- */
+.backdrop,
+.photo.bleed,
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.slide:has(> .backdrop, > .photo.bleed) {
+  isolation: isolate;
+}
+.photo:is(.bleed, .bleed-left, .bleed-right, .bleed-top) {
+  border-radius: 0;
+}
+.photo:is(.bleed-left, .bleed-right, .bleed-top),
+.side-panel,
+.photo-strips {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 760px;
+}
+.photo.bleed-right,
+.photo-strips {
+  inset: 0 0 0 auto;
+}
+.photo.bleed-top {
+  width: 100%;
+  height: 430px;
+}
+.slide:has(> .bleed-left) {
+  padding-left: 880px;
+}
+.slide:has(> .bleed-left) > .src {
+  left: 880px;
+}
+.slide:has(> .bleed-right, > .photo-strips) {
+  padding-right: 880px;
+}
+.slide:has(> .bleed-right, > .photo-strips) > .pg {
+  right: 880px;
+}
+.slide:has(> .bleed-top) {
+  padding-top: 510px;
+}
+.slide:has(> .side-panel) {
+  padding-left: 820px;
+}
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 700px;
+  padding: 100px 110px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.side-panel b {
+  font-size: 34px;
+  letter-spacing: 0.1em;
+}
+.side-panel .disp-num {
+  color: inherit;
+}
+.photo-strips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 860px;
+}
+.photo-strips .photo {
+  border-radius: 0;
+}
+/* 照片上壓暗，字才看得清楚：預設由下往上，side 由左往右，flat 整張 */
+.shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+.shade.side {
+  background: linear-gradient(90deg, rgba(8, 12, 24, 0.88) 0%, rgba(8, 12, 24, 0.55) 55%, rgba(8, 12, 24, 0.1) 100%);
+}
+.shade.flat {
+  background: rgba(8, 12, 24, 0.62);
+}
+.slide.on-photo {
+  --accent: var(--accent-deep);
+  --ink: #fff;
+  --sub: rgba(255, 255, 255, 0.78);
+  color: #fff;
+}
+.slide.on-photo .kicker {
+  color: rgba(255, 255, 255, 0.85);
+}
+.slide.on-photo .stat .v {
+  color: #fff;
+}
+.slide.dark {
+  --accent: var(--accent-deep);
+  --sub: color-mix(in srgb, var(--on-deep) 74%, transparent);
+  --ink: var(--on-deep);
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+/* ---------- 大字與顏色 ---------- */
+.big.sm {
+  font-size: 72px;
+  white-space: nowrap;
+}
+.big.md {
+  font-size: 150px;
+}
+.big.lg {
+  font-size: 180px;
+  white-space: nowrap;
+}
+.big.xl {
+  font-size: 240px;
+}
+.big.muted {
+  color: var(--muted);
+}
+.struck {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 10px;
+}
+.em2 {
+  color: var(--accent-2);
+}
+.em3 {
+  color: var(--accent-3);
+}
+.em4 {
+  color: var(--accent-4);
+}
+/* 指定零件的顏色：--c 底色、--on 上面的字、--soft 淡色底 */
+.c1 {
+  --c: var(--accent);
+  --on: var(--on-accent);
+  --soft: var(--accent-l);
+}
+.c2 {
+  --c: var(--accent-2);
+  --on: var(--on-accent-2);
+  --soft: color-mix(in srgb, var(--accent-2) 18%, transparent);
+}
+.c3 {
+  --c: var(--accent-3);
+  --on: var(--on-accent-3);
+  --soft: color-mix(in srgb, var(--accent-3) 18%, transparent);
+}
+.c4 {
+  --c: var(--accent-4);
+  --on: var(--on-accent-4);
+  --soft: color-mix(in srgb, var(--accent-4) 18%, transparent);
+}
+
+.good {
+  --c: var(--good);
+  --on: var(--on-good);
+  --soft: color-mix(in srgb, var(--good) 18%, transparent);
+}
+.bad {
+  --c: var(--bad);
+  --on: var(--on-bad);
+  --soft: color-mix(in srgb, var(--bad) 18%, transparent);
+}
+/* 字用這個零件的顏色：<span class="tone good"> */
+.tone {
+  color: var(--c);
+}
+/* 在一列裡推到最右邊 */
+.push {
+  margin-left: auto;
+}
+
+/* ---------- 線條圖示 ---------- */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.icon svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon.lg {
+  width: 72px;
+  height: 72px;
+}
+.icon.xl {
+  width: 140px;
+  height: 140px;
+}
+:is(.c1, .c2, .c3, .c4) > .icon {
+  color: var(--c);
+}
+/* 加底框：<i data-icon="book" class="ic"></i> */
+.icon.ic {
+  box-sizing: border-box;
+  width: 96px;
+  height: 96px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--soft, var(--accent-l));
+  color: var(--c, var(--accent));
+}
+.icon.ic.lg {
+  width: 130px;
+  height: 130px;
+  padding: 30px;
+  border-radius: 34px;
+}
+.icon.ic.xl {
+  width: 220px;
+  height: 220px;
+  padding: 50px;
+  border-radius: 50px;
+}
+.icon.ic.solid {
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on);
+}

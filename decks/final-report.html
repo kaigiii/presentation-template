@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>期末報告：外送員的收入真的比較高嗎？</title>
+    <meta name="description" content="課堂分組報告：背景 → 原因 → 建議 → 結論，含分工與預備問答" />
+    <link rel="stylesheet" href="../engine/deck.css" />
+    <style>
+      /* 這份範本自己的風格；想回到主題預設，刪掉整段 style 即可 */
+
+      /* 右上角的章節導覽 */
+      .trk { position: absolute; top: 92px; right: 120px; display: flex; gap: 8px; }
+      .trk span { padding: 10px 24px; border-bottom: 5px solid var(--line); font-size: 24px; font-weight: 800; color: var(--sub); }
+      .trk .on { border-color: var(--accent); color: var(--accent); }
+
+      /* 大綱卡：名字在最下面 */
+      .part-card { display: flex; flex-direction: column; gap: 16px; }
+      .part-card .disp-num { font-size: 170px; }
+      .part-card > b { margin-top: auto; }
+
+      /* 三個數字、兩年對比 */
+      .then-now { display: grid; grid-template-columns: 1fr 3fr; gap: 12px 30px; margin-top: auto; font-size: 30px; font-weight: 800; }
+      .then-now i { height: 46px; border-radius: 8px; background: var(--accent); }
+      .then-now i:first-child { background: var(--muted); }
+      .head-count .big { margin-top: 20px; font-size: 270px; white-space: nowrap; }
+      .item .meter-bar { height: 40px; }
+      .rest { --c: var(--muted); }
+      .rest .big { color: var(--ink); }
+      .three .disp-num { width: 440px; }
+      .three small { margin-left: 12px; font-size: 42px; }
+
+      /* 現在 → 建議 */
+      .change { display: grid; grid-template-columns: 330px 1fr 100px 570px; align-items: center; padding: 20px 28px 20px 40px; font-size: 38px; }
+      .change .new { display: grid; align-content: center; height: 100%; padding: 0 34px; border-radius: 18px; background: color-mix(in srgb, var(--accent-2) 14%, var(--paper)); color: var(--accent-2); }
+      .change-head { grid-template-columns: 330px 1fr 100px 570px; display: grid; padding: 0 28px 0 40px; margin-top: 30px; }
+      .change-head + .fill { margin-top: 16px; }
+
+      .sources > div { display: grid; grid-template-columns: 400px 1fr; padding-top: 30px; font-size: 32px; line-height: 1.6; }
+      .sources b { color: var(--accent); }
+    </style>
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none">
+    <!-- 整份範本：課堂期末報告（4 人、約 15 分鐘）：背景 → 原因 → 建議 → 結論
+         用法：複製這個檔案（留在 decks/ 裡，或搬到上一層並把 ../ 路徑改掉），再換成你的內容。
+         內容、數據、人名都是虛構的示意。講稿在每張的 data-notes，按 N 顯示。 -->
+    <div id="stage">
+      <section class="slide" data-notes="大家好，我們是第七組，今天的題目是「外送員的收入真的比較高嗎」。">
+        <div class="side-panel" data-b="0" data-fx="wipe"><b>GROUP</b><span class="disp-num">07</span></div>
+        <div class="page middle">
+          <div class="kicker" data-b="0">勞動經濟學 ・ 期末報告</div>
+          <h1 class="h-lg" data-b="0">外送員的收入<br />真的比較高嗎？</h1>
+          <p class="sub" data-b="0" data-at="0.3">零工經濟的現況、原因與政策建議</p>
+          <div class="team" data-b="0" data-at="0.5"><b>王小明</b><b>陳小華</b><b>林大同</b><b>張美玲</b></div>
+        </div>
+      </section>
+      <section class="slide" data-notes="先告訴大家結論：外送的帳面時薪很高，但實際收入不高。（按一下）我們分成四個部分說明：背景、原因、建議，最後是結論。">
+        <div class="kicker" data-b="0">Outline</div>
+        <h2 data-b="0">先講結論：帳面時薪高，實際收入不高</h2>
+        <div class="fill grid-4">
+          <div class="card part-card" data-b="1" data-at="0.0"><span class="disp-num">1</span><h3>背景</h3><p class="sub">外送員有多少人？<br />真的賺比較多嗎？</p><b>王小明</b></div>
+          <div class="card part-card" data-b="1" data-at="0.1"><span class="disp-num">2</span><h3>原因</h3><p class="sub">為什麼年輕人<br />還是選擇外送？</p><b>陳小華</b></div>
+          <div class="card part-card" data-b="1" data-at="0.2"><span class="disp-num">3</span><h3>建議</h3><p class="sub">制度可以<br />怎麼改？</p><b>林大同</b></div>
+          <div class="card part-card" data-b="1" data-at="0.3"><span class="disp-num">4</span><h3>結論</h3><p class="sub">三個重點<br />帶回去</p><b>張美玲</b></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide dark" data-notes="第一部分由我（王小明）說明背景。">
+        <div class="photo bleed-right" data-b="0" data-fx="fade"><img src="../assets/photos/traffic-aerial.jpg" alt="" /></div>
+        <div class="page middle">
+          <span class="disp-num" data-b="0" data-fx="zoom">01</span>
+          <h1 data-b="0">背景</h1>
+          <p class="sub" data-b="0" data-at="0.2">外送員有多少人、賺多少？</p>
+        </div>
+      </section>
+      <section class="slide" data-notes="（按一下）全台大約有十五萬名外送員，五年前只有五萬。（按一下）將近七成沒有職災保險。（按一下）而全職外送員每天平均上線超過九小時。">
+        <div class="trk"><span class="on">背景</span><span>原因</span><span>建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">五年內，外送員人數成長為三倍</h2>
+        <div class="fill split">
+          <div class="card stack head-count" data-b="1">
+            <p class="sub">全台外送員人數</p>
+            <div class="big" data-count="15" data-suffix=" 萬">15 萬</div>
+            <div class="then-now"><i></i><i></i><span class="sub">2021 ・ 5 萬</span><span>2026 ・ 15 萬</span></div>
+          </div>
+          <div class="rows">
+            <div class="card middle c2" data-b="2" data-fx="left"><div class="disp-num sm" data-count="68" data-suffix="%">68%</div><b>沒有職業災害保險</b></div>
+            <div class="card middle c3" data-b="3" data-fx="left"><div class="disp-num sm" data-count="9.4" data-decimals="1" data-suffix=" 小時">9.4 小時</div><b>全職外送員每天平均上線時間</b></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="外送員集中在六都。（按一下）前三名是台北、新北和台中，每一萬人裡超過八十人在外送。">
+        <div class="trk"><span class="on">背景</span><span>原因</span><span>建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">外送員集中在六都，但不只是台北的事</h2>
+        <div class="fill split wide-gap">
+          <div class="middle">
+            <h3 data-b="0">每萬人的外送員人數</h3>
+            <figure class="full" data-chart="bars">
+              <script type="application/json">
+                {"items": [["臺北市", 98], ["新北市", 84], ["臺中市", 81]], "max": 100, "beat": 1}
+              </script>
+            </figure>
+            <p class="sub" data-b="1" data-at="0.6">前三名都超過 80 人，臺中和新北只差 3 人。</p>
+          </div>
+          <figure data-chart="taiwan">
+            <script type="application/json">
+              {
+                "shape": "map",
+                "bins": [20, 45, 75],
+                "values": {
+                  "臺北市": 98,
+                  "新北市": 84,
+                  "臺中市": 81,
+                  "桃園市": 76,
+                  "新竹市": 71,
+                  "高雄市": 66,
+                  "臺南市": 52,
+                  "嘉義市": 49,
+                  "基隆市": 47,
+                  "新竹縣": 44,
+                  "彰化縣": 33,
+                  "宜蘭縣": 28,
+                  "苗栗縣": 26,
+                  "屏東縣": 24,
+                  "花蓮縣": 22,
+                  "雲林縣": 19,
+                  "南投縣": 17,
+                  "嘉義縣": 15,
+                  "臺東縣": 14,
+                  "澎湖縣": 9,
+                  "金門縣": 8,
+                  "連江縣": 2
+                }
+              }
+            </script>
+          </figure>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源；縣市界：內政部／g0v</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="帳面上外送時薪是 212 元。（按一下）扣掉油錢、保養、手機網路，（按一下）實際只剩 168 元。（按一下）超商是 190 元，反而比較高。接下來交給陳小華。">
+        <div class="trk"><span class="on">背景</span><span>原因</span><span>建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">扣掉成本後，外送時薪反而比超商低 22 元</h2>
+        <figure class="fill" data-chart="waterfall">
+          <script type="application/json">
+            {
+              "items": [["帳面時薪", 212], ["油錢", -24], ["車輛保養", -14], ["手機與網路", -6], ["實際時薪"], ["超商時薪", 190, "compare"]],
+              "highlight": "實際時薪",
+              "beats": [0, 1, 1, 1, 2, 3]
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">單位：新台幣元／小時。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide dark" data-notes="第二部分由陳小華說明原因。">
+        <div class="photo bleed-right" data-b="0" data-fx="fade"><img src="../assets/photos/phone.jpg" alt="" /></div>
+        <div class="page middle">
+          <span class="disp-num" data-b="0" data-fx="zoom">02</span>
+          <h1 data-b="0">原因</h1>
+          <p class="sub" data-b="0" data-at="0.2">既然沒賺比較多，為什麼還是做外送？</p>
+        </div>
+      </section>
+      <section class="slide" data-notes="我們問了 320 位外送員。（按一下）七成的人說是因為時間彈性。（按一下）第二是門檻低。（按一下）第三才是領錢快。">
+        <div class="trk"><span>背景</span><span class="on">原因</span><span>建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">02 原因</div>
+        <h2 data-b="0">選擇外送，最大的理由是時間而不是錢</h2>
+        <div class="fill rows">
+          <div class="card item" data-b="1" data-fx="left"><i data-icon="clock" class="ic"></i><div><b>時間彈性</b><span class="sub">想上線就上線，能配合上課和其他工作</span></div><span class="meter-bar" style="--v: 71%"></span><span class="big sm">71%</span></div>
+          <div class="card item rest" data-b="2" data-fx="left"><i data-icon="bolt" class="ic"></i><div><b>門檻低</b><span class="sub">有機車就能開始，不用面試和經驗</span></div><span class="meter-bar" style="--v: 58%"></span><span class="big sm">58%</span></div>
+          <div class="card item rest" data-b="3" data-fx="left"><i data-icon="money" class="ic"></i><div><b>領錢快</b><span class="sub">週結甚至日結，能應付短期開銷</span></div><span class="meter-bar" style="--v: 44%"></span><span class="big sm">44%</span></div>
+        </div>
+        <div class="src" data-b="0">問卷複選，n = 320。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）五年來，每單收入從 78 元降到 60 元。（按一下）少了 23%，等於要多跑三成的單才能賺一樣多。接下來交給林大同。">
+        <div class="trk"><span>背景</span><span class="on">原因</span><span>建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">02 原因</div>
+        <h2 data-b="0">但彈性的代價是：每一單越賺越少</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="line">
+            <script type="application/json">
+              {
+                "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+                "series": [{"values": [78, 74, 70, 66, 63, 60], "beat": 1}],
+                "min": 40,
+                "max": 85,
+                "ticks": [50, 60, 70, 80],
+                "area": true,
+                "dots": true,
+                "showValues": true
+              }
+            </script>
+          </figure>
+          <div class="card middle" data-b="2" data-fx="left"><span class="disp-num sm">−23%</span><h3>每單收入<br />78 → 60 元</h3><p class="sub">同樣的收入，要多跑三成的單</p></div>
+        </div>
+        <div class="src" data-b="0">單位：新台幣元／單。縱軸從 40 元開始。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide dark" data-notes="第三部分由林大同說明我們的建議。">
+        <div class="photo bleed-right" data-b="0" data-fx="fade"><img src="../assets/photos/handshake.jpg" alt="" /></div>
+        <div class="page middle">
+          <span class="disp-num" data-b="0" data-fx="zoom">03</span>
+          <h1 data-b="0">建議</h1>
+          <p class="sub" data-b="0" data-at="0.2">留住彈性，也補上保障</p>
+        </div>
+      </section>
+      <section class="slide" data-notes="我們提出三個改變。（按一下）第一，職災保險由平台負擔。（按一下）第二，計價規則要公開。（按一下）第三，申訴交給第三方。">
+        <div class="trk"><span>背景</span><span>原因</span><span class="on">建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">03 建議</div>
+        <h2 data-b="0">三件事從「個人承擔」改成「平台分擔」</h2>
+        <div class="change-head" data-b="0"><i></i><b class="sub">現在</b><i></i><b class="em2">我們建議</b></div>
+        <div class="fill rows">
+          <div class="card change" data-b="0"><b class="row mid"><i data-icon="shield" class="ic"></i>保險</b><span class="sub">自己買，或沒有保</span><i data-icon="arrow" class="em2" data-b="1" data-fx="right"></i><b class="new" data-b="1" data-fx="left">平台負擔職災保險</b></div>
+          <div class="card change" data-b="0"><b class="row mid"><i data-icon="search" class="ic"></i>計價</b><span class="sub">演算法決定，看不到規則</span><i data-icon="arrow" class="em2" data-b="2" data-fx="right"></i><b class="new" data-b="2" data-fx="left">公開派單與計價規則</b></div>
+          <div class="card change" data-b="0"><b class="row mid"><i data-icon="chat" class="ic"></i>申訴</b><span class="sub">被停權只能等客服</span><i data-icon="arrow" class="em2" data-b="3" data-fx="right"></i><b class="new" data-b="3" data-fx="left">第三方機構受理申訴</b></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="推動可以分四步。（按一下）先立法，再到雙北試辦一年，評估收入和事故率，最後才推到全國。接下來交給張美玲。">
+        <div class="trk"><span>背景</span><span>原因</span><span class="on">建議</span><span>結論</span></div>
+        <div class="kicker" data-b="0">03 建議</div>
+        <h2 data-b="0">分四步走，先試辦再全國實施</h2>
+        <div class="fill stairs ramp">
+          <div data-b="1"><span>2027 上半年</span><h3>立法</h3><p>定義平台責任</p></div>
+          <div data-b="1" data-at="0.2"><span>2027 下半年</span><h3>試辦</h3><p>雙北先行一年</p></div>
+          <div data-b="1" data-at="0.4"><span>2028 下半年</span><h3>評估</h3><p>看收入與事故率</p></div>
+          <div data-b="1" data-at="0.6"><span>2029 年</span><h3>全國</h3><p>依結果調整後實施</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="總結三個數字。（按一下）168 元，這是扣掉成本後的時薪。（按一下）71%，彈性是真的，但風險也是真的。（按一下）三件事，讓平台分擔風險。">
+        <div class="trk"><span>背景</span><span>原因</span><span>建議</span><span class="on">結論</span></div>
+        <div class="kicker" data-b="0">04 結論</div>
+        <h2 data-b="0">三個數字，記住這份報告</h2>
+        <div class="fill rows">
+          <div class="card item three" data-b="1" data-fx="left"><span class="disp-num sm">168<small>元</small></span><div><b>帳面時薪高，實際收入不高</b><span class="sub">扣掉油錢、保養和網路，比超商低 22 元</span></div></div>
+          <div class="card item three" data-b="2" data-fx="left"><span class="disp-num sm">71<small>%</small></span><div><b>彈性是真的，風險也是真的</b><span class="sub">七成為了彈性而來，卻有 68% 沒有職災保險</span></div></div>
+          <div class="card item three" data-b="3" data-fx="left"><span class="disp-num sm">3<small>件事</small></span><div><b>讓平台分擔風險</b><span class="sub">保險、透明計價、第三方申訴</span></div></div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="這是我們的分工。">
+        <div class="trk"><span>背景</span><span>原因</span><span>建議</span><span class="on">結論</span></div>
+        <div class="kicker" data-b="0">Team</div>
+        <h2 data-b="0">組員與分工</h2>
+        <div class="fill grid-4">
+          <div class="card person c1" data-b="0" data-at="0.0"><span class="avatar">王</span><h3>王小明</h3><p class="sub">B11200001</p><ul><li>背景資料</li><li>縣市地圖與圖表</li></ul></div>
+          <div class="card person c2" data-b="0" data-at="0.1"><span class="avatar">陳</span><h3>陳小華</h3><p class="sub">B11200002</p><ul><li>問卷設計與發放</li><li>原因分析</li></ul></div>
+          <div class="card person c3" data-b="0" data-at="0.2"><span class="avatar">林</span><h3>林大同</h3><p class="sub">B11200003</p><ul><li>法規整理</li><li>政策建議</li></ul></div>
+          <div class="card person c4" data-b="0" data-at="0.3"><span class="avatar">張</span><h3>張美玲</h3><p class="sub">B11200004</p><ul><li>訪談 12 位外送員</li><li>結論與簡報整合</li></ul></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="這三題是我們預先準備的。（按一下）（按一下）（按一下）">
+        <div class="trk"><span>背景</span><span>原因</span><span>建議</span><span class="on">結論</span></div>
+        <div class="kicker" data-b="0">Q&amp;A</div>
+        <h2 data-b="0">預先準備的三個問題</h2>
+        <div class="fill rows">
+          <div class="card item" data-b="1" data-fx="left"><span class="disp-num sm">Q</span><div><b>外送員不就是自己選擇的嗎？</b><span class="sub">選擇彈性，不代表要承擔全部風險。保險由平台負擔，不影響上線自由。</span></div></div>
+          <div class="card item" data-b="2" data-fx="left"><span class="disp-num sm">Q</span><div><b>成本會不會轉嫁給消費者？</b><span class="sub">可能會。所以先在雙北試辦一年，看每單實際增加多少再決定。</span></div></div>
+          <div class="card item" data-b="3" data-fx="left"><span class="disp-num sm">Q</span><div><b>為什麼不直接認定成勞工？</b><span class="sub">會失去彈性，而彈性正是七成的人選擇外送的理由。</span></div></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="參考資料列在這裡。">
+        <div class="trk"><span>背景</span><span>原因</span><span>建議</span><span class="on">結論</span></div>
+        <div class="kicker" data-b="0">References</div>
+        <h2 data-b="0">參考資料</h2>
+        <div class="fill rows lined sources">
+          <div data-b="0"><b>政策與國際報告</b><span>International Labour Organization（2021）。<i>World Employment and Social Outlook 2021: The role of digital labour platforms in transforming the world of work</i>。<br />〔政府統計〕機關名稱（年份）。〈調查名稱〉。網址。</span></div>
+          <div data-b="0" data-at="0.1"><b>本組蒐集的資料</b><span>外送員問卷，n = 320（範例）<br />外送員訪談，12 位（範例）</span></div>
+          <div data-b="0" data-at="0.2"><b>地圖與照片</b><span>縣市界：內政部資料，g0v/twgeojson<br />照片：Unsplash（Unsplash License）</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="最後一句話：彈性不該是風險的藉口。謝謝大家。">
+        <div class="photo bleed-right" data-b="0" data-fx="fade"><img src="../assets/photos/street.jpg" alt="" /></div>
+        <div class="page middle">
+          <h1 class="h-lg" data-b="0">彈性不該是<br /><span class="em">風險的藉口。</span></h1>
+          <p class="sub" data-b="0" data-at="0.3">謝謝聆聽，歡迎提問</p>
+          <div class="team" data-b="0" data-at="0.5"><b>王小明</b><b>陳小華</b><b>林大同</b><b>張美玲</b></div>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

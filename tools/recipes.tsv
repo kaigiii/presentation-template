@@ -1,0 +1,85 @@
+# 場合配方（唯一來源；改完執行 python3 tools/build.py）
+# id	名稱	搜尋字	外觀	版型順序
+# 每一份是建議的頁序，不是規定：頁數、順序、版型都可以換。python3 tools/deck.py new 檔名 --recipe id
+# ---- 職場日常
+weekly	週報／專案進度	進度 狀態 同步 例會	safe-report	cover-center status-report kanban risk-matrix action-items
+monthly	月報／營運報告	KPI 營運 部門 業績	safe-report	cover-center executive-summary dashboard line-chart budget pareto action-items
+quarterly	季度檢討 QBR	季報 客戶 業務 績效	corporate	cover-center executive-summary okr waterfall grouped-columns retention forecast action-items closing
+kickoff	專案啟動會議	kickoff 啟動 新專案	corporate	cover-center project-charter scope raci gantt risk-matrix call-to-action
+meeting	內部會議	開會 討論 議題	safe-report	meeting-goals agenda weighted-scores decision action-items
+decision	提案請主管決定	決策 核准 採購 評估	corporate	cover-center executive-summary pros-cons weighted-scores calculation risk-matrix decision
+retro	專案回顧檢討	復盤 結案 KPT	notebook	cover-center timeline-photo retrospective five-whys action-items
+incident	事故檢討	當機 資安 危機 客訴	safe-report	cover-center incident-timeline five-whys pareto action-items
+onboarding	新人到職說明	新人 入職 人資	startup	cover-center agenda-cards org-chart strategy-house first-90-days plain-language faq closing
+training	員工教育訓練	內訓 課程 技能	corporate	cover-center learning-goals customer-story process pipeline do-dont quiz poll exit-ticket
+policy	制度與規定宣導	法規 資安 合規 人資	corporate	cover-center problem plain-language do-dont true-false faq contact
+town-hall	全員大會	公司 願景 士氣	bold-brand	cover-photo executive-summary number-grid photo-years strategy-house horizons award qa
+handover	工作交接	離職 交接 文件	safe-report	cover-center project-charter raci risk-register roadmap action-items
+review	個人績效自評	考績 升遷 年度	startup	cover-center okr resume before-after customer-story first-90-days closing
+# ---- 業務與行銷
+sales	業務提案	客戶 銷售 報價 B2B	corporate	cover-photo problem problem-solution phone-features customer-story calculation pricing decision contact
+product-launch	產品發表會	新品 上市 發布	keynote-dark	cover-photo manifesto video photo-slider specs comparison-table pricing closing
+marketing-plan	行銷企劃	廣告 活動 社群 檔期	magazine	cover-center persona positioning three-points month-calendar budget okr call-to-action
+campaign-report	行銷成效報告	廣告 成效 轉換	safe-report	cover-center executive-summary funnel grouped-columns pie-chart budget action-items
+brand	品牌介紹	品牌 形象 故事	gallery-white	cover-photo manifesto photo-wall photo-story three-points reviews contact
+company	公司介紹	企業 簡介 關於我們	corporate	cover-photo number-grid photo-years world-routes three-cards logo-wall team contact
+case-study	客戶成功案例	見證 故事 成效	corporate	cover-photo customer-story problem-solution performance-gain testimonial call-to-action
+social	社群內容企劃	IG 小編 貼文 內容	sweet	cover-center persona icon-grid month-calendar polaroids okr
+# ---- 策略與財務
+strategy	年度策略	願景 目標 計畫	nature-premium	cover-center executive-summary pestel swot strategy-house horizons okr budget qa
+market	市場與競爭分析	產業 競爭 市調	corporate	cover-center market-size five-forces bubble-chart feature-matrix positioning reading-page closing
+consulting	顧問式書面報告	閱讀 寄送 分析	safe-report	cover-center executive-summary reading-page reading-page waterfall weighted-scores roadmap risk-register
+pitch	創業募資	投資人 新創 demo day	startup	cover-photo problem problem-solution three-phones market-size business-model area-chart feature-matrix forecast team closing
+finance	財務報告	財報 損益 法說會	corporate	cover-center executive-summary income-statement waterfall budget forecast risk-register closing
+invest	投資分析	股票 基金 理財	safe-report	cover-center candlestick income-statement five-forces forecast risk-matrix closing
+budget	預算申請	經費 補助 預算	safe-report	cover-center problem scope share-bar calculation forecast decision
+okr	目標設定	OKR KPI 季度	startup	cover-center manifesto okr raci roadmap action-items
+# ---- 教學
+lesson	一堂課	上課 教學 老師	classroom	cover-center learning-goals kwl definition worked-example fill-blanks group-discussion exit-ticket homework
+math	數學與理化課	公式 數學 物理 化學	classroom	cover-center learning-goals formula derivation worked-example worked-example quiz homework
+language	語言課	英文 日文 單字 文法	storybook	cover-center word-list word-card sentence-pattern fill-blanks matching group-discussion homework
+history	歷史與社會課	歷史 地理 公民	oriental	cover-photo learning-goals timeline cause-effect world-map photo-story dialogue group-discussion homework
+literature	國文與文學課	文學 閱讀 詩	oriental	cover-center lyrics close-reading sentence-parts word-cloud group-discussion homework
+science	科學實驗課	實驗 自然 生物	green-life	cover-center learning-goals hypotheses experiment-steps columns true-false exit-ticket
+kids-class	幼兒與國小活動	兒童 親子 小朋友	kids	cover-strips sorting matching flip-cards quiz-board award
+workshop	工作坊	實作 手作 帶領	neo-brutal	cover-center session-plan poll experiment-steps break-timer quiz spinner-wheel call-to-action
+parents	家長會	班級 親師 學校	storybook	cover-center session-plan self-intro rubric month-calendar do-dont faq contact
+review-game	複習搶答	遊戲 競賽 測驗	party	cover-center game-rules quiz-board scoreboard true-false flip-cards award
+# ---- 學術與醫學
+class-report	課堂報告	期末 分組 大學	safe-report	cover-split agenda big-number columns process pros-cons checklist qa references
+thesis	論文口試	研究 碩士 博士	academic	cover-center research-gap hypotheses research-model research-process experiment-design sample-table statistics-table error-bars hypothesis-results study-comparison limits-next research-conclusion apa-references
+conference	研討會發表	學會 研究 發表	academic	cover-center research-gap research-model research-process scatter-plot error-bars study-comparison research-conclusion closing
+lab-meeting	研究進度報告	實驗室 指導教授	academic	cover-center hypotheses box-plot statistics-table five-whys gantt action-items
+journal-club	文獻導讀	論文 閱讀 期刊	academic	cover-center research-quote experiment-design forest-plot limits-next group-discussion
+clinical	臨床試驗成果	醫學 藥物 病人	corporate	cover-center research-gap participant-flow sample-table survival-curve forest-plot limits-next research-conclusion
+case-report	病例討論	醫院 護理 臨床	corporate	cover-center case-report timeline fishbone decision-tree checklist apa-references
+science-talk	科普演講	大眾 科學 TED	deep-sea	cover-photo manifesto big-number browser-window cause-effect cycle line-events quote-photo closing
+survey	問卷調查結果	民調 市調 滿意度	safe-report	cover-center sample-table likert pie-chart ranked-bars word-cloud limits-next call-to-action
+# ---- 技術
+tech-talk	技術分享	工程師 研討 程式	hacker	cover-center problem code-steps terminal performance-gain do-dont closing
+architecture	系統設計審查	架構 設計 評估	engineering	cover-center scope architecture sequence database weighted-scores risk-matrix action-items
+demo	產品示範	展示 操作 軟體	keynote-dark	cover-center input-output laptop screenshot-zoom three-phones api call-to-action
+capstone	專題與黑客松	競賽 專題 hackathon	final-stage	cover-photo problem problem-solution architecture laptop dumbbell comparison-table team closing
+data	資料分析報告	分析 數據 洞察	safe-report	cover-center executive-summary histogram scatter-plot heatmap retention so-what action-items
+roadmap	產品規劃	路線圖 功能 排程	startup	cover-center persona empathy-map priority-matrix roadmap okr risk-matrix decision
+design-review	設計提案	UI 介面 使用者 設計	gallery-white	cover-center persona empathy-map user-journey three-phones photo-slider so-what decision
+# ---- 個人
+self-intro	自我介紹	認識 新生 破冰	sweet	self-intro icon-grid photo-years contact
+interview	面試簡報	求職 履歷 應徵	startup	self-intro resume portfolio-item customer-story before-after first-90-days contact
+portfolio	作品集	設計 攝影 藝術	gallery-white	cover-outline self-intro portfolio-item portfolio-item photo-wall testimonial contact
+travel	旅行計畫	旅遊 行程 出國	seaside	cover-strips world-routes multi-day-trip day-trip share-bar checklist contact
+travel-share	旅行分享	遊記 照片 回憶	notebook	cover-photo world-routes photo-story collage polaroids photo-years closing
+book	讀書心得	書評 導讀 閱讀	storybook	cover-center book-review highlighted-text ring-chart three-points call-to-action
+speech	演講	故事 TED 分享	keynote-dark	cover-photo manifesto photo-story big-number quote-photo iceberg recap
+hobby	興趣分享	嗜好 社團 運動	notebook	cover-photo definition three-cards process collage game-rules closing
+# ---- 活動與公共
+event	活動說明會	報名 講座 營隊	neo-brutal	cover-photo event-info session-plan speaker world-routes faq call-to-action
+awards	頒獎典禮與尾牙	晚會 表揚 年終	banquet	invitation session-plan nominees award award spinner-wheel greeting
+wedding	婚禮與生日	紀念 回顧 祝福	soft-dream	greeting photo-years polaroids photo-wall flip-cards lyrics thanks
+worship	聚會與典禮朗讀	敬拜 歌詞 經文 追思	nature-premium	cover-center lyrics lyrics quote-photo lyrics thanks
+charity	公益募款	捐款 志工 非營利	green-life	cover-photo big-number photo-story taiwan-tiles donation testimonial call-to-action
+recruit	招募與社團招生	徵才 招生 社團	neo-brutal	cover-photo number-grid collage hiring reviews faq event-info
+public-policy	政策說明	政府 公聽會 社區	corporate	cover-center problem taiwan-map pros-cons plain-language budget timeline-photo faq contact
+community	社區與住戶會議	管委會 鄰里 志工	teahouse	meeting-goals budget data-table weighted-scores poll action-items
+sports	比賽與賽程	運動 電競 隊伍	engineering	cover-photo game-rules bracket scoreboard top-five award
+restaurant	餐廳與商品介紹	菜單 料理 食譜	jazz-bar	cover-photo photo-story menu recipe reviews event-info

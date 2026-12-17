@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>創業提案：惜食</title>
+    <meta name="description" content="Pitch：問題 → 解法 → 市場 → 商業模式 → 成長 → 團隊 → 募資" />
+    <link rel="stylesheet" href="../engine/deck.css" />
+    <style>
+      /* 這份範本自己的風格；想回到主題預設，刪掉整段 style 即可 */
+
+      /* 大膽：超大標題、滿版色塊、少文字 */
+      h2 { font-size: 86px; line-height: 1.15; }
+      .flood { --ink: #17122b; --sub: rgba(23, 18, 43, 0.7); background: var(--accent); color: var(--ink); }
+      .flood h1 { font-size: 220px; }
+      .flood h1.name { font-size: 400px; line-height: 1; }
+      .lined .big, .inset .big { font-size: 100px; }
+      .inset { align-self: start; padding-left: 130px; }
+
+      .card .big.muted { color: var(--sub); }
+      .why { align-self: start; width: 100%; padding-top: 40px; border-top: 2px solid var(--line); justify-content: flex-start; }
+      .lined :not(.c1) > div > .big { color: var(--ink); }
+
+      /* 麵包與提袋插圖 */
+      svg[hidden] { display: none; }
+      .bread { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; fill: #f0b35a; stroke: #b9772a; stroke-width: 5; }
+      .bread.dark { fill: #e89a44; stroke: #a5641f; }
+      .wasted { fill: #4a4668; stroke: #2c2844; }
+      .wasted path { fill: none; stroke: var(--accent-3); stroke-width: 7; }
+      .bag { height: 100%; font-weight: 900; text-anchor: middle; }
+
+      /* 一筆 $60 怎麼分；500 萬怎麼用。欄寬就是比例 */
+      .payout, .raise { display: grid; grid-template-columns: 85fr 15fr; flex: none; }
+      .raise { grid-template-columns: 40fr 30fr 20fr 10fr; gap: 12px; }
+      .payout > div { display: flex; align-items: center; gap: 30px; height: 190px; padding: 0 44px; background: var(--c); color: var(--on); font-size: 40px; border-radius: var(--radius) 0 0 var(--radius); }
+      .payout > div + div { border-radius: 0 var(--radius) var(--radius) 0; padding: 0; justify-content: center; }
+      .payout b { font-size: 110px; }
+      .payout small { grid-column: 2; padding-top: 12px; font-size: 32px; font-weight: 800; text-align: right; color: var(--accent); white-space: nowrap; justify-self: end; }
+      .raise b { display: flex; align-items: center; height: 190px; margin-bottom: 16px; padding: 0 24px; border-radius: 20px; background: var(--c); color: var(--on); font-size: 60px; white-space: nowrap; }
+      .raise > :last-child b { padding: 0 14px; font-size: 44px; }
+      .raise span { font-size: 32px; font-weight: 800; white-space: nowrap; }
+
+      /* App 畫面示意 */
+      .phone .app { --sub: #7a6a55; background: #fff9f0; color: #2c2118; }
+      .app .between { align-items: baseline; }
+      .app .offer { border: 1px solid #f0e2cd; border-radius: 22px; background: #fff; overflow: hidden; }
+      .app .loaves { display: flex; justify-content: center; height: 80px; padding: 16px; background: #ffd9a0; }
+      .app .loaves .bread { width: 90px; }
+      .app .about { padding: 14px 18px; }
+      .app .about b { font-size: 26px; }
+      .app .about .cost { color: #d6322c; }
+      .app .btn { margin-top: auto; background: #2c2118; color: #fff; }
+    </style>
+  </head>
+  <body data-theme="dusk" data-font="sans" data-look="soft" data-bg="none">
+    <!-- 整份範本：創業提案／Pitch（約 8 分鐘）：問題 → 解法 → 市場 → 商業模式 → 成長 → 團隊 → 募資
+         用法：複製這個檔案（留在 decks/ 裡，或搬到上一層並把 ../ 路徑改掉），再換成你的內容。
+         內容、數據、人名都是虛構的示意。講稿在每張的 data-notes，按 N 顯示。 -->
+    <!-- 插圖：在任何一張用 <svg class="bread" viewBox="0 0 100 100"><use href="#bread" /></svg> -->
+    <svg hidden>
+      <symbol id="bread" viewBox="0 0 100 100">
+        <path d="M6 46C2 24 22 12 50 12s48 12 44 34c-1 8-8 10-10 10v22q0 8-8 8H24q-8 0-8-8V56C14 56 7 54 6 46Z" stroke="none" />
+        <path d="m34 30 10 14m8-18 10 14m8-10 8 12" fill="none" stroke-linecap="round" />
+      </symbol>
+    </svg>
+    <div id="stage">
+      <section class="slide flood" data-notes="大家好，我們是惜食。我們把店家賣不完的食物，變成你今晚的晚餐。">
+        <div class="page split wide-left">
+          <div class="middle">
+            <h1 class="name" data-b="0" data-fx="up">惜食</h1>
+            <p class="h-sm" data-b="0" data-fx="up" data-at="0.3">把店家的剩食，<br />變成你今晚的晚餐</p>
+            <p data-b="0" data-at="0.6">Pitch Deck 2026 ・ 張美玲、李志豪、黃怡君</p>
+          </div>
+          <svg class="bag" viewBox="0 0 560 880" data-b="0" data-fx="up" data-at="0.3">
+            <svg class="bread" x="80" y="20" width="200" height="200"><use href="#bread" /></svg>
+            <svg class="bread dark" x="240" y="0" width="220" height="220"><use href="#bread" /></svg>
+            <path d="M30 250h480l20 70v510q0 30-30 30H40q-30 0-30-30V320Z" fill="#17122b" />
+            <path d="M30 250h480l20 70H10Z" fill="#2e2650" />
+            <path d="M180 385a90 76 0 0 0 180 0" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+            <text x="270" y="580" font-size="80" fill="#fff">驚喜袋</text>
+            <circle cx="438" cy="760" r="118" fill="#35d399" />
+            <text x="438" y="770" font-size="82" fill="#17122b">3 折</text>
+            <text x="438" y="825" font-size="38" fill="#17122b">起</text>
+          </svg>
+        </div>
+      </section>
+      <section class="slide" data-notes="一家社區麵包店，每烤十個麵包，（按一下）就有三個在打烊後被丟掉。不是壞掉，只是沒賣完。">
+        <h2 data-b="0">每烤 10 個麵包，<span class="em">就有 3 個被丟掉</span></h2>
+        <div class="fill grid-5">
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread"><use href="#bread" /></svg>
+          <svg class="bread" viewBox="0 0 100 100"><use href="#bread" /><g class="wasted" data-b="1" data-fx="fade" data-at="0"><use href="#bread" /><path d="m10 6 80 88M90 6 10 94" /></g></svg>
+          <svg class="bread" viewBox="0 0 100 100"><use href="#bread" /><g class="wasted" data-b="1" data-fx="fade" data-at="0.15"><use href="#bread" /><path d="m10 6 80 88M90 6 10 94" /></g></svg>
+          <svg class="bread" viewBox="0 0 100 100"><use href="#bread" /><g class="wasted" data-b="1" data-fx="fade" data-at="0.3"><use href="#bread" /><path d="m10 6 80 88M90 6 10 94" /></g></svg>
+        </div>
+        <div class="src" data-b="0">以一家社區麵包店為例。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="這家店每天烤一百個，正價賣掉七十個，剩下三十個。（按一下）有了惜食，其中二十四個會變成附近居民的晚餐，報廢只剩六個。">
+        <h2 data-b="0">報廢從 30 個，降到 <span class="em2">6 個</span></h2>
+        <figure class="fill" data-chart="sankey">
+          <script type="application/json">
+            {
+              "unit": " 個",
+              "flows": [["每天烤", "正價賣出", 70], ["每天烤", "打烊時剩下", 30], ["打烊時剩下", "惜食賣出，變成鄰居的晚餐", 24], ["打烊時剩下", "仍然報廢", 6]],
+              "highlight": "惜食賣出，變成鄰居的晚餐",
+              "colors": {"每天烤": "accent-4", "正價賣出": "accent-4", "打烊時剩下": "accent-3", "惜食賣出，變成鄰居的晚餐": "accent-2"},
+              "beats": {"惜食賣出，變成鄰居的晚餐": 1, "仍然報廢": 1}
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">線的粗細代表數量。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="解法很簡單。（按一下）店家在打烊前一小時，按一下就能上架。（按一下）消費者看距離、付款、到店取餐。（按一下）我們每筆抽 15%，沒賣掉就不收費。">
+        <div class="page split wide-left">
+          <div class="stack">
+            <h2 data-b="0">打開 App，<br />附近三折的晚餐</h2>
+            <div class="fill rows lined">
+              <div class="item" data-b="1" data-fx="left"><span class="lead">店家</span><b>打烊前一小時，按一下就上架</b></div>
+              <div class="item" data-b="2" data-fx="left"><span class="lead">消費者</span><b>看距離、付款、到店取餐</b></div>
+              <div class="item" data-b="3" data-fx="left"><span class="lead">平台</span><b>每筆抽 15%，沒賣掉不收費</b></div>
+            </div>
+          </div>
+          <div class="phone" data-b="0" data-fx="up">
+            <div class="scr app">
+              <div class="between"><h3>今晚吃什麼？</h3><small>500 m 內</small></div>
+              <div class="offer">
+                <div class="loaves"><svg class="bread"><use href="#bread" /></svg><svg class="bread dark"><use href="#bread" /></svg><svg class="bread"><use href="#bread" /></svg></div>
+                <div class="about">
+                  <div class="between"><b>幸福烘焙</b><b class="cost">$60</b></div>
+                  <div class="between"><span>麵包驚喜袋 ・ 4 個</span><s>$200</s></div>
+                  <span>20:30 前取餐 ・ 剩 3 份</span>
+                </div>
+              </div>
+              <div class="offer">
+                <div class="loaves"><svg class="bread dark"><use href="#bread" /></svg><svg class="bread"><use href="#bread" /></svg></div>
+                <div class="about">
+                  <div class="between"><b>巷口麵包</b><b class="cost">$45</b></div>
+                  <div class="between"><span>吐司＋貝果</span><s>$150</s></div>
+                  <span>21:00 前取餐 ・ 剩 1 份</span>
+                </div>
+              </div>
+              <b class="btn">預訂驚喜袋 $60</b>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">介面為示意，請換成 App 實際畫面</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="一筆六十元，店家拿五十一元，原本這是零元，我們拿九元。（按一下）抽成是主要收入，占八成。（按一下）第二是店家會員。（按一下）第三是企業合作。">
+        <h2 data-b="0">一筆 $60，<br />店家拿 $51</h2>
+        <div class="payout below" data-b="0" data-fx="wipe">
+          <div class="c2"><b>$51</b>店家，原本是 0 元</div>
+          <div class="c1"><b>$9</b></div>
+          <small>惜食抽成 15%</small>
+        </div>
+        <div class="fill grid-3">
+          <div class="card" data-b="1"><div class="between"><h3>交易抽成</h3><span class="big sm">80%</span></div><p class="sub">每筆 15%，主要收入</p></div>
+          <div class="card" data-b="2"><div class="between"><h3>店家會員</h3><span class="big sm muted">15%</span></div><p class="sub">$499／月，優先曝光與銷售報表</p></div>
+          <div class="card" data-b="3"><div class="between"><h3>企業合作</h3><span class="big sm muted">5%</span></div><p class="sub">企業採購當員工下午茶</p></div>
+        </div>
+        <div class="src" data-b="0">百分比為營收占比。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="市場有多大？全台一年八十二億。（按一下）我們能服務的是三十一億。（按一下）三年內的目標是二點四億。">
+        <div class="page split">
+          <div class="stack">
+            <h2 data-b="0">三年內，<br />先拿下 2.4 億</h2>
+            <div class="fill rows lined">
+              <div class="item" data-b="0" data-fx="left"><div><small>TAM</small><b class="big">82 億</b></div><span class="sub">全台烘焙與便當店的剩食</span></div>
+              <div class="item" data-b="1" data-fx="left"><div><small>SAM</small><b class="big">31 億</b></div><span class="sub">六都、願意線上販售的店家</span></div>
+              <div class="item c1" data-b="2" data-fx="left"><div><small>SOM</small><b class="big">2.4 億</b></div><span class="sub">三年內可以做到</span></div>
+            </div>
+          </div>
+          <figure data-chart="circles">
+            <script type="application/json">
+              {"items": [["TAM", 82], ["SAM", 31], ["SOM", 2.4]], "unit": " 億", "step": true}
+            </script>
+          </figure>
+        </div>
+        <div class="src" data-b="0">單位：新台幣／年。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）上線六個月，每月訂單從三百二十筆到一千八百八十筆，平均每月成長四成。（按一下）合作店家八十六間，將近六成的人三十天內會再買。">
+        <h2 data-b="0">每個月成長 <span class="em2">40%</span></h2>
+        <div class="overlay fill">
+          <figure data-chart="line">
+            <script type="application/json">
+              {
+                "labels": ["5 月", "6 月", "7 月", "8 月", "9 月", "10 月"],
+                "series": [{"values": [320, 480, 690, 950, 1340, 1880], "color": "accent-2", "beat": 1}],
+                "area": true,
+                "dots": true,
+                "showValues": true
+              }
+            </script>
+          </figure>
+          <div class="row wide-gap inset">
+            <div data-b="2"><span class="big">86 間</span><p class="sub">合作店家</p></div>
+            <div data-b="2" data-at="0.15"><span class="big">58%</span><p class="sub">30 天回購率</p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">每月訂單數。範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="看一下競爭。量販店便宜但遠，外送方便但貴。（按一下）又近又便宜這一格是空的。店家不做，是怕打壞正價品形象，所以我們用驚喜袋，只寫份量不寫品項。">
+        <div class="page split">
+          <div class="stack">
+            <h2 data-b="0">又近又便宜，<br />這格是空的</h2>
+            <div class="fill middle why" data-b="1" data-fx="left">
+              <h3 class="em">為什麼別人沒做？</h3>
+              <p class="body-lg">店家不想打壞正價品的形象。</p>
+              <p class="sub">驚喜袋只寫份量，不寫品項，所以不會和正價品直接比價。</p>
+            </div>
+          </div>
+          <figure data-chart="quadrant">
+            <script type="application/json">
+              {
+                "x": ["遠", "近"],
+                "y": ["貴", "便宜"],
+                "points": [
+                  {"name": "量販店特價", "x": 18, "y": 72},
+                  {"name": "超商即期品", "x": 74, "y": 36},
+                  {"name": "外送平台", "x": 30, "y": 18},
+                  {"name": "惜食", "x": 82, "y": 84}
+                ],
+                "highlight": "惜食",
+                "highlightBeat": 1
+              }
+            </script>
+          </figure>
+        </div>
+        <div class="src" data-b="0">定位為團隊判斷，非調查結果</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="我們三個人，一個當過烘焙店長，一個做過上架 App，一個經營過校園社群。">
+        <h2 data-b="0">做過麵包，也做過 App</h2>
+        <div class="fill grid-3">
+          <div class="card person c1" data-b="0"><span class="avatar">張</span><h3>張美玲</h3><p class="sub">CEO</p><ul><li>前連鎖烘焙店長</li><li>負責店家開發</li></ul></div>
+          <div class="card person c2" data-b="0" data-at="0.1"><span class="avatar">李</span><h3>李志豪</h3><p class="sub">CTO</p><ul><li>做過兩個上架 App</li><li>負責產品與後端</li></ul></div>
+          <div class="card person c3" data-b="0" data-at="0.2"><span class="avatar">黃</span><h3>黃怡君</h3><p class="sub">CMO</p><ul><li>校園社群經營 3 年</li><li>負責品牌與成長</li></ul></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="我們要募五百萬。（按一下）四成用在產品，三成用在店家開發。（按一下）十八個月後，店家從八十六間成長到五百間。">
+        <div class="page between-y">
+          <div data-b="0"><p class="sub body-lg">種子輪募資</p><h1 class="h-xxl em">NT$ 500 萬</h1></div>
+          <div class="raise">
+            <div class="c1" data-b="1"><b>200 萬</b><span>產品開發 40%</span></div>
+            <div class="c2" data-b="1" data-at="0.1"><b>150 萬</b><span>店家開發 30%</span></div>
+            <div class="c3" data-b="1" data-at="0.2"><b>100 萬</b><span>行銷 20%</span></div>
+            <div class="c4" data-b="1" data-at="0.3"><b>50 萬</b><span>營運 10%</span></div>
+          </div>
+          <div class="row baseline" data-b="2"><span class="sub">18 個月後</span><h3>86 間 → <span class="em2">500 間店家</span>，六都上線</h3></div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide flood" data-notes="今晚，少丟一個麵包。謝謝大家。">
+        <div class="page split wide-left mid">
+          <div class="middle">
+            <h1 data-b="0">今晚，<br />少丟一個<br />麵包。</h1>
+            <p class="body-lg" data-b="0" data-at="0.4">張美玲 ・ hello@example.com</p>
+          </div>
+          <figure class="qr" data-b="0" data-fx="pop" data-at="0.5"><img src="../assets/qr-sample.svg" alt="QR code" /><figcaption>下載 App</figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

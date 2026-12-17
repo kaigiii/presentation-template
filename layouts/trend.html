@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：隨時間變化</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="line-chart" data-name="折線圖" data-fits="2"
+        data-tags="折線 成長 line"
+        data-use="看趨勢。按一下畫出第一條線，再按一下畫出對照線。"
+        data-notes="（按一下）青年失業率這幾年都在 10% 以上，（按一下）而整體一直在 4% 以下。">
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">折線圖：青年與整體的差距長期存在</h2>
+        <figure class="card fill" data-chart="line">
+          <script type="application/json">
+            {
+              "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+              "unit": "%",
+              "min": 0,
+              "max": 15,
+              "series": [
+                {"name": "青年", "values": [9.2, 10.5, 12.0, 11.3, 10.9, 11.6, 11.6], "color": "accent", "beat": 1},
+                {"name": "整體", "values": [3.7, 3.85, 3.95, 3.67, 3.48, 3.38, 3.36], "color": "muted", "beat": 2}
+              ]
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="stacked-columns" data-name="堆疊直條圖" data-fits="5"
+        data-tags="堆疊 組成 營收"
+        data-use="看總量成長，同時看組成；最多 3–4 段，最重要的放最底下。"
+        data-notes="（按一下）五年來……">
+        <div class="kicker" data-b="0">Revenue Mix</div>
+        <h2 data-b="0">營收五年成長 2.8 倍，訂閱是主要動能</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="columns">
+            <script type="application/json">
+              {
+                "labels": ["2022", "2023", "2024", "2025", "2026"],
+                "stacked": true,
+                "beat": 1,
+                "series": [
+                  {"name": "訂閱", "values": [20, 28, 38, 50, 64]},
+                  {"name": "授權", "values": [8, 10, 12, 15, 18]},
+                  {"name": "其他", "values": [4, 5, 6, 7, 8], "color": "muted"}
+                ]
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left" data-at="1.2">
+              <h3>訂閱 ×3.2</h3>
+              <p class="sub">從 20 成長到 64（百萬元）</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="area-chart" data-name="面積圖" data-fits="1"
+        data-tags="累積 使用者 面積"
+        data-use="累積量、使用者數等「量感」強的趨勢；比折線更有份量。"
+        data-notes="（按一下）從一月的一千兩百人……">
+        <div class="kicker" data-b="0">Growth</div>
+        <h2 data-b="0">一年內使用者成長 7 倍</h2>
+        <figure class="card fill" data-chart="line">
+          <script type="application/json">
+            {
+              "labels": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+              "values": [1.2, 1.5, 1.9, 2.1, 2.6, 3.4, 4.1, 4.0, 4.8, 5.9, 6.8, 8.2],
+              "unit": "k",
+              "area": true,
+              "endLabel": "8,200 人",
+              "beat": 1
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="line-events" data-name="折線＋事件標註" data-fits="1"
+        data-tags="事件 政策 標註"
+        data-use="趨勢中標出關鍵事件（政策、疫情、上線日），用灰色區塊標出一段期間。"
+        data-notes="這是十年的趨勢……（按一下）2020 年……（按一下）2023 年……">
+        <div class="kicker" data-b="0">Timeline Events</div>
+        <h2 data-b="0">兩個事件改變了趨勢</h2>
+        <figure class="card fill" data-chart="line">
+          <script type="application/json">
+            {
+              "labels": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+              "values": [12.1, 11.9, 11.8, 11.5, 13.4, 12.9, 11.3, 10.9, 11.6, 11.6, 11.2],
+              "unit": "%",
+              "min": 8,
+              "max": 15,
+              "ticks": [8, 10, 12, 14],
+              "dots": true,
+              "band": {"from": "2020", "to": "2021", "text": "疫情期間"},
+              "notes": [
+                {"at": "2020", "text": "① 疫情衝擊 13.4%", "beat": 1},
+                {"at": "2023", "text": "② 補助方案上路", "below": true, "beat": 2}
+              ]
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="waterfall" data-name="瀑布圖" data-fits="4-6"
+        data-tags="增減 預算 瀑布 拆解"
+        data-use="從起點到終點，每一步增加或減少多少（營收變動、預算、人數增減）。"
+        data-notes="期初一百位客戶……（按一下）新增……（按一下）……">
+        <div class="kicker" data-b="0">Bridge</div>
+        <h2 data-b="0">流失 31 位，但新客戶補回來還有剩</h2>
+        <figure class="card fill" data-chart="waterfall">
+          <script type="application/json">
+            {"items": [["期初", 100], ["新客戶", 46], ["續約", 28], ["流失", -31], ["降價", -12], ["期末"]], "step": true}
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="slope-chart" data-name="斜率圖" data-fits="5-7"
+        data-tags="兩時間點 升降 斜率"
+        data-use="兩個時間點的變化，誰升誰降一目了然；要強調的那條上色加粗。標籤會自動錯開。"
+        data-notes="（按一下）這六個國家……（按一下）台灣……">
+        <div class="kicker" data-b="0">Then vs Now</div>
+        <h2 data-b="0">多數國家下降，台灣幾乎沒變</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="slope">
+            <script type="application/json">
+              {
+                "labels": ["2015", "2025"],
+                "items": [
+                  ["法國", 21.0, 17.3],
+                  ["義大利", 37.8, 20.3],
+                  ["美國", 10.4, 8.0],
+                  ["台灣", 12.1, 11.6],
+                  ["南韓", 10.5, 7.0],
+                  ["日本", 5.2, 4.2]
+                ],
+                "highlight": "台灣",
+                "beat": 1,
+                "highlightBeat": 2
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left" data-at="0.6">
+              <h3>台灣 −0.5</h3>
+              <p class="sub">十年只下降 0.5 個百分點，其他國家平均下降 5.6。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="rank-change" data-name="排名變化圖" data-fits="3-5"
+        data-tags="名次 排名變化 聲量"
+        data-use="幾年來名次怎麼變（市占、排行榜、聲量）；要強調的那條加粗上色。"
+        data-notes="（按一下）其他平台……（按一下）我們……">
+        <div class="kicker" data-b="0">Ranking</div>
+        <h2 data-b="0">五年從第 5 名爬到第 1 名</h2>
+        <figure class="fill" data-chart="rank">
+          <script type="application/json">
+            {
+              "labels": ["2022", "2023", "2024", "2025", "2026"],
+              "items": [
+                ["本系統", [5, 4, 3, 2, 1]],
+                ["A 平台", [1, 1, 2, 3, 3]],
+                ["B 平台", [2, 2, 1, 1, 2]],
+                ["C 補習班", [3, 3, 4, 4, 5]],
+                ["D 題庫", [4, 5, 5, 5, 4]]
+              ],
+              "highlight": "本系統",
+              "beat": 1,
+              "highlightBeat": 2
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="calendar-heatmap" data-name="日曆熱力圖"
+        data-tags="日曆 每天 出勤 熱力"
+        data-use="每天的活動量（學習天數、出勤、提交次數）；一格一天，越深越多。"
+        data-notes="每一格是一天……（按一下）">
+        <div class="kicker" data-b="0">Streak</div>
+        <h2 data-b="0">半年來越學越規律，只在暑假中斷兩週</h2>
+        <figure class="fill" data-chart="calendar">
+          <script type="application/json">
+            {
+              "start": "2026-06-01",
+              "days": "22222101222100221111112121011133111213231021111103223201313130010100000112011323330222342212222222224331243324114244321324333343343123344422334433344434224434421434443344444334444423"
+            }
+          </script>
+        </figure>
+        <div class="pill at-right" data-b="1"><span class="dot-i"></span>連續學習最長 41 天</div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="small-multiples" data-name="小倍數圖" data-fits="6"
+        data-tags="小倍數 分類 比較"
+        data-use="同一種圖重複排列，每格一個類別，用相同座標比較；比把六條線擠在一張圖清楚。"
+        data-notes="">
+        <div class="kicker" data-b="0">Small Multiples</div>
+        <h2 data-b="0">八週內六科都進步，資訊科最多</h2>
+        <div class="fill grid-3">
+          <div class="card small-multiple" data-b="0" data-fx="pop" data-at="0.00">
+            <h3>國文<span class="em4">+10</span></h3>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {
+                  "values": [56.2, 56.0, 61.5, 57.6, 61.8, 65.3, 61.6, 65.7],
+                  "min": 40,
+                  "max": 100,
+                  "rule": 60,
+                  "area": true,
+                  "color": "accent-4"
+                }
+              </script>
+            </figure>
+          </div>
+          <div class="card small-multiple" data-b="0" data-fx="pop" data-at="0.08">
+            <h3>英文<span class="em4">+14</span></h3>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {
+                  "values": [56.5, 60.5, 64.5, 65.0, 68.6, 67.2, 69.7, 70.9],
+                  "min": 40,
+                  "max": 100,
+                  "rule": 60,
+                  "area": true,
+                  "color": "accent-4"
+                }
+              </script>
+            </figure>
+          </div>
+          <div class="card small-multiple" data-b="0" data-fx="pop" data-at="0.16">
+            <h3>數學<span class="em4">+22</span></h3>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {
+                  "values": [60.1, 61.5, 66.0, 67.1, 72.7, 72.2, 76.7, 82.4],
+                  "min": 40,
+                  "max": 100,
+                  "rule": 60,
+                  "area": true,
+                  "color": "accent-4"
+                }
+              </script>
+            </figure>
+          </div>
+          <div class="card small-multiple" data-b="0" data-fx="pop" data-at="0.24">
+            <h3>自然<span class="em4">+21</span></h3>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {
+                  "values": [60.4, 61.0, 64.7, 66.9, 70.0, 75.7, 74.7, 81.4],
+                  "min": 40,
+                  "max": 100,
+                  "rule": 60,
+                  "area": true,
+                  "color": "accent-4"
+                }
+              </script>
+            </figure>
+          </div>
+          <div class="card small-multiple" data-b="0" data-fx="pop" data-at="0.32">
+            <h3>社會<span class="em4">+8</span></h3>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {
+                  "values": [60.5, 63.1, 64.3, 62.1, 65.1, 68.6, 64.5, 68.0],
+                  "min": 40,
+                  "max": 100,
+                  "rule": 60,
+                  "area": true,
+                  "color": "accent-4"
+                }
+              </script>
+            </figure>
+          </div>
+          <div class="card small-multiple" data-b="0" data-fx="pop" data-at="0.40">
+            <h3>資訊<span class="em">+26</span></h3>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {
+                  "values": [52.3, 58.3, 58.2, 61.2, 65.7, 72.6, 73.5, 78.0],
+                  "min": 40,
+                  "max": 100,
+                  "rule": 60,
+                  "area": true,
+                  "color": "accent"
+                }
+              </script>
+            </figure>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據：班級平均分數（第 1–8 週），虛線為 60 分</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="forecast" data-name="情境預測圖" data-fits="2-3"
+        data-tags="預測 樂觀 保守 情境 未來 財務"
+        data-use="從現在分出樂觀、持平、保守三條路；淡色區是可能的範圍。"
+        data-notes="到今年為止……（按一下）接下來有三種可能……（按一下）">
+        <div class="kicker" data-b="0">Forecast</div>
+        <h2 data-b="0">即使最保守，明年底也能損益兩平</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="forecast">
+            <script type="application/json">
+              {"labels": ["Q1", "Q2", "Q3", "Q4", "明年 Q1", "Q2", "Q3", "Q4"], "actual": [120, 150, 190, 240], "scenarios": [{"name": "樂觀", "values": [300, 380, 470, 580], "color": "accent-2"}, {"name": "持平", "values": [280, 330, 385, 440], "color": "accent"}, {"name": "保守", "values": [255, 275, 295, 320], "color": "muted"}], "beat": 1, "unit": "萬"}
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left"><h3>損益兩平線 300 萬</h3><p class="sub">持平情境在明年 Q2 就會跨過</p></div>
+            <div class="card" data-b="2" data-fx="left"><h3>差別在續約率</h3><p class="sub">樂觀 90%、持平 82%、保守 70%</p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並註明來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="candlestick" data-name="K 線圖" data-fits="8-40"
+        data-tags="股票 股價 投資 技術分析 金融"
+        data-use="每天的開盤、最高、最低、收盤。預設紅漲綠跌，美式可以對調。"
+        data-notes="這段期間……（按一下）法說會之後……">
+        <div class="kicker" data-b="0">Price</div>
+        <h2 data-b="0">法說會後，股價回到 600 元以上</h2>
+        <figure class="card fill" data-chart="candles">
+          <script type="application/json">
+            {"items": [["12/01", 592, 598, 584, 586], ["12/02", 585, 590, 574, 577], ["12/03", 578, 586, 572, 583], ["12/04", 582, 584, 566, 569], ["12/07", 568, 575, 560, 563], ["12/08", 564, 572, 558, 570], ["12/09", 571, 576, 562, 565], ["12/10", 566, 594, 564, 590], ["12/11", 592, 604, 588, 601], ["12/14", 602, 609, 594, 597], ["12/15", 598, 614, 596, 611], ["12/16", 612, 622, 607, 618]], "notes": [{"at": "12/10", "text": "法說會", "beat": 1}]}
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，非真實股價，不構成投資建議</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="survival-curve" data-name="存活曲線" data-fits="2-3"
+        data-tags="Kaplan-Meier 存活 醫學 臨床 追蹤 時間"
+        data-use="每一組隨時間還剩多少比例，階梯狀下降；可以標出中位數。"
+        data-notes="對照組……（按一下）治療組……（按一下）">
+        <div class="kicker" data-b="0">Survival</div>
+        <h2 data-b="0">治療組的中位存活時間多了 10 個月</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="survival">
+            <script type="application/json">
+              {"groups": [{"name": "對照組", "points": [[0, 100], [3, 91], [6, 78], [9, 66], [12, 55], [14, 49], [18, 38], [24, 27], [30, 19], [36, 15]], "color": "muted"}, {"name": "治療組", "points": [[0, 100], [4, 96], [8, 88], [12, 78], [16, 68], [20, 58], [24, 49], [30, 42], [36, 37]], "color": "accent", "beat": 1}], "median": true, "xTitle": "月", "yTitle": "存活比例"}
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left"><h3>風險比 0.61</h3><p class="sub">95% CI 0.46–0.81，p &lt; .001</p></div>
+            <div class="card" data-b="2" data-fx="left"><h3>14 → 24 個月</h3><p class="sub">中位存活時間</p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">虛構數據，僅示範版面</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

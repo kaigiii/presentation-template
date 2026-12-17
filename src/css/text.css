@@ -1,0 +1,584 @@
+/* =====================================================================
+   TEXT — 文字為主的版面：定義、段落、引言、清單、對話
+   ===================================================================== */
+.mark {
+  /* 螢光筆：所在元素出現時，底線由左往右刷過。自己有 data-b 就是文字先在、按了才畫 */
+  background: linear-gradient(var(--accent-l), var(--accent-l)) no-repeat 0 88% / 0% 42%;
+  transition: background-size 0.9s 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.instant .mark {
+  transition: none;
+}
+.mark[data-b] {
+  opacity: 1;
+  transform: none;
+}
+.on .mark:not([data-b]),
+.mark.on {
+  background-size: 100% 42%;
+}
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 4px var(--accent);
+}
+.ghost-num {
+  position: absolute;
+  top: 80px;
+  right: -40px;
+  font-family: var(--font-head);
+  font-size: 560px;
+  font-weight: var(--w-head, 900);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 4px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- 勾選清單；x 是叉叉，two-cols 排兩欄 ---------- */
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 40px;
+}
+.card > .tag + .checks {
+  margin-top: 40px;
+}
+.checks.sm {
+  font-size: 34px;
+}
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+}
+.checks li::before {
+  content: "✓";
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  background: var(--good);
+  color: var(--on-good);
+  font-weight: 900;
+}
+.checks.x li::before {
+  content: "✕";
+  background: var(--bad);
+  color: var(--on-bad);
+}
+.checks.ask li::before {
+  content: "?";
+  background: var(--muted);
+  color: var(--on-muted);
+}
+.checks.below {
+  margin-top: 28px;
+}
+.checks.two-cols {
+  display: grid;
+  grid-template: repeat(3, 1fr) / 1fr 1fr;
+  grid-auto-flow: column;
+  align-items: center;
+}
+
+/* ---------- 三個並列重點，不用卡片 ---------- */
+.point {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.point h3 {
+  font-size: 52px;
+}
+.feature h3 {
+  margin: 16px 0 8px;
+}
+
+/* ---------- 定義、段落、引言 ---------- */
+.def-word {
+  font-family: var(--font-head);
+  font-size: 140px;
+  font-weight: var(--w-head, 900);
+  line-height: 1;
+}
+.def-word small {
+  margin-left: 30px;
+  font-size: 50px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.def-pron {
+  font-style: italic;
+  color: var(--sub);
+}
+.def-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: d;
+}
+.def-list li {
+  position: relative;
+  counter-increment: d;
+  padding: 14px 0 14px 80px;
+  font-size: 42px;
+}
+.def-list li::before {
+  content: counter(d);
+  position: absolute;
+  left: 0;
+  font-weight: 900;
+  color: var(--accent);
+}
+.article {
+  margin-top: 60px;
+  columns: 2;
+  column-gap: 90px;
+  font-size: 34px;
+  line-height: 1.75;
+  color: var(--sub);
+}
+.article p + p {
+  margin-top: 28px;
+}
+.article strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.article p:first-child::first-letter {
+  float: left;
+  margin: 8px 20px 0 0;
+  font-family: var(--font-head);
+  font-size: 132px;
+  font-weight: var(--w-head, 900);
+  line-height: 0.85;
+  color: var(--accent);
+}
+.passage {
+  align-content: center;
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.quote-mark {
+  height: 110px;
+  font-family: var(--font-head);
+  font-size: 260px;
+  line-height: 0.8;
+  color: var(--accent);
+}
+.quote {
+  font-family: var(--font-head);
+  font-size: 96px;
+  font-weight: var(--w-head, 900);
+  line-height: 1.3;
+}
+.quote.sm {
+  font-size: 64px;
+  line-height: 1.45;
+}
+.testi {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.testi q {
+  flex: 1;
+  font-family: var(--font-head);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+  quotes: "「" "」";
+}
+.stars {
+  font-size: 40px;
+  letter-spacing: 6px;
+  color: var(--accent-3);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 30px;
+}
+.who b {
+  display: block;
+  font-size: 34px;
+}
+
+/* ---------- 拆解算式：第一列是名詞，第二列是各自的說明 ---------- */
+.equation {
+  display: grid;
+  grid-template-columns: 1fr 90px 1fr 90px 1fr;
+  align-content: center;
+  gap: 80px 0;
+  text-align: center;
+}
+.equation > b {
+  justify-self: center;
+  padding-bottom: 6px;
+  border-bottom: 8px solid var(--c);
+  font-size: 60px;
+  font-weight: 900;
+}
+.equation > i {
+  font-size: 60px;
+  font-style: normal;
+  font-weight: 900;
+}
+.equation > .card {
+  position: relative;
+}
+.equation > .card::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: 50%;
+  width: 5px;
+  height: 56px;
+  background: var(--c);
+}
+.equation > .card + .card {
+  grid-column-end: span 1;
+}
+.equation > .card:nth-last-child(3) {
+  grid-column: 1;
+}
+.equation > .card:nth-last-child(2) {
+  grid-column: 3;
+}
+.equation > .card:last-child {
+  grid-column: 5;
+}
+.equation h3 {
+  font-size: 36px;
+}
+
+/* ---------- 對話、排名、文字雲 ---------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+.msg p {
+  max-width: 1000px;
+  padding: 26px 36px;
+  border: 2px solid var(--line);
+  border-radius: 34px 34px 34px 8px;
+  background: var(--paper);
+  font-size: 38px;
+  font-weight: 600;
+}
+.msg.me {
+  justify-content: flex-end;
+}
+.msg.me p {
+  border-color: transparent;
+  border-radius: 34px 34px 8px 34px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ranking {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rank;
+}
+.ranking li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  border-bottom: 2px solid var(--line);
+  font-size: 46px;
+  font-weight: 900;
+}
+.ranking li::before {
+  content: "#" counter(rank);
+  counter-increment: rank;
+  width: 190px;
+  font-family: var(--font-head);
+  font-size: 72px;
+  font-weight: var(--w-head, 900);
+  color: var(--muted);
+}
+.ranking b {
+  flex: 1;
+}
+.ranking li:first-child {
+  flex: 1.3;
+  font-size: 58px;
+}
+.ranking li:first-child::before {
+  font-size: 96px;
+}
+.ranking li:first-child::before,
+.ranking li:first-child span {
+  color: var(--accent);
+}
+.cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 60px;
+  padding: 0 80px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.cloud .s1 {
+  font-size: 42px;
+}
+.cloud .s2 {
+  font-size: 52px;
+}
+.cloud .s3 {
+  font-size: 66px;
+}
+.cloud .s4 {
+  font-size: 84px;
+}
+.cloud .s5 {
+  font-size: 120px;
+}
+
+/* ---------- 打字效果的對話框 ---------- */
+.prompt .card {
+  min-height: 250px;
+  padding: 50px 60px;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.prompt .row p {
+  min-height: 130px;
+  font-size: 40px;
+  line-height: 1.6;
+}
+
+/* ---------- 假設、發現、對照文獻 ---------- */
+.hyp {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 26px;
+  align-items: center;
+  padding: 20px 44px;
+}
+.hyp .id {
+  font-family: var(--font-head);
+  font-size: 52px;
+  font-weight: var(--w-head, 900);
+  color: var(--accent);
+}
+.hyp b {
+  font-size: 38px;
+}
+.hyp .sub {
+  display: block;
+  font-size: 28px;
+}
+.finding {
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 20px 44px;
+}
+.finding > p {
+  padding-left: 40px;
+  border-left: 3px solid var(--line);
+}
+.evidence {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 70px;
+  padding: 56px 64px;
+}
+.evidence h3 {
+  font-size: 50px;
+  line-height: 1.35;
+}
+.evidence .row {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.evidence > div + div {
+  padding-left: 60px;
+  border-left: 3px solid var(--line);
+}
+
+/* ---------- 參考資料；apa 是凸排 ---------- */
+.refs {
+  columns: 2;
+  column-gap: 70px;
+  padding-left: 40px;
+  font-size: 34px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.refs li {
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+.apa {
+  padding: 0;
+  list-style: none;
+  font-size: 30px;
+  line-height: 1.55;
+}
+.apa li {
+  margin-bottom: 22px;
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+/* ---------- 單字與句型 ---------- */
+.word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.word-card b {
+  font-size: 50px;
+}
+.word-card .sub {
+  font-size: 34px;
+}
+.example {
+  padding-left: 34px;
+  border-left: 8px solid var(--accent);
+  font-size: 40px;
+  font-weight: 700;
+}
+.example .sub {
+  display: block;
+  font-size: 32px;
+  font-weight: 400;
+}
+.sentence {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: 26px;
+}
+.sentence > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 130px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  font-size: 46px;
+  font-weight: 800;
+}
+.sentence > .head {
+  min-height: 80px;
+  background: var(--c);
+  color: var(--on);
+  font-size: 34px;
+}
+
+/* ---------- 邀請函、獎狀：雙線外框 ---------- */
+.framed {
+  position: absolute;
+  inset: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  border: 4px solid var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -18px;
+  text-align: center;
+}
+.framed h1 {
+  font-size: 110px;
+}
+.facts-row {
+  display: flex;
+  gap: 90px;
+  font-size: 38px;
+  font-weight: 700;
+}
+.facts-row small {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.sign-row {
+  display: flex;
+  gap: 160px;
+  margin-top: 40px;
+  font-size: 30px;
+}
+.sign-row > span {
+  min-width: 320px;
+  padding-top: 18px;
+  border-top: 3px solid var(--ink);
+}
+
+/* ---------- 歌詞、經文、詩：一下一行 ---------- */
+.lyrics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  font-family: var(--font-head);
+  font-size: 78px;
+  font-weight: var(--w-head, 900);
+  line-height: 1.3;
+  text-align: center;
+}
+.lyrics small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+/* ---------- 閱讀型頁面：不上台講，寄出去給人讀，字可以多一點 ---------- */
+.reading {
+  font-size: 30px;
+}
+.reading h3 {
+  margin-bottom: 10px;
+  font-size: 34px;
+}
+.reading ul {
+  margin: 0;
+  padding-left: 32px;
+  line-height: 1.6;
+}
+.reading .stack {
+  justify-content: space-between;
+}
+.reading + .callout {
+  margin-top: 30px;
+  font-size: 36px;
+}

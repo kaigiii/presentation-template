@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：比大小</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="columns" data-name="直條圖" data-fits="3-6"
+        data-tags="直條 長條 bar"
+        data-use="進場出現座標軸，按一下長條從底部長出來。只要改 JSON 裡的 labels 和 values。"
+        data-notes="（按一下）四個地區比較，偏鄉最高。">
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">直條圖：比較幾個類別的大小</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="columns">
+            <script type="application/json">
+              {"labels": ["類別 A", "類別 B", "類別 C", "類別 D"], "values": [32, 45, 51, 78], "highlight": "類別 D", "beat": 1}
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left" data-at="0.6">
+              <h3>一句結論</h3>
+              <p class="sub">類別 D 比 A 高出一倍以上。圖旁只放結論，細節用講的。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">資料來源：……</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="grouped-columns" data-name="群組直條圖" data-fits="4"
+        data-tags="兩年 兩組 比較 直條"
+        data-use="兩個時間點（或兩組）在多個類別上的比較；先出舊、再出新。"
+        data-notes="（按一下）去年……（按一下）今年……">
+        <div class="kicker" data-b="0">Regional</div>
+        <h2 data-b="0">四個地區都進步了，東部進步最多</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="columns">
+            <script type="application/json">
+              {
+                "labels": ["北部", "中部", "南部", "東部"],
+                "unit": "%",
+                "series": [
+                  {"name": "2025", "values": [62, 48, 45, 31], "color": "muted", "beat": 1},
+                  {"name": "2026", "values": [71, 58, 57, 46], "color": "accent", "beat": 2}
+                ]
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left" data-at="1">
+              <h3><span class="em">東部 +15</span></h3>
+              <p class="sub">進步幅度最大</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="ranked-bars" data-name="排名橫條圖" data-fits="5-8"
+        data-tags="排名 國家 橫條"
+        data-use="類別多、名稱長時用橫條；由大到小排序，要強調的那一列上色。"
+        data-notes="（按一下）七個國家比較……">
+        <div class="kicker" data-b="0">International</div>
+        <h2 data-b="0">台灣青年失業率在七國中排第三</h2>
+        <figure class="fill" data-chart="bars">
+          <script type="application/json">
+            {
+              "items": [["南韓", 7.0], ["日本", 4.2], ["德國", 5.8], ["台灣", 11.6], ["美國", 8.0], ["法國", 17.3], ["義大利", 20.3]],
+              "unit": "%",
+              "sort": true,
+              "highlight": "台灣",
+              "beat": 1
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="top-five" data-name="排行榜 Top 5" data-fits="5"
+        data-tags="排名 倒數 懸念"
+        data-use="由第 5 名往第 1 名倒數揭曉，製造懸念。"
+        data-notes="我們從第五名開始……（按一下）……">
+        <div class="kicker" data-b="0">Top 5</div>
+        <h2 data-b="0">企業認為新鮮人最大的問題</h2>
+        <ol class="fill ranking">
+          <li data-b="5" data-fx="left"><b>學用落差</b><span>62%</span></li>
+          <li data-b="4" data-fx="left"><b>缺乏實務經驗</b><span>48%</span></li>
+          <li data-b="3" data-fx="left"><b>薪資期望落差</b><span>35%</span></li>
+          <li data-b="2" data-fx="left"><b>產業職缺減少</b><span>27%</span></li>
+          <li data-b="1" data-fx="left"><b>資訊不對稱</b><span>19%</span></li>
+        </ol>
+        <div class="src" data-b="0">範例數據：企業問卷（複選），n = 500</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="bullet-chart" data-name="子彈圖（目標達成）" data-fits="4"
+        data-tags="目標 KPI 達成 子彈"
+        data-use="多個 KPI 對照目標：長條是實際值、黑線是目標、底色是差／普通／好的區間。"
+        data-notes="（按一下）營收……">
+        <div class="kicker" data-b="0">KPI vs Target</div>
+        <h2 data-b="0">只有新用戶達標，營收差距最大</h2>
+        <figure class="fill" data-chart="bullet">
+          <script type="application/json">
+            {
+              "items": [
+                {"name": "營收（百萬）", "value": 82, "target": 100, "max": 120},
+                {"name": "新用戶（千人）", "value": 64, "target": 60, "max": 80},
+                {"name": "續約率（%）", "value": 88, "target": 90, "max": 100},
+                {"name": "滿意度（分）", "value": 4.4, "target": 4.5, "max": 5}
+              ],
+              "beat": 1,
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="pareto" data-name="柏拉圖（80/20）" data-fits="5-8"
+        data-tags="柏拉圖 帕雷托 80/20 品質 不良 原因 Pareto"
+        data-use="原因由多到少排，線是累積百分比；前幾項就占了八成，先解決它們。"
+        data-notes="我們統計了所有原因……（按一下）前三項就占了八成……">
+        <div class="kicker" data-b="0">Pareto</div>
+        <h2 data-b="0">解決前三個原因，就能減少八成客訴</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="pareto">
+            <script type="application/json">
+              {"items": [["送達太慢", 142], ["包裝破損", 96], ["寄錯商品", 71], ["客服態度", 34], ["發票問題", 22], ["其他", 15]], "lineBeat": 1}
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left"><h3>先處理物流</h3><p class="sub">太慢和破損都和同一家貨運有關</p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並註明來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="error-bars" data-name="平均數＋誤差線" data-fits="2"
+        data-tags="平均 誤差線 信賴區間"
+        data-use="前後測或組間比較，長條加 95% 信賴區間；誤差線不重疊時差異較可信。"
+        data-notes="（按一下）前測兩組幾乎一樣……（按一下）後測……">
+        <div class="kicker" data-b="0">Pre / Post</div>
+        <h2 data-b="0">後測差距拉開到 5.9 分</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="columns">
+            <script type="application/json">
+              {
+                "labels": ["前測", "後測"],
+                "min": 40,
+                "max": 90,
+                "beat": 1,
+                "step": true,
+                "series": [
+                  {"name": "實驗組", "values": [61.4, 72.8], "error": [3.1, 3.0], "color": "accent"},
+                  {"name": "對照組", "values": [60.8, 66.9], "error": [3.2, 3.1], "color": "muted"}
+                ]
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left" data-at="0.8">
+              <h3>+11.4 vs +6.1</h3>
+              <p class="sub">實驗組進步幅度將近兩倍</p>
+            </div>
+            <p class="sub" data-b="0">誤差線：95% 信賴區間<br />縱軸從 40 分開始</p>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例：研究內容與數據皆為虛構，僅示範版面</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

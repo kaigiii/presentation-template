@@ -1,0 +1,46 @@
+/* =====================================================================
+   BACKGROUNDS — 底紋（data-bg）。深色頁 .slide.dark 不套用
+   ===================================================================== */
+body[data-bg] .slide {
+  --tx: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+/* 方格 */
+body[data-bg="grid"] .slide:not(.dark) {
+  background: linear-gradient(var(--tx) 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(90deg, var(--tx) 2px, transparent 2px) 0 0 / 60px 60px, var(--bg);
+}
+/* 圓點 */
+body[data-bg="dots"] .slide:not(.dark) {
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 3px, transparent 3.6px) 0 0 / 48px 48px, var(--bg);
+}
+/* 橫線 */
+body[data-bg="lines"] .slide:not(.dark) {
+  background: linear-gradient(transparent 70px, var(--tx) 70px, var(--tx) 72px) 0 0 / 100% 72px, var(--bg);
+}
+/* 斜紋 */
+body[data-bg="diagonal"] .slide:not(.dark) {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 4.5%, transparent) 0 26px, transparent 26px 52px), var(--bg);
+}
+/* 光暈 */
+body[data-bg="glow"] .slide:not(.dark) {
+  background: radial-gradient(1100px 800px at 90% -6%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%), radial-gradient(1000px 760px at 0% 108%, color-mix(in srgb, var(--accent-4) 26%, transparent), transparent 72%), var(--bg);
+}
+/* 漸層 */
+body[data-bg="mesh"] .slide:not(.dark) {
+  background: radial-gradient(900px 700px at 8% 0%, color-mix(in srgb, var(--accent-3) 20%, transparent), transparent 75%), radial-gradient(1000px 800px at 100% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 75%), radial-gradient(1100px 800px at 60% 115%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 75%), var(--bg);
+}
+/* 大圓 */
+body[data-bg="circles"] .slide:not(.dark) {
+  background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent) 0 340px, transparent 342px), radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent-2) 9%, transparent) 0 260px, transparent 262px), var(--bg);
+}
+/* 側邊色條 */
+body[data-bg="band"] .slide:not(.dark) {
+  background: linear-gradient(var(--accent), var(--accent)) 0 0 / 28px 100% no-repeat, var(--bg);
+}
+/* 內框 */
+body[data-bg="frame"] .slide:not(.dark)::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  pointer-events: none;
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>調配外觀 · Presentation Template</title>
+    <style>
+@@BASE@@
+      .app { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
+      aside { overflow: auto; padding: 18px 20px 40px; border-right: 1px solid var(--line); }
+      main { overflow: auto; padding: 18px 24px 40px; }
+      h2 { font-size: 15px; margin: 24px 0 8px; }
+      h2 small { color: var(--sub); font-weight: 400; }
+      .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .opts button { text-align: left; padding: 7px 10px; font-size: 14px; line-height: 1.35; }
+      .sw { display: flex; height: 12px; margin-bottom: 5px; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+      .sw i { flex: 1; }
+      .sw i:first-child { flex: 3; }
+      .opts small { display: block; opacity: 0.7; font-size: 12px; }
+      .prev { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; background: #000; display: block; }
+      iframe:first-child { grid-column: 1 / -1; }
+      .out { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; flex-wrap: wrap; }
+      .out code { flex: 1 1 300px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; overflow-wrap: anywhere; user-select: all; }
+      @media (max-width: 900px) {
+        .app { display: block; height: auto; }
+        aside { border: 0; }
+        main { padding-top: 0; }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <h1><a href="index.html">調配外觀</a></h1>
+        <p style="color: var(--sub); margin: 6px 0 0">先選一組現成搭配，再個別換配色、字體、質感、底紋。四個可以任意組合。</p>
+        <h2>現成搭配 <small>@@COMBO_COUNT@@</small></h2><div class="opts" id="combos"></div>
+        <h2>配色 <small>@@THEME_COUNT@@・data-theme</small></h2><div class="opts" id="theme"></div>
+        <h2>字體 <small>@@FONT_COUNT@@・data-font</small></h2><div class="opts" id="font"></div>
+        <h2>質感 <small>@@LOOK_COUNT@@・data-look</small></h2><div class="opts" id="look"></div>
+        <h2>底紋 <small>@@BG_COUNT@@・data-bg</small></h2><div class="opts" id="bg"></div>
+      </aside>
+      <main>
+        <div class="out"><code id="out"></code><button id="copy">複製</button></div>
+        <div class="prev" id="prev"></div>
+      </main>
+    </div>
+    <script>
+      const DATA = @@DATA@@;
+      const AXES = ["theme", "font", "look", "bg"];
+      const PREVIEWS = @@PREVIEWS@@;
+      const $ = (id) => document.getElementById(id);
+      const current = { theme: "report", font: "sans", look: "soft", bg: "none" };
+
+      const query = new URLSearchParams(location.search);
+      for (const axis of AXES) {
+        if (DATA[axis].some((x) => x.id === query.get(axis))) current[axis] = query.get(axis);
+      }
+
+      function swatch(theme) {
+        const { colors } = DATA.theme.find((t) => t.id === theme);
+        return `<span class="sw">${[0, 2, 3, 4, 5, 6].map((i) => `<i style="background: ${colors[i]}"></i>`).join("")}</span>`;
+      }
+
+      function addButton(box, item, picture, choose) {
+        const button = document.createElement("button");
+        button.innerHTML = `${picture}${item.name}<small>${(item.mood ?? [item.use]).join("・")}</small>`;
+        button.dataset.id = item.id;
+        button.onclick = () => {
+          Object.assign(current, choose);
+          draw();
+        };
+        $(box).append(button);
+      }
+
+      function draw() {
+        const style = new URLSearchParams(current);
+        for (const frame of document.querySelectorAll("iframe")) {
+          const [file, page] = frame.dataset.u.split("#");
+          frame.contentWindow.location.replace(new URL(`${file}?${style}&show=all#${page}`, location.href).href);
+        }
+        for (const axis of AXES) {
+          for (const b of $(axis).children) b.classList.toggle("on", b.dataset.id === current[axis]);
+        }
+        DATA.combos.forEach((c, i) => $("combos").children[i].classList.toggle("on", AXES.every((axis) => c[axis] === current[axis])));
+        $("out").textContent = `<body ${AXES.map((axis) => `data-${axis}="${current[axis]}"`).join(" ")}>`;
+      }
+
+      for (const { theme, font, look, bg, ...combo } of DATA.combos) addButton("combos", combo, swatch(theme), { theme, font, look, bg });
+      for (const axis of AXES) {
+        for (const item of DATA[axis]) addButton(axis, item, axis === "theme" ? swatch(item.id) : "", { [axis]: item.id });
+      }
+      for (const u of PREVIEWS) {
+        const frame = Object.assign(document.createElement("iframe"), { title: "預覽" });
+        frame.dataset.u = u;
+        $("prev").append(frame);
+      }
+      $("copy").onclick = async () => {
+        await navigator.clipboard.writeText($("out").textContent);
+        $("copy").textContent = "已複製";
+        setTimeout(() => ($("copy").textContent = "複製"), 1200);
+      };
+      draw();
+    </script>
+  </body>
+</html>

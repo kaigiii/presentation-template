@@ -1,0 +1,394 @@
+/* =====================================================================
+   FRAMES — 固定的分格：四象限、商業模式、看板、價格、五力、策略屋
+   ===================================================================== */
+
+/* ---------- 四象限（SWOT、優先順序）：每格用 c1–c4 指定顏色 ---------- */
+.quad {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 18px;
+}
+.quad > div {
+  box-sizing: border-box;
+  padding: 34px 40px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c) 15%, var(--paper));
+}
+.quad h3 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--c);
+}
+.quad .sub {
+  font-size: 28px;
+}
+.quad ul {
+  margin: 0;
+  padding-left: 34px;
+  font-size: 32px;
+  line-height: 1.6;
+}
+
+/* ---------- 商業模式圖：九格依固定順序填 ---------- */
+.bmc {
+  display: grid;
+  grid-template-rows: 1fr 1fr 0.6fr;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-areas:
+    "a a b b d d e e g g"
+    "a a c c d d f f g g"
+    "h h h h h i i i i i";
+  gap: 12px;
+}
+.bmc > div {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 2px solid var(--line);
+  border-radius: min(var(--radius), 18px);
+  background: var(--node-bg, var(--paper));
+  font-size: 28px;
+  line-height: 1.45;
+}
+.bmc b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.bmc > :nth-child(1) {
+  grid-area: a;
+}
+.bmc > :nth-child(2) {
+  grid-area: b;
+}
+.bmc > :nth-child(3) {
+  grid-area: c;
+}
+.bmc > :nth-child(4) {
+  grid-area: d;
+  border-color: var(--accent);
+  background: var(--accent-l);
+}
+.bmc > :nth-child(5) {
+  grid-area: e;
+}
+.bmc > :nth-child(6) {
+  grid-area: f;
+}
+.bmc > :nth-child(7) {
+  grid-area: g;
+}
+.bmc > :nth-child(8) {
+  grid-area: h;
+}
+.bmc > :nth-child(9) {
+  grid-area: i;
+}
+
+/* ---------- 看板 ---------- */
+.kanban {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 24px;
+}
+.kanban > div {
+  padding: 22px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.kanban h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 6px 18px;
+  font-size: 32px;
+}
+.kanban small {
+  font-size: 26px;
+  color: var(--sub);
+}
+.kanban p {
+  margin: 0 0 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--c, var(--muted));
+  border-radius: 14px;
+  background: var(--node-bg, var(--paper));
+  font-size: 24px;
+  color: var(--sub);
+}
+.kanban b {
+  display: block;
+  font-size: 30px;
+  color: var(--ink);
+}
+
+/* ---------- 方案價格 ---------- */
+.prices {
+  align-items: center;
+  gap: 40px;
+}
+.price {
+  position: relative;
+  padding: 44px;
+  text-align: center;
+}
+.price h3 {
+  margin: 0;
+  font-size: 40px;
+}
+.price .amt {
+  margin: 10px 0 4px;
+  font-family: var(--font-head);
+  font-size: 100px;
+  font-weight: var(--w-head, 900);
+  line-height: 1.1;
+}
+.price .amt small {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.price .sub {
+  margin: 0;
+  font-size: 28px;
+}
+.price ul {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 32px;
+  line-height: 1.9;
+}
+.price li::before {
+  content: "✓  ";
+  font-weight: 900;
+  color: var(--good);
+}
+.card.price.best {
+  padding: 70px 44px;
+  border: 4px solid var(--accent);
+}
+.ribbon {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 26px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ---------- 冰山 ---------- */
+.iceberg .sea {
+  fill: var(--accent-4);
+  fill-opacity: 0.16;
+}
+.iceberg .surface {
+  stroke: var(--accent-4);
+  stroke-width: 4;
+  stroke-dasharray: 18 12;
+}
+.iceberg .ice {
+  fill: var(--node-bg, var(--paper));
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.iceberg .under {
+  fill-opacity: 0.55;
+}
+.iceberg text {
+  font-size: 38px;
+  font-weight: 900;
+  text-anchor: middle;
+  fill: currentColor;
+}
+.iceberg-notes > div {
+  position: absolute;
+  right: 120px;
+  top: 300px;
+  width: 460px;
+}
+.iceberg-notes > div + div {
+  left: 120px;
+  top: 600px;
+  width: 360px;
+}
+.iceberg-notes p {
+  margin: 10px 0 0;
+}
+
+/* ---------- 天平：.tilt 出現時傾斜 ---------- */
+.balance {
+  display: grid;
+  grid-template-columns: 390px 1fr 390px;
+  align-items: start;
+}
+.balance h3 {
+  color: var(--c);
+}
+.balance ul {
+  margin: 0;
+  font-size: 32px;
+}
+.balance svg {
+  width: 100%;
+  overflow: visible;
+}
+.balance .stand {
+  fill: var(--muted);
+}
+.beam {
+  transform-origin: 600px 140px;
+  transition: transform 1.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.beam rect {
+  fill: var(--ink);
+}
+.beam .ropes {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.beam .pan,
+.beam circle {
+  fill: var(--c);
+}
+.slide:has(.tilt.on) .beam {
+  transform: rotate(7deg);
+}
+
+/* ---------- 中央一塊、四周四塊：五力分析 ---------- */
+.forces {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.forces > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 34px;
+  text-align: center;
+}
+.forces > :nth-child(1) {
+  grid-area: 2 / 2;
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.forces > :nth-child(1) .sub {
+  color: inherit;
+}
+.forces > :nth-child(2) {
+  grid-area: 1 / 2;
+}
+.forces > :nth-child(3) {
+  grid-area: 2 / 1;
+}
+.forces > :nth-child(4) {
+  grid-area: 2 / 3;
+}
+.forces > :nth-child(5) {
+  grid-area: 3 / 2;
+}
+.forces h3 {
+  font-size: 38px;
+}
+.forces .sub {
+  font-size: 29px;
+}
+
+/* ---------- 四格加中央圓圈：同理心地圖、概念辨析 ---------- */
+.quad.centered {
+  position: relative;
+}
+.quad.centered > .core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 270px;
+  height: 270px;
+  margin: -135px 0 0 -135px;
+  padding: 20px;
+  border: 14px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-align: center;
+}
+.core b {
+  font-size: 44px;
+  line-height: 1.25;
+}
+.core small {
+  font-size: 26px;
+}
+.quad.centered > :nth-child(even):not(.core) {
+  padding-left: 150px;
+}
+.quad.centered > :nth-child(odd):not(.core) {
+  padding-right: 150px;
+}
+
+/* ---------- 策略屋：屋頂、柱子、地基 ---------- */
+.house {
+  display: grid;
+  grid-template-rows: 190px minmax(0, 1fr) 100px;
+  gap: 20px;
+}
+.house > .roof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 48px;
+  font-weight: 900;
+  clip-path: polygon(50% 0, 100% 55%, 100% 100%, 0 100%, 0 55%);
+}
+.house > .base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  border-radius: min(var(--radius), 18px);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 34px;
+  font-weight: 800;
+}
+.house .card {
+  padding: 30px 34px;
+}
+.house ul {
+  margin: 20px 0 0;
+  padding-left: 32px;
+  font-size: 31px;
+  line-height: 1.7;
+}
+
+/* ---------- 越後面越高的三欄：三個地平線、成長階段 ---------- */
+.climb {
+  align-items: end;
+}
+.climb > .card {
+  height: 100%;
+}
+.climb > :nth-child(1) {
+  height: 64%;
+}
+.climb > :nth-child(2) {
+  height: 82%;
+}

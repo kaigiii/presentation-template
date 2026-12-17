@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：大綱</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="agenda" data-name="大綱" data-fits="3-5"
+        data-tags="大綱 目錄"
+        data-use="按一下後，四項依序出現（data-at 錯開 0.6 秒），配合「第一…第二…」的語速。"
+        data-notes="今天分成四個部分。（按一下）背景、原因、方案、結論。">
+        <div class="kicker" data-b="0">Outline</div>
+        <h2 data-b="0">今天分成四個部分</h2>
+        <div class="fill agenda">
+          <div data-b="1" data-fx="left"><span class="num">1</span><b>背景與問題</b><span class="sub">現況數據</span></div>
+          <div data-b="1" data-fx="left" data-at="0.6"><span class="num">2</span><b>原因分析</b><span class="sub">為什麼會這樣</span></div>
+          <div data-b="1" data-fx="left" data-at="1.2"><span class="num">3</span><b>解決方案</b><span class="sub">比較與建議</span></div>
+          <div data-b="1" data-fx="left" data-at="1.8"><span class="num">4</span><b>結論</b><span class="sub">三個重點</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="agenda-cards" data-name="大綱：卡片格" data-fits="6"
+        data-tags="大綱 時間 卡片"
+        data-use="六個段落以卡片排列，順便標出各段時間。"
+        data-notes="今天分成六段……（按一下）">
+        <div class="kicker" data-b="0">Outline</div>
+        <h2 data-b="0">今天的六個段落</h2>
+        <div class="fill grid-3">
+          <div class="card chapter-card" data-b="1" data-fx="pop"><span class="num">1</span><small>約 2 分鐘</small><h3>背景與問題</h3><p class="sub">現況數據</p></div>
+          <div class="card chapter-card" data-b="1" data-fx="pop" data-at="0.15"><span class="num">2</span><small>約 3 分鐘</small><h3>原因分析</h3><p class="sub">三個面向</p></div>
+          <div class="card chapter-card" data-b="1" data-fx="pop" data-at="0.30"><span class="num">3</span><small>約 2 分鐘</small><h3>國際比較</h3><p class="sub">他山之石</p></div>
+          <div class="card chapter-card" data-b="1" data-fx="pop" data-at="0.45"><span class="num">4</span><small>約 3 分鐘</small><h3>解決方案</h3><p class="sub">兩種做法</p></div>
+          <div class="card chapter-card" data-b="1" data-fx="pop" data-at="0.60"><span class="num">5</span><small>約 1 分鐘</small><h3>風險評估</h3><p class="sub">可能的副作用</p></div>
+          <div class="card chapter-card" data-b="1" data-fx="pop" data-at="0.75"><span class="num">6</span><small>約 1 分鐘</small><h3>結論</h3><p class="sub">三個重點</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="agenda-progress" data-name="大綱：目前進度" data-fits="4"
+        data-tags="進度 現在 章節"
+        data-use="每段開始前放一次，標出「現在講到哪」；複製時只要改哪一列是「現在」。"
+        data-notes="">
+        <div class="page split wide-right chapter">
+          <div class="stack">
+            <div class="kicker" data-b="0">Part 2 / 4</div>
+            <h1 data-b="0">原因<br />分析</h1>
+            <p class="sub" data-b="0">報告人：陳小華</p>
+          </div>
+          <ol class="toc" data-b="0" data-fx="left">
+            <li class="done">背景與問題<small>✓ 完成</small></li>
+            <li class="now">原因分析<span class="tag">現在</span></li>
+            <li>解決方案</li>
+            <li>結論</li>
+          </ol>
+        </div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

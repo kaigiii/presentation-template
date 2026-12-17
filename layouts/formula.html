@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：公式算式</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="formula" data-name="公式與符號說明" data-fits="3-4"
+        data-tags="數學 物理 化學 方程式 定律 公式"
+        data-use="一條公式放大，下面說明每個符號是什麼、單位是什麼；顏色互相對應。"
+        data-notes="這條公式……（按一下）F 是……">
+        <div class="kicker" data-b="0">Newton’s Second Law</div>
+        <h2 data-b="0">力越大，加速度越大；越重，越難推動</h2>
+        <div class="formula fill middle center" data-b="0" data-fx="pop"><math><mi class="c1">F</mi><mo>=</mo><mi class="c2">m</mi><mo>×</mo><mi class="c4">a</mi></math></div>
+        <div class="grid-3">
+          <div class="card topped c1" data-b="1" data-fx="up"><div class="row mid"><span class="symbol"><math><mi>F</mi></math></span><div><h3>力</h3><p class="sub">牛頓（N）</p></div></div></div>
+          <div class="card topped c2" data-b="2" data-fx="up"><div class="row mid"><span class="symbol"><math><mi>m</mi></math></span><div><h3>質量</h3><p class="sub">公斤（kg）</p></div></div></div>
+          <div class="card topped c4" data-b="3" data-fx="up"><div class="row mid"><span class="symbol"><math><mi>a</mi></math></span><div><h3>加速度</h3><p class="sub">公尺／秒²</p></div></div></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="derivation" data-name="推導過程" data-fits="4-5"
+        data-tags="數學 證明 推導 步驟 方程式"
+        data-use="一行算式配一行理由，一步一步往下推；最後一行是答案。"
+        data-notes="先從這裡開始……（按一下）兩邊同時……">
+        <div class="kicker" data-b="0">Derivation</div>
+        <h2 data-b="0">配方法：從一般式推到公式解</h2>
+        <div class="fill derive">
+          <div data-b="0" data-fx="left"><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math><span class="sub">一般式，a 不等於 0</span></div>
+          <div data-b="1" data-fx="left"><math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mi>a</mi></mrow></mfrac></math><span class="sub">兩邊除以 a，把 c 移到右邊</span></div>
+          <div data-b="2" data-fx="left"><math><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow><mrow><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></math><span class="sub">兩邊加上同一項，配成完全平方</span></div>
+          <div data-b="3" data-fx="left"><math><mi>x</mi><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mo>±</mo><mfrac><mrow><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><span class="sub">兩邊開根號</span></div>
+          <div class="answer" data-b="4" data-fx="left"><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><span class="sub">公式解</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="calculation" data-name="算給你看" data-fits="3"
+        data-tags="投資報酬 ROI 試算 省多少 成本效益 帳"
+        data-use="把效益拆成幾個數字乘起來，聽眾可以自己驗算；最後一格是結果。"
+        data-notes="每位老師每週省 4 小時……（按一下）有 60 位……（按一下）……">
+        <div class="kicker" data-b="0">ROI</div>
+        <h2 data-b="0">一年省下的時間，等於多了五位全職老師</h2>
+        <div class="fill middle">
+          <div class="sum-row">
+            <div data-b="0" data-fx="up"><b>4 小時</b><span class="sub">每人每週省下</span></div><i data-b="1" data-fx="fade">×</i>
+            <div data-b="1" data-fx="up"><b>60 人</b><span class="sub">全校老師</span></div><i data-b="2" data-fx="fade">×</i>
+            <div data-b="2" data-fx="up"><b>40 週</b><span class="sub">一學年</span></div><i data-b="3" data-fx="fade">＝</i>
+            <div class="total" data-b="3" data-fx="pop"><b>9,600 小時</b><span class="sub">全職一年約 1,920 小時</span></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為實際數字與來源</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

@@ -1,0 +1,553 @@
+/* =====================================================================
+   COMPONENTS — 到處都會用到的零件：標題、卡片、編號、標籤、清單項目
+   顏色規則：零件用 --c（主色）和 --on（疊在上面的字）。外層或自己加 c1–c4 就換色
+   ===================================================================== */
+
+/* ---------- 標題與內文 ---------- */
+.kicker {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c, var(--accent));
+}
+h1,
+h2,
+.h-sm {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: var(--w-head, 900);
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+h1 {
+  font-size: 120px;
+}
+h2 {
+  margin-top: 14px;
+  font-size: 60px;
+}
+.h-sm {
+  display: block;
+  font-size: 76px;
+}
+h1.h-lg {
+  font-size: 100px;
+  line-height: 1.25;
+}
+h1.h-xl {
+  font-size: 150px;
+  line-height: 1.08;
+}
+h1.h-xxl {
+  font-size: 240px;
+  line-height: 1;
+}
+h3 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+p {
+  margin: 0;
+}
+.sub {
+  color: var(--sub);
+}
+.em {
+  color: var(--accent);
+}
+.body-lg {
+  font-size: 44px;
+}
+.src,
+.pg {
+  position: absolute;
+  bottom: 36px;
+  font-size: 22px;
+  color: var(--sub);
+}
+.src {
+  left: 120px;
+}
+.pg {
+  right: 120px;
+  font-weight: 700;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  box-sizing: border-box;
+  padding: 40px 44px;
+  border: var(--card-bd, 1px solid var(--line));
+  border-radius: var(--radius);
+  background: var(--card-bg, var(--paper));
+  box-shadow: var(--shadow, 0 14px 40px rgba(0, 0, 0, 0.06));
+}
+.card > .sub {
+  font-size: 33px;
+}
+.split > .stack > .card {
+  padding: 24px 36px;
+}
+.split.wide-left > .stack > .card > h3 {
+  font-size: 38px;
+}
+.split.wide-left > .stack > .card > .sub {
+  font-size: 29px;
+}
+.card > * + p,
+.card > .kicker + h3 {
+  margin-top: 12px;
+}
+.card > .ic + h3 {
+  margin-top: 26px;
+}
+.card > h3 + .checks {
+  margin-top: 30px;
+}
+.card.topped {
+  border-top: 12px solid var(--c, var(--accent));
+}
+.card.hl-card {
+  border: 4px solid var(--c, var(--accent));
+}
+.card.ghost {
+  background: none;
+  box-shadow: none;
+}
+.card.opaque {
+  background: var(--node-bg, var(--paper));
+}
+
+/* ---------- 編號、圖示底框、標籤 ---------- */
+.num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+  color: var(--on, var(--on-accent));
+  font-size: 32px;
+  font-weight: 800;
+}
+.big,
+.disp-num {
+  font-family: var(--font-head);
+  font-weight: var(--w-head, 900);
+  line-height: 1;
+  color: var(--c, var(--accent));
+}
+.big {
+  font-size: 200px;
+}
+.disp-num {
+  font-size: 260px;
+}
+.disp-num.xs {
+  min-width: 84px;
+  font-size: 64px;
+}
+.disp-num.sm {
+  font-size: 130px;
+}
+.disp-num.xl {
+  font-size: 440px;
+  line-height: 0.9;
+}
+.tag {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 999px;
+  background: var(--soft, var(--accent-l));
+  color: var(--c, var(--accent));
+  font-size: 30px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag.ok {
+  --c: var(--good);
+  --soft: color-mix(in srgb, var(--good) 18%, transparent);
+}
+.tag.muted {
+  --c: var(--sub);
+  --soft: var(--line);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 28px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 30px;
+  font-weight: 700;
+}
+.dot-i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+}
+.avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+  color: var(--on, var(--on-accent));
+  font-size: 40px;
+  font-weight: 900;
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 一項：左邊編號或圖示，右邊標題加說明。放進 .rows 就平均排滿 ---------- */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.item > div > * {
+  display: block;
+}
+.item b {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+.item .sub {
+  margin-top: 4px;
+  font-size: 31px;
+}
+.item small {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--c, var(--sub));
+}
+.item.lg {
+  gap: 50px;
+}
+.item.lg .disp-num {
+  min-width: 90px;
+}
+.item.lg b {
+  font-size: 54px;
+}
+.item.lg .sub {
+  font-size: 36px;
+}
+.pin {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 36px;
+  font-weight: 700;
+}
+.callout {
+  margin-top: 44px;
+  padding: 30px 40px;
+  border-radius: var(--radius);
+  background: var(--accent-l);
+  color: var(--accent);
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+}
+.callout.left {
+  font-size: 36px;
+  text-align: left;
+}
+.rule {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--c, var(--accent));
+}
+.meter-bar {
+  flex: none;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(var(--c, var(--accent)) 0 0) no-repeat 0 0 / var(--v) 100%, var(--line);
+}
+
+/* ---------- 封面、大綱、章節 ---------- */
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 44px;
+  margin-top: 20px;
+  font-size: 30px;
+  color: var(--sub);
+}
+.team b {
+  margin-right: 10px;
+  font-size: 36px;
+  color: var(--ink);
+}
+.agenda {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.agenda > div {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 50px;
+}
+.agenda b {
+  width: 420px;
+}
+.chapter-card {
+  display: grid;
+  grid-template: auto 1fr auto / 1fr auto;
+  align-items: start;
+}
+.chapter-card small {
+  font-size: 28px;
+  color: var(--sub);
+}
+.chapter-card h3 {
+  align-self: end;
+}
+.chapter-card > h3,
+.chapter-card > p {
+  grid-column: 1 / 3;
+}
+.toc {
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: part;
+}
+.toc li {
+  display: flex;
+  align-items: center;
+  padding: 32px 0;
+  border-bottom: 2px solid var(--line);
+  font-size: 46px;
+  font-weight: 800;
+}
+ol.toc li::before {
+  content: "0" counter(part);
+  counter-increment: part;
+  width: 100px;
+}
+.toc b {
+  width: 110px;
+  color: var(--accent);
+}
+.toc li > :last-child:not(b) {
+  margin-left: auto;
+}
+.toc small {
+  font-size: 28px;
+}
+.toc .done {
+  color: var(--sub);
+}
+.toc .now {
+  color: var(--accent);
+}
+.part-bar {
+  display: flex;
+  gap: 14px;
+}
+.part-bar i {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--line);
+}
+.part-bar .done {
+  background: var(--accent);
+}
+
+/* ---------- 一張卡一個重點：數字、成員、原因 ---------- */
+.kpi,
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+.kpi .big {
+  font-size: 108px;
+  white-space: nowrap;
+}
+.member {
+  gap: 16px;
+}
+.member .avatar {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 12px;
+  font-size: 64px;
+}
+.lead {
+  font-family: var(--font-head);
+  font-size: 46px;
+  font-weight: var(--w-head, 900);
+  color: var(--accent);
+}
+.takeaway h3 {
+  font-family: var(--font-head);
+  font-size: 66px;
+  font-weight: var(--w-head, 900);
+  color: var(--c);
+}
+.takeaway p {
+  margin-top: 50px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.name-cards .card {
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ---------- 疊在色塊上的字：自動選深或淺（--fill 是色塊顏色） ---------- */
+.on-fill {
+  background: var(--fill);
+  color: #fff;
+  color: oklch(from var(--fill) clamp(0.2, (0.68 - l) * 1000, 1) 0 0);
+}
+/* 每項上面一條線，不用卡片 */
+.lined > * {
+  border-top: 2px solid var(--line);
+}
+.item > .lead {
+  width: 180px;
+}
+.item > .meter-bar {
+  width: 460px;
+  margin-left: auto;
+}
+/* 組員卡：頭像、姓名、身分、負責的事 */
+.person .avatar {
+  width: 140px;
+  height: 140px;
+  margin-bottom: 36px;
+  font-size: 66px;
+}
+.person ul {
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 32px;
+}
+.person li {
+  padding: 16px 0;
+  border-top: 2px solid var(--line);
+}
+
+/* ---------- 紅黃綠燈：<i class="light ok|warn|bad"></i>，裡面有符號，黑白列印也看得懂 ---------- */
+.light {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 900;
+}
+.light.ok {
+  background: var(--good);
+  color: var(--on-good);
+}
+.light.ok::before {
+  content: "✓";
+}
+.light.warn {
+  background: var(--warn);
+  color: var(--on-warn);
+}
+.light.warn::before {
+  content: "!";
+}
+.light.bad {
+  background: var(--bad);
+  color: var(--on-bad);
+}
+.light.bad::before {
+  content: "✕";
+}
+.keys-row {
+  display: flex;
+  gap: 40px;
+  margin-top: 26px;
+  font-size: 28px;
+  color: var(--sub);
+}
+.keys-row > span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.keys-row .light {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+/* ---------- 頒獎、作品、書封 ---------- */
+.winner {
+  font-size: 170px;
+}
+.cover-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 60px 50px;
+  border-radius: 10px 24px 24px 10px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 7%), var(--accent);
+  color: var(--on-accent);
+  font-size: 34px;
+}
+.cover-box b {
+  font-family: var(--font-head);
+  font-size: 76px;
+  font-weight: var(--w-head, 900);
+  line-height: 1.25;
+}
+.avatar.huge {
+  justify-self: center;
+  width: 460px;
+  height: 460px;
+  font-size: 200px;
+}
+.give b.lead {
+  width: 260px;
+  font-size: 64px;
+}

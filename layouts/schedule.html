@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：時間安排</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="timeline" data-name="時間軸" data-fits="4"
+        data-tags="時間軸 里程碑 歷史"
+        data-use="里程碑、規劃、歷史。每按一下出現一個時間點。"
+        data-notes="（按一下）現在……（按一下）暑假……（按一下）大四……（按一下）畢業後……">
+        <div class="kicker" data-b="0">04 規劃</div>
+        <h2 data-b="0">時間軸：我們的四個階段</h2>
+        <div class="fill tl-h">
+          <div data-b="1"><span class="when">現在 – 大三</span><b>打好基礎</b><span class="sub">資料分析、程式</span></div>
+          <div data-b="2"><span class="when">明年暑假</span><b>實習</b><span class="sub">累積實務經驗</span></div>
+          <div data-b="3"><span class="when">大四</span><b>專題作品集</b><span class="sub">可以展示的成果</span></div>
+          <div class="c2" data-b="4"><span class="when">畢業後</span><b>求職</b><span class="sub">商業 × 科技職位</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="session-plan" data-name="議程時間表" data-fits="5-7"
+        data-tags="議程 時間表 研討會"
+        data-use="工作坊、研討會、長時間報告的時程表；目前進行中的一列用 .hl 標示。"
+        data-notes="">
+        <div class="kicker" data-b="0">Schedule</div>
+        <h2 data-b="0">今天下午的流程</h2>
+        <div class="fill">
+          <table class="data lg schedule" data-b="0" data-fx="up">
+            <tr><th>時間</th><th>內容</th><th>負責</th></tr>
+            <tr><td>13:00</td><td><b>開場與介紹</b></td><td class="sub">主持人</td></tr>
+            <tr><td>13:10</td><td><b>背景：現況數據</b></td><td class="sub">王小明</td></tr>
+            <tr class="hl"><td>13:25</td><td><b>原因分析</b></td><td class="sub">陳小華</td></tr>
+            <tr class="muted"><td>13:40</td><td><b>中場休息</b></td><td class="sub">—</td></tr>
+            <tr><td>13:50</td><td><b>解決方案與討論</b></td><td class="sub">林大同</td></tr>
+            <tr><td>14:20</td><td><b>Q&amp;A 與總結</b></td><td class="sub">全體</td></tr>
+          </table>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="roadmap" data-name="路線圖（泳道）" data-fits="4"
+        data-tags="路線圖 季度 泳道 roadmap"
+        data-use="未來幾季要做什麼，依類別分泳道；目前所在的那一季上色。"
+        data-notes="第一季……">
+        <div class="kicker" data-b="0">Roadmap</div>
+        <h2 data-b="0">2026 年路線圖</h2>
+        <div class="fill lanes">
+          <div class="lane head" data-b="0"><span></span><b>2026 Q1</b><b class="now">Q2</b><b>Q3</b><b>Q4</b></div>
+          <div class="lane"><b>產品</b><div data-b="1" data-fx="left">題型引擎 v1</div><div class="now" data-b="2" data-fx="left">教師後台</div><div data-b="3" data-fx="left">競技場</div><div data-b="4" data-fx="left">行動版 App</div></div>
+          <div class="lane"><b>AI</b><div data-b="1" data-fx="left">RAG 檢索</div><div class="now" data-b="2" data-fx="left">雙代理人</div><div data-b="3" data-fx="left">補救生成</div><div data-b="4" data-fx="left">語音互動</div></div>
+          <div class="lane"><b>推廣</b><div data-b="1" data-fx="left">2 校試行</div><div class="now" data-b="2" data-fx="left">教師研習</div><div data-b="3" data-fx="left">10 校合作</div><div data-b="4" data-fx="left">縣市採購</div></div>
+        </div>
+        <div class="pill at-center" data-b="2"><span class="dot-i"></span>現在在這裡（Q2）</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="gantt" data-name="甘特圖" data-fits="7-8"
+        data-tags="甘特 任務 專案"
+        data-use="專案時程：每個任務從哪個月到哪個月；菱形是里程碑。"
+        data-notes="前兩個月……（按一下）最後是決賽……">
+        <div class="kicker" data-b="0">Schedule</div>
+        <h2 data-b="0">12 個月的開發時程</h2>
+        <figure class="fill" data-chart="gantt">
+          <script type="application/json">
+            {
+              "labels": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+              "unit": " 個月",
+              "tasks": [
+                ["需求訪談", 1, 1],
+                ["系統設計", 2, 2],
+                ["後端開發", 3, 5, "accent"],
+                ["前端開發", 4, 5, "accent"],
+                ["AI 出題", 5, 5, "accent-2"],
+                ["校園試行", 9, 2, "accent-3"],
+                ["成果報告", 11, 2, "muted"]
+              ],
+              "milestone": ["決賽", 12, 1]
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="timeline-photo" data-name="垂直時間軸" data-fits="5"
+        data-tags="歷史 事件 照片 垂直"
+        data-use="事件較多、描述較長時用直式時間軸；旁邊放一張照片。"
+        data-notes="我們在 2025 年九月……">
+        <div class="photo bleed-left" data-b="0"><img src="../assets/photos/campus.jpg" alt="" /></div>
+        <div class="kicker" data-b="0">Our Journey</div>
+        <h2 data-b="0">15 個月走到這裡</h2>
+        <div class="fill tl-v">
+          <div data-b="0" data-fx="left"><span class="when">2025 · 09</span><b>組隊、決定題目</b><span class="sub">從「老師出題太花時間」出發</span></div>
+          <div data-b="1" data-fx="left"><span class="when">2026 · 01</span><b>第一版上線</b><span class="sub">3 種題型、20 位測試學生</span></div>
+          <div data-b="2" data-fx="left"><span class="when">2026 · 05</span><b>兩校試行</b><span class="sub">312 位學生、8 週</span></div>
+          <div data-b="3" data-fx="left"><span class="when">2026 · 09</span><b>對照實驗</b><span class="sub">兩個版本、60 位受試者</span></div>
+          <div data-b="4" data-fx="left"><span class="when">2026 · 12</span><b>決賽</b></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="user-journey" data-name="使用者旅程＋情緒曲線" data-fits="5"
+        data-tags="使用者旅程 情緒 痛點"
+        data-use="使用者從認識到習慣的每一步，加上情緒高低；最低點就是要改善的痛點。"
+        data-notes="一開始……（按一下）情緒在這裡掉到最低……（按一下）">
+        <div class="kicker" data-b="0">User Journey</div>
+        <h2 data-b="0">學生的使用旅程</h2>
+        <figure class="fill" data-chart="line">
+          <script type="application/json">
+            {
+              "labels": ["發現", "註冊", "第一關", "補救", "習慣"],
+              "values": [55, 35, 12, 70, 90],
+              "min": 0,
+              "max": 100,
+              "bare": true,
+              "smooth": true,
+              "dots": true,
+              "rules": [{"y": 50, "text": "情緒"}],
+              "notes": [{"at": "第一關", "text": "最大痛點：第一次卡關", "below": true, "beat": 2}],
+              "beat": 1
+            }
+          </script>
+        </figure>
+        <div class="grid-5 steps-row">
+          <div data-b="0" data-fx="up" data-at="0.00"><span class="kicker">Step 1</span><h3>發現</h3><p class="sub">朋友推薦</p></div>
+          <div data-b="0" data-fx="up" data-at="0.08"><span class="kicker">Step 2</span><h3>註冊</h3><p class="sub">填問卷 3 分鐘</p></div>
+          <div data-b="0" data-fx="up" data-at="0.16"><span class="kicker">Step 3</span><h3>第一關</h3><p class="sub">卡關，想放棄</p></div>
+          <div data-b="0" data-fx="up" data-at="0.24"><span class="kicker">Step 4</span><h3>補救</h3><p class="sub">換題型後懂了</p></div>
+          <div data-b="0" data-fx="up" data-at="0.32"><span class="kicker">Step 5</span><h3>習慣</h3><p class="sub">每天 20 分鐘</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="incident-timeline" data-name="事故時間軸" data-fits="4-6"
+        data-tags="事故 檢討 postmortem 當機 資安 危機"
+        data-use="事故檢討：幾點發生什麼、誰做了什麼；右邊寫影響、原因、怎麼避免。對事不對人。"
+        data-notes="10 點 02 分……（按一下）影響……（按一下）根本原因……">
+        <div class="kicker" data-b="0">Incident Review</div>
+        <h2 data-b="0">付款中斷 48 分鐘：設定檔沒有檢查就上線</h2>
+        <div class="fill split">
+          <dl class="fields">
+            <div><dt>10:02</dt><dd>新版設定上線</dd></div>
+            <div><dt>10:05</dt><dd>付款開始失敗<span class="sub">成功率從 99% 掉到 12%</span></dd></div>
+            <div><dt>10:19</dt><dd>客服通報，值班人員確認</dd></div>
+            <div><dt>10:41</dt><dd>找到原因，退回舊設定</dd></div>
+            <div><dt>10:50</dt><dd>完全恢復</dd></div>
+          </dl>
+          <div class="stack">
+            <div class="card topped c1" data-b="1" data-fx="left"><h3>影響</h3><p class="sub">1,260 筆訂單失敗，約 84 萬元</p></div>
+            <div class="card topped c3" data-b="2" data-fx="left"><h3>根本原因</h3><p class="sub">設定檔沒有自動檢查，也沒有付款警示</p></div>
+            <div class="card topped c2" data-b="3" data-fx="left"><h3>避免再發生</h3><p class="sub">上線前自動驗證；成功率低於 95% 立刻通知</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="first-90-days" data-name="30-60-90 天計畫" data-fits="3"
+        data-tags="新人 到職 入職 計畫 三個月 onboarding"
+        data-use="新工作或新專案的前三個月：每 30 天一個重點和一個看得到的成果。"
+        data-notes="第一個月先聽……（按一下）第二個月……">
+        <div class="kicker" data-b="0">30 · 60 · 90</div>
+        <h2 data-b="0">前三個月：先聽、再做、然後帶</h2>
+        <div class="fill grid-3">
+          <div class="card c4" data-b="1" data-fx="up"><div class="big md">30</div><h3>了解</h3><ul class="checks sm below"><li>拜訪 10 位客戶</li><li>讀完過去一年的報告</li><li>認識每個部門的窗口</li></ul><span class="tag below">成果：一頁現況整理</span></div>
+          <div class="card c2" data-b="2" data-fx="up"><div class="big md">60</div><h3>動手</h3><ul class="checks sm below"><li>接手兩個小專案</li><li>找出三個可以改善的流程</li></ul><span class="tag below">成果：第一個改善上線</span></div>
+          <div class="card c1" data-b="3" data-fx="up"><div class="big md">90</div><h3>帶領</h3><ul class="checks sm below"><li>提出下半年計畫</li><li>開始帶一位新人</li></ul><span class="tag below">成果：通過主管審核</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="month-calendar" data-name="月曆" data-fits="3-8"
+        data-tags="日曆 行事曆 檔期 排程 社群 行銷 活動"
+        data-use="一個月的安排：單日或跨日的事件，用顏色分類。改年月和事件就會自動排。"
+        data-notes="十二月有三波……（按一下）第一波……">
+        <div class="kicker" data-b="0">December 2026</div>
+        <h2 data-b="0">十二月的三波活動</h2>
+        <figure class="fill" data-chart="month">
+          <script type="application/json">
+            {"year": 2026, "month": 12, "events": [{"day": 1, "to": 4, "text": "預告：倒數貼文", "color": "accent-4", "beat": 1}, {"day": 7, "to": 13, "text": "早鳥報名", "color": "accent", "beat": 2}, {"day": 10, "text": "直播說明會", "color": "accent-2", "beat": 2}, {"day": 16, "text": "合作夥伴公布", "color": "accent-4", "beat": 1}, {"day": 19, "to": 20, "text": "主活動週末", "color": "accent", "beat": 3}, {"day": 22, "to": 24, "text": "成果影片", "color": "accent-2", "beat": 3}, {"day": 31, "text": "年度感謝信", "color": "accent-4", "beat": 3}]}
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="resume" data-name="經歷（履歷）" data-fits="3-5"
+        data-tags="履歷 經歷 面試 求職 學歷 自我介紹"
+        data-use="由新到舊列出經歷，每一段只寫一個成果。"
+        data-notes="最近的工作是……（按一下）……">
+        <div class="kicker" data-b="0">Experience</div>
+        <h2 data-b="0">五年，從客服做到產品經理</h2>
+        <dl class="fill fields">
+          <div data-b="1" data-fx="left"><dt>2024–現在</dt><dd>產品經理・示範科技<span class="sub">帶 5 人團隊，把首週留存從 42% 提升到 58%</span></dd></div>
+          <div data-b="2" data-fx="left"><dt>2022–2024</dt><dd>專案企劃・示範科技<span class="sub">完成 12 個客戶導入，平均提早一週</span></dd></div>
+          <div data-b="3" data-fx="left"><dt>2020–2022</dt><dd>客服專員・範例電商<span class="sub">整理出前 50 大問題，重複來電減少三成</span></dd></div>
+          <div data-b="4" data-fx="left"><dt>2016–2020</dt><dd>企業管理系・示範大學<span class="sub">畢業專題獲系上第二名</span></dd></div>
+        </dl>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="day-trip" data-name="一天的行程" data-fits="4-6"
+        data-tags="旅行 行程 旅遊 一日遊 活動 校外教學"
+        data-use="一天幾點去哪裡，右邊放一張當天的照片。"
+        data-notes="早上八點集合……">
+        <div class="photo bleed-right"><img src="../assets/photos/coast.jpg" alt="海岸公路" /></div>
+        <div class="kicker" data-b="0">Day 1</div>
+        <h2 data-b="0">第一天：沿著海走</h2>
+        <dl class="fill fields">
+          <div data-b="0" data-fx="left"><dt>08:00</dt><dd>車站集合出發</dd></div>
+          <div data-b="0" data-fx="left"><dt>10:30</dt><dd>海岸步道<span class="sub">平路 2 公里，約 1 小時</span></dd></div>
+          <div data-b="0" data-fx="left"><dt>12:30</dt><dd>漁港午餐</dd></div>
+          <div data-b="0" data-fx="left"><dt>14:30</dt><dd>燈塔<span class="sub">風大，帶外套</span></dd></div>
+          <div data-b="0" data-fx="left"><dt>17:20</dt><dd>看夕陽，回民宿</dd></div>
+        </dl>
+        <div class="src" data-b="0">示意行程・照片：Unsplash</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="multi-day-trip" data-name="多天行程" data-fits="3-4"
+        data-tags="旅行 行程 旅遊 規劃 國外 幾天幾夜"
+        data-use="一天一張卡：照片、主題、三件事。一眼看完整趟。"
+        data-notes="四天三夜……（按一下）第一天……">
+        <div class="kicker" data-b="0">Itinerary</div>
+        <h2 data-b="0">四天三夜，一天一個主題</h2>
+        <div class="fill grid-4">
+          <div class="card day" data-b="1" data-fx="up"><div class="photo"><img src="../assets/photos/coast.jpg" alt="海邊" /></div><div><span class="kicker">DAY 1</span><h3>海邊</h3><ul><li>海岸步道</li><li>燈塔夕陽</li><li>住漁港民宿</li></ul></div></div>
+          <div class="card day" data-b="2" data-fx="up"><div class="photo"><img src="../assets/photos/mountains.jpg" alt="山上" /></div><div><span class="kicker">DAY 2</span><h3>山上</h3><ul><li>清晨登山</li><li>森林午餐</li><li>泡溫泉</li></ul></div></div>
+          <div class="card day" data-b="3" data-fx="up"><div class="photo"><img src="../assets/photos/street.jpg" alt="城市" /></div><div><span class="kicker">DAY 3</span><h3>城市</h3><ul><li>老街早餐</li><li>美術館</li><li>夜市</li></ul></div></div>
+          <div class="card day" data-b="4" data-fx="up"><div class="photo"><img src="../assets/photos/wind-road.jpg" alt="回家" /></div><div><span class="kicker">DAY 4</span><h3>回家</h3><ul><li>睡到自然醒</li><li>買伴手禮</li><li>15:00 搭車</li></ul></div></div>
+        </div>
+        <div class="src" data-b="0">示意行程・照片：Unsplash</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="photo-years" data-name="照片年表" data-fits="3-4"
+        data-tags="歷年 回顧 成長 紀念 週年 畢業 公司歷史"
+        data-use="一年一張照片，由左到右；週年、畢業、成長回顧都適用。"
+        data-notes="2017 年……（按一下）……">
+        <div class="kicker" data-b="0">Since 2017</div>
+        <h2 data-b="0">從一間宿舍，到三個國家</h2>
+        <div class="fill grid-4">
+          <div class="photo-step" data-b="1" data-fx="up"><div class="photo"><img src="../assets/photos/campus.jpg" alt="兩個人，一間宿舍" /></div><h3><span class="em">2017</span></h3><p>兩個人，一間宿舍</p></div>
+          <div class="photo-step" data-b="2" data-fx="up"><div class="photo"><img src="../assets/photos/desk-laptop.jpg" alt="第一個付費客戶" /></div><h3><span class="em">2019</span></h3><p>第一個付費客戶</p></div>
+          <div class="photo-step" data-b="3" data-fx="up"><div class="photo"><img src="../assets/photos/cafe-people.jpg" alt="團隊 12 人" /></div><h3><span class="em">2022</span></h3><p>團隊 12 人</p></div>
+          <div class="photo-step" data-b="4" data-fx="up"><div class="photo"><img src="../assets/photos/city-night.jpg" alt="服務三個國家" /></div><h3><span class="em">2026</span></h3><p>服務三個國家</p></div>
+        </div>
+        <div class="src" data-b="0">範例內容為虛構・照片：Unsplash</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="bracket" data-name="賽程樹" data-fits="4-8"
+        data-tags="比賽 淘汰賽 賽程 運動 電競 冠軍 晉級"
+        data-use="淘汰賽：最下面是第一輪，往上是晉級的隊伍，最上面是冠軍。"
+        data-notes="決賽是……">
+        <div class="kicker" data-b="0">Bracket</div>
+        <h2 data-b="0">決賽：藍鯨隊對山貓隊</h2>
+        <figure class="fill" data-chart="tree">
+          <script type="application/json">
+            {"root": {"text": "冠軍", "sub": "12/20 14:00", "children": [{"text": "藍鯨隊", "sub": "準決賽 3:1", "hot": true, "children": [{"text": "藍鯨隊", "sub": "3", "hot": true}, {"text": "火箭隊", "sub": "0"}]}, {"text": "山貓隊", "sub": "準決賽 3:2", "hot": true, "children": [{"text": "閃電隊", "sub": "1"}, {"text": "山貓隊", "sub": "3", "hot": true}]}]}}
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

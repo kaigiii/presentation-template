@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：階層結構</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="pyramid" data-name="金字塔" data-fits="4-5"
+        data-tags="金字塔 基礎 需求"
+        data-use="有層級、有基礎的概念（需求層次、能力模型、優先順序），由底往上出現。"
+        data-notes="最底層是……（按一下）……">
+        <div class="kicker" data-b="0">Hierarchy</div>
+        <h2 data-b="0">學習動機的五個層次</h2>
+        <figure class="fill" data-chart="pyramid">
+          <script type="application/json">
+            {
+              "items": [["自我實現", "創造、發揮潛能"], ["尊重", "成就感、被肯定"], ["歸屬", "同儕、班級"], ["安全", "不怕犯錯的環境"], ["生理", "睡眠、專注力"]],
+              "beat": 1,
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="decision-tree" data-name="決策樹" data-fits="4"
+        data-tags="決策樹 判斷 條件"
+        data-use="依條件分岔的規則（判斷流程、診斷、選擇方案）；一下展開一個分支。"
+        data-notes="第一個問題是……（按一下）如果答錯……（按一下）如果答對……">
+        <div class="kicker" data-b="0">Decision Tree</div>
+        <h2 data-b="0">系統怎麼決定下一步？</h2>
+        <figure class="fill" data-chart="tree">
+          <script type="application/json">
+            {
+              "root": {
+                "text": "學生答錯了嗎？",
+                "children": [{"text": "同一概念錯 2 次？", "edge": "是", "hot": true, "beat": 1, "tone": "plain", "children": [{"text": "產生補救關", "sub": "換題型重新解釋", "edge": "是", "hot": true, "beat": 1, "tone": "soft"}, {"text": "給提示再試一次", "sub": "不扣分", "edge": "否", "beat": 1}]}, {"text": "答題時間 < 5 秒？", "edge": "否", "beat": 2, "tone": "plain", "children": [{"text": "可能是猜的", "sub": "追問一題確認", "edge": "是", "beat": 2}, {"text": "進入下一關", "sub": "解鎖新節點", "edge": "否", "beat": 2, "tone": "soft"}]}]
+              }
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="org-chart" data-name="組織圖" data-fits="7-14"
+        data-tags="組織圖 分工 模組"
+        data-use="團隊分工或系統模組的階層；一下展開一層。"
+        data-notes="我們的團隊……（按一下）四個小組……（按一下）">
+        <div class="kicker" data-b="0">Team</div>
+        <h2 data-b="0">四個小組、八個分工</h2>
+        <figure class="fill" data-chart="tree">
+          <script type="application/json">
+            {
+              "root": {
+                "text": "指導教授",
+                "sub": "陳老師",
+                "children": [{"text": "組長", "sub": "專案管理", "tone": "plain", "beat": 0, "children": [{"text": "後端組", "tone": "soft", "beat": 1, "children": [{"text": "API", "beat": 2}, {"text": "資料庫", "beat": 2}]}, {"text": "前端組", "tone": "soft", "beat": 1, "children": [{"text": "介面", "beat": 2}, {"text": "動畫", "beat": 2}]}, {"text": "AI 組", "tone": "soft", "beat": 1, "children": [{"text": "出題", "beat": 2}, {"text": "審查", "beat": 2}]}, {"text": "硬體組", "tone": "soft", "beat": 1, "children": [{"text": "語音", "beat": 2}, {"text": "實驗", "beat": 2}]}]}]
+              }
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="mind-map" data-name="心智圖" data-fits="6"
+        data-tags="心智圖 發散 總覽"
+        data-use="一個主題往外展開的分支（系統功能總覽、課程大綱、腦力激盪結果）。"
+        data-notes="中心是……（按一下）……">
+        <div class="kicker" data-b="0">Overview</div>
+        <h2 data-b="0">本系統的六大功能</h2>
+        <figure class="fill" data-chart="mind">
+          <script type="application/json">
+            {
+              "center": "本系統",
+              "branches": [
+                {"text": "AI 出題", "children": ["RAG 檢索", "雙代理人"], "beat": 1},
+                {"text": "學習路徑", "children": ["知識地圖", "錯題補救"], "beat": 2},
+                {"text": "教師端", "children": ["AI 備課", "學習報告"], "beat": 3},
+                {"text": "互動題型", "children": ["棋盤", "排序", "費曼"], "beat": 1},
+                {"text": "競技場", "children": ["即時對戰", "Elo 積分"], "beat": 2},
+                {"text": "Neuro Link", "children": ["專注度", "疲勞提醒"], "beat": 3}
+              ]
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="architecture" data-name="系統架構圖" data-fits="3-4"
+        data-tags="系統架構 前端 後端"
+        data-use="分層的技術架構（前端／後端／資料），一下一層，重點路徑用重點色。"
+        data-notes="最上層是使用者……（按一下）……（按一下）……">
+        <div class="kicker" data-b="0">Architecture</div>
+        <h2 data-b="0">三層架構</h2>
+        <figure class="fill" data-chart="layers">
+          <script type="application/json">
+            {
+              "layers": [
+                {"name": "使用者端", "nodes": [{"text": "學生 Web", "sub": "Next.js"}, {"text": "教師後台", "sub": "Next.js"}, {"text": "心率手環", "sub": "心率 · BLE"}]},
+                {"name": "服務端", "nodes": [{"text": "API 伺服器", "sub": "FastAPI"}, {"text": "即時對戰", "sub": "WebSocket"}, {"text": "背景任務", "sub": "Celery"}]},
+                {"name": "資料 / AI", "nodes": [{"text": "PostgreSQL", "sub": "使用者・進度"}, {"text": "Redis", "sub": "Pub/Sub・佇列"}, {"text": "ChromaDB", "sub": "向量檢索"}, {"text": "LLM API", "sub": "出題・審查"}]}
+              ],
+              "links": [
+                ["學生 Web", "API 伺服器"],
+                ["教師後台", "API 伺服器"],
+                ["心率手環", "即時對戰"],
+                ["API 伺服器", "PostgreSQL"],
+                ["即時對戰", "Redis"],
+                ["背景任務", "ChromaDB"],
+                ["背景任務", "LLM API"]
+              ],
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="layer-stack" data-name="堆疊層" data-fits="4"
+        data-tags="堆疊 基礎 技術"
+        data-use="由下往上疊起來的技術堆疊或能力基礎；越底層越基礎。"
+        data-notes="最底層是資料……">
+        <div class="kicker" data-b="0">Stack</div>
+        <h2 data-b="0">四層，由資料一路疊到應用</h2>
+        <div class="fill split wide-left">
+          <div class="slabs">
+            <div class="c1" data-b="4" data-fx="down"><b>應用層</b><span>題型組件・競技場・報告</span></div>
+            <div class="c3" data-b="3" data-fx="down"><b>生成層</b><span>Planner × Auditor 雙代理人</span></div>
+            <div class="c2" data-b="2" data-fx="down"><b>知識層</b><span>RAG・課程地圖・題型庫 YAML</span></div>
+            <div class="c4" data-b="1" data-fx="down"><b>資料層</b><span>教材・學習紀錄・心率紀錄</span></div>
+          </div>
+          <div class="stack">
+            <div class="card" data-b="4" data-fx="left">
+              <h3>每層都能單獨換</h3>
+              <p class="sub">換掉 LLM 不影響題型組件；新增題型不用改資料層。</p>
+            </div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="fishbone" data-name="魚骨圖" data-fits="6"
+        data-tags="魚骨 根本原因 問題"
+        data-use="找問題的根本原因：魚頭是問題，每根大骨是一類原因。"
+        data-notes="問題是……（按一下）先看「人」……">
+        <div class="kicker" data-b="0">Fishbone</div>
+        <h2 data-b="0">為什麼學生不想學數學？</h2>
+        <figure class="fill" data-chart="fishbone">
+          <script type="application/json">
+            {
+              "problem": "學生不想學數學",
+              "bones": [
+                ["人", ["缺乏動機", "基礎不足"]],
+                ["環境", ["沒有同伴", "手機干擾"]],
+                ["方法", ["只看影片", "沒有回饋"]],
+                ["時間", ["睡眠不足", "補習太多"]],
+                ["工具", ["題目太難", "介面難用"]],
+                ["內容", ["太抽象", "跟課本脫節"]]
+              ],
+              "beat": 1,
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="iceberg" data-name="冰山模型" data-fits="4"
+        data-tags="冰山 表面 深層 原因"
+        data-use="看得到的只是表面，真正的原因在水面下；先出水上、再一層層往下。"
+        data-notes="大家只看到成績……（按一下）但水面下……">
+        <svg class="backdrop iceberg" viewBox="0 0 1920 1080">
+          <g data-b="0" data-fx="fade"><rect class="sea" y="480" width="1920" height="600" /><path class="surface" d="M0 480H1920" /></g>
+          <path class="ice" d="M700 480 830 290 900 340 960 250 1060 360 1130 330 1220 480Z" data-b="0" data-fx="up" />
+          <path class="ice under" d="M700 480 560 640 500 820 620 990H1300L1420 800 1360 620 1220 480Z" data-b="1" data-fx="fade" />
+          <text x="960" y="430" data-b="0">成績</text>
+          <text x="960" y="610" data-b="1">學習方法</text>
+          <text x="960" y="700" data-b="2">先備知識的缺口</text>
+          <text x="960" y="790" data-b="3">動機與自信</text>
+          <text x="960" y="880" data-b="4">睡眠、家庭、壓力</text>
+        </svg>
+        <div class="kicker" data-b="0">Iceberg</div>
+        <h2 data-b="0">成績只是冰山一角</h2>
+        <div class="iceberg-notes">
+          <div data-b="0" data-fx="left"><span class="kicker">看得到的</span><p>分數、排名、作業有沒有交</p></div>
+          <div class="c4" data-b="1" data-fx="right"><span class="kicker">看不到的</span><p class="sub">越往下越難察覺，但影響越大</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="strategy-house" data-name="策略屋" data-fits="3-4"
+        data-tags="策略 願景 支柱 價值觀 年度計畫"
+        data-use="屋頂是願景，柱子是三到四個重點工作，地基是共同的價值或能力。"
+        data-notes="我們的願景是……（按一下）第一根支柱……">
+        <div class="kicker" data-b="0">Strategy</div>
+        <h2 data-b="0">一個願景、三根支柱、一個地基</h2>
+        <div class="fill house">
+          <div class="roof" data-b="0" data-fx="down">三年內，成為老師每天打開的第一個工具</div>
+          <div class="grid-3">
+            <div class="card topped c1" data-b="1" data-fx="up"><h3>產品</h3><ul><li>三分鐘出一份考卷</li><li>自動找出沒聽懂的人</li></ul></div>
+            <div class="card topped c2" data-b="2" data-fx="up"><h3>通路</h3><ul><li>每縣市 3 所示範學校</li><li>老師推薦老師</li></ul></div>
+            <div class="card topped c4" data-b="3" data-fx="up"><h3>團隊</h3><ul><li>一半成員有教學經驗</li><li>每月進教室一次</li></ul></div>
+          </div>
+          <div class="base" data-b="4" data-fx="up"><span>以老師的時間為優先</span><span>資料安全</span><span>誠實面對成效</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="file-tree" data-name="專案結構" data-fits="8"
+        data-tags="資料夾 專案結構"
+        data-use="資料夾樹狀結構加一句說明；讓評審快速理解程式怎麼組織。"
+        data-notes="專案分成三大部分……（按一下）">
+        <div class="kicker" data-b="0">Repository</div>
+        <h2 data-b="0">專案結構</h2>
+        <div class="fill card">
+          <ul class="files">
+            <li data-b="0">📁 my-app/
+              <ul>
+                <li data-b="0">📁 backend/ <small>FastAPI 後端</small>
+                  <ul>
+                    <li data-b="1">📁 app/orders/ <small>訂單（WebSocket）</small></li>
+                    <li data-b="1">📁 app/search/ <small>搜尋與推薦</small></li>
+                    <li data-b="1">📁 data/menus/ <small>菜單 YAML</small></li>
+                  </ul>
+                </li>
+                <li data-b="0">📁 frontend/ <small>Next.js 前端</small>
+                  <ul>
+                    <li data-b="1">📁 src/components/cards/ <small>12 種卡片元件</small></li>
+                  </ul>
+                </li>
+                <li data-b="0">📁 reports/ <small>營運報表</small></li>
+                <li data-b="0">📄 docker-compose.yml <small>一鍵啟動</small></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="tech-stack" data-name="技術棧" data-fits="4"
+        data-tags="技術棧 工具 框架"
+        data-use="依層級列出使用的技術；一下一層。"
+        data-notes="前端……（按一下）……">
+        <div class="kicker" data-b="0">Tech Stack</div>
+        <h2 data-b="0">使用的技術</h2>
+        <div class="fill rows tech-stack">
+          <div class="c4" data-b="1" data-fx="left"><b>前端</b><span>Next.js</span><span>React</span><span>Tailwind</span><span>Framer Motion</span></div>
+          <div class="c1" data-b="2" data-fx="left"><b>後端</b><span>FastAPI</span><span>WebSocket</span><span>Celery</span><span>Pydantic</span></div>
+          <div class="c3" data-b="3" data-fx="left"><b>AI</b><span>LLM API</span><span>RAG</span><span>ChromaDB</span><span>MarkItDown</span></div>
+          <div class="c2" data-b="4" data-fx="left"><b>資料與部署</b><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>GitHub Actions</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

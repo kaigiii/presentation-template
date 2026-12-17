@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：有順序的步驟</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="process" data-name="流程" data-fits="4"
+        data-tags="流程 步驟 方法"
+        data-use="有先後順序的步驟。按一下，四步依序出現（data-at 錯開）。"
+        data-notes="（按一下）流程是：先診斷、再規劃、接著學習，答錯就補救。">
+        <div class="kicker" data-b="0">03 方案</div>
+        <h2 data-b="0">流程：四個步驟，一路往前</h2>
+        <div class="flow fill short-row">
+          <div class="card" data-b="1" data-fx="pop"><span class="num">1</span><h3>診斷</h3><p class="sub">三題了解程度</p></div>
+          <i data-icon="arrow" data-b="1" data-at="0.35"></i>
+          <div class="card" data-b="1" data-fx="pop" data-at="0.5"><span class="num">2</span><h3>規劃</h3><p class="sub">量身安排路徑</p></div>
+          <i data-icon="arrow" data-b="1" data-at="0.85"></i>
+          <div class="card" data-b="1" data-fx="pop" data-at="1.0"><span class="num">3</span><h3>學習</h3><p class="sub">一關一關解鎖</p></div>
+          <i data-icon="arrow" data-b="1" data-at="1.35"></i>
+          <div class="card hl-card" data-b="1" data-fx="pop" data-at="1.5"><span class="num">4</span><h3>補救</h3><p class="sub">答錯就補到會</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="funnel" data-name="漏斗圖" data-fits="4"
+        data-tags="轉換 流失 漏斗 行銷"
+        data-use="一步一步流失的過程（行銷轉換、招生、篩選），標出每一層的轉換率。"
+        data-notes="一萬人造訪……（按一下）……">
+        <div class="kicker" data-b="0">Funnel</div>
+        <h2 data-b="0">最大的流失在「註冊後沒有開始」</h2>
+        <figure class="fill" data-chart="funnel">
+          <script type="application/json">
+            {"items": [["造訪官網", 10000], ["註冊帳號", 3200], ["完成第一關", 1400], ["付費訂閱", 380]], "step": true}
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="cycle" data-name="循環圖" data-fits="4"
+        data-tags="循環 迭代 PDCA"
+        data-use="會重複的流程（PDCA、學習循環、產品迭代）；起點上色，最後一條箭頭回到起點。"
+        data-notes="先計畫……（按一下）執行……（按一下）檢查……（按一下）行動，然後回到計畫……">
+        <div class="kicker" data-b="0">Cycle</div>
+        <h2 data-b="0">每兩週跑一次 PDCA 循環</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="cycle">
+            <script type="application/json">
+              {
+                "items": [
+                  {"kicker": "PLAN", "text": "計畫", "sub": "設定目標"},
+                  {"kicker": "DO", "text": "執行", "sub": "小規模試做"},
+                  {"kicker": "CHECK", "text": "檢查", "sub": "看數據"},
+                  {"kicker": "ACT", "text": "行動", "sub": "標準化或修正"}
+                ],
+                "center": "2 週一輪",
+                "step": true
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="4" data-fx="left">
+              <h3>一次循環 = 兩週</h3>
+              <p class="sub">每次只改一個變數，才知道是什麼帶來改變。</p>
+            </div>
+            <div class="card" data-b="4" data-fx="left" data-at="0.2">
+              <h3>已跑完 6 輪</h3>
+              <p class="sub">完成率從 52% 提升到 71%。</p>
+            </div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="stairs" data-name="階梯" data-fits="4"
+        data-tags="階梯 成熟度 階段"
+        data-use="逐步升級的能力或階段（學習階段、產品路線、成熟度），一下一階。"
+        data-notes="從入門開始……">
+        <div class="kicker" data-b="0">Levels</div>
+        <h2 data-b="0">五個學習階段，一階一階往上</h2>
+        <div class="fill stairs ramp">
+          <div data-b="0" data-fx="rise"><b>01</b><h3>入門</h3><p>看懂範例</p></div>
+          <div data-b="1" data-fx="rise"><b>02</b><h3>練習</h3><p>照著做出來</p></div>
+          <div data-b="2" data-fx="rise"><b>03</b><h3>應用</h3><p>解決新問題</p></div>
+          <div data-b="3" data-fx="rise"><b>04</b><h3>教人</h3><p>講給別人聽</p></div>
+          <div data-b="4" data-fx="rise"><b>05</b><h3>創造</h3><p>自己出題</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="input-output" data-name="輸入 → 處理 → 輸出" data-fits="3"
+        data-tags="輸入 處理 輸出 IPO"
+        data-use="說明一個系統或方法做了什麼（IPO 模型）；三欄依序出現。"
+        data-notes="輸入是……（按一下）中間……（按一下）最後輸出……">
+        <div class="kicker" data-b="0">How It Works</div>
+        <h2 data-b="0">丟進一份講義，出來一套課程</h2>
+        <div class="fill flow">
+          <div class="card topped c4" data-b="0" data-fx="up">
+            <i data-icon="book" class="lg"></i>
+            <span class="kicker">INPUT</span>
+            <h3>輸入</h3>
+            <ul class="checks"><li>課本 PDF、講義</li><li>學生程度問卷</li><li>老師設定的目標</li></ul>
+          </div>
+          <i data-icon="arrow" data-b="1" data-fx="right"></i>
+          <div class="card topped c1" data-b="1" data-fx="up">
+            <i data-icon="cpu" class="lg"></i>
+            <span class="kicker">PROCESS</span>
+            <h3>處理</h3>
+            <ul class="checks"><li>RAG 檢索教材重點</li><li>LLM 規劃課程地圖</li><li>審查代理人把關</li></ul>
+          </div>
+          <i data-icon="arrow" data-b="2" data-fx="right"></i>
+          <div class="card topped c2" data-b="2" data-fx="up">
+            <i data-icon="rocket" class="lg"></i>
+            <span class="kicker">OUTPUT</span>
+            <h3>輸出</h3>
+            <ul class="checks"><li>個人化關卡</li><li>互動題型</li><li>學習報告</li></ul>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="causal-chain" data-name="因果鏈" data-fits="5"
+        data-tags="因果 原因 結果 介入"
+        data-use="一個原因如何一步步導致結果；找出可以介入的環節。"
+        data-notes="一切從睡眠不足開始……">
+        <div class="kicker" data-b="0">Root Cause</div>
+        <h2 data-b="0">放棄，往往從一個很小的原因開始</h2>
+        <div class="fill chain ramp">
+          <div data-b="0" data-fx="pop"><small>起因</small><b>睡眠不足</b></div>
+          <div data-b="1" data-fx="pop"><small>導致</small><b>上課分心</b></div>
+          <div data-b="2" data-fx="pop"><small>導致</small><b>沒聽懂</b>
+            <p class="pointer-up" data-b="5"><span class="tag">在這裡介入</span><span class="sub">沒聽懂時立刻補救</span></p>
+          </div>
+          <div data-b="3" data-fx="pop"><small>導致</small><b>作業不會寫</b></div>
+          <div data-b="4" data-fx="pop"><small>結果</small><b>放棄</b></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="value-chain" data-name="價值鏈" data-fits="5"
+        data-tags="價值鏈 支援活動"
+        data-use="主要活動一環接一環產生價值，下方是支援活動。"
+        data-notes="（按一下）（按一下）">
+        <div class="kicker" data-b="0">Value Chain</div>
+        <h2 data-b="0">從備課到補救，每一環都有 AI 幫忙</h2>
+        <div class="fill stack center-y">
+          <span class="kicker" data-b="1">主要活動</span>
+          <div class="chevrons ramp">
+            <div data-b="1" data-fx="left" data-at="0.00"><b>備課</b><span>AI 擬課綱</span></div>
+            <div data-b="1" data-fx="left" data-at="0.12"><b>出題</b><span>題型生成</span></div>
+            <div data-b="1" data-fx="left" data-at="0.24"><b>學習</b><span>互動關卡</span></div>
+            <div data-b="1" data-fx="left" data-at="0.36"><b>評量</b><span>自動批改</span></div>
+            <div data-b="1" data-fx="left" data-at="0.48"><b>補救</b><span>錯題回饋</span></div>
+          </div>
+          <span class="kicker" data-b="2">支援活動</span>
+          <div class="pin pair" data-b="2" data-fx="up" data-at="0.0"><b>技術平台</b><span class="sub">題型引擎・雲端・資安</span></div>
+          <div class="pin pair" data-b="2" data-fx="up" data-at="0.1"><b>內容團隊</b><span class="sub">學科顧問・審題教師</span></div>
+          <div class="pin pair" data-b="2" data-fx="up" data-at="0.2"><b>夥伴關係</b><span class="sub">學校・出版社・教育局</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="five-whys" data-name="五個為什麼" data-fits="5"
+        data-tags="5 whys 根本原因 檢討 追問 品質"
+        data-use="對一個問題連問五次為什麼，找到真正的原因；最後一項上色。"
+        data-notes="為什麼會遲到……（按一下）那為什麼……">
+        <div class="kicker" data-b="0">5 Whys</div>
+        <h2 data-b="0">問五次為什麼，才找得到真正的原因</h2>
+        <div class="fill whys">
+          <div data-b="0" data-fx="left"><span class="num">1</span><span>貨車為什麼遲到？因為出發晚了一小時</span></div>
+          <div data-b="1" data-fx="left"><span class="num">2</span><span>為什麼出發晚？因為裝貨比平常久</span></div>
+          <div data-b="2" data-fx="left"><span class="num">3</span><span>為什麼裝貨久？因為找不到三箱貨</span></div>
+          <div data-b="3" data-fx="left"><span class="num">4</span><span>為什麼找不到？因為放錯貨架</span></div>
+          <div class="root" data-b="4" data-fx="left"><span class="num">5</span><span>為什麼放錯？因為新貨架還沒有標籤</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="horizons" data-name="三個階段（越走越高）" data-fits="3"
+        data-tags="三個地平線 horizon 短中長期 成長 策略"
+        data-use="短期、中期、長期的重點不同，一欄比一欄高，表示規模或成熟度。"
+        data-notes="現在……（按一下）接下來……（按一下）三年後……">
+        <div class="kicker" data-b="0">Horizons</div>
+        <h2 data-b="0">先站穩，再擴大，最後改變市場</h2>
+        <div class="fill grid-3 climb">
+          <div class="card topped c4" data-b="1" data-fx="up"><span class="kicker">現在–6 個月</span><h3>站穩核心</h3><p class="sub">把 20 所學校服務到願意續約</p></div>
+          <div class="card topped c2" data-b="2" data-fx="up"><span class="kicker">6–18 個月</span><h3>擴大範圍</h3><p class="sub">加入英文與自然，開放家長端</p></div>
+          <div class="card topped c1" data-b="3" data-fx="up"><span class="kicker">18–36 個月</span><h3>改變市場</h3><p class="sub">讓學校之間共享題庫，形成平台</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="worked-example" data-name="例題與解題步驟" data-fits="3-4"
+        data-tags="例題 解題 數學 理化 計算 示範"
+        data-use="左邊題目一直留著，右邊一步一步解；最後一步是答案。"
+        data-notes="先讀題目……（按一下）第一步……">
+        <div class="kicker" data-b="0">Example 1</div>
+        <h2 data-b="0">例題：車子幾秒後會停下來？</h2>
+        <div class="fill split">
+          <div class="card middle" data-b="0">
+            <span class="tag">題目</span>
+            <p class="body-lg">一輛車以每秒 20 公尺前進，煞車後每秒減慢 4 公尺。</p>
+            <p class="body-lg"><b>多久會停？會滑行多遠？</b></p>
+          </div>
+          <div class="stack solve">
+            <div class="item" data-b="1" data-fx="left"><span class="num">1</span><div><b>找出已知</b><span class="sub"><math><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>20</mn><mo>,</mo><mspace width="0.6em" /><mi>a</mi><mo>=</mo><mo>−</mo><mn>4</mn></math></span></div></div>
+            <div class="item" data-b="2" data-fx="left"><span class="num">2</span><div><b>求時間</b><span class="sub"><math><mn>0</mn><mo>=</mo><mn>20</mn><mo>−</mo><mn>4</mn><mi>t</mi><mo>⇒</mo><mi>t</mi><mo>=</mo><mn>5</mn></math></span></div></div>
+            <div class="item" data-b="3" data-fx="left"><span class="num">3</span><div><b>求距離</b><span class="sub"><math><mi>s</mi><mo>=</mo><mn>20</mn><mo>×</mo><mn>5</mn><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>4</mn><mo>×</mo><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo><mn>50</mn></math></span></div></div>
+            <div class="callout left" data-b="4" data-fx="pop">5 秒後停下，滑行 50 公尺</div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="experiment-steps" data-name="實驗：材料與步驟" data-fits="4-5"
+        data-tags="實驗 材料 步驟 操作 理化 生物 DIY 手作"
+        data-use="左邊要準備的東西，右邊操作步驟；最後一步提醒注意安全。"
+        data-notes="先檢查桌上的材料……（按一下）第一步……">
+        <div class="kicker" data-b="0">Experiment</div>
+        <h2 data-b="0">自製指示劑：紫色高麗菜會變色</h2>
+        <div class="fill split wide-right">
+          <div class="card c2" data-b="0"><h3>準備</h3><ul class="checks sm"><li>紫高麗菜 ¼ 顆</li><li>熱水 500 毫升</li><li>透明杯 4 個</li><li>檸檬汁、小蘇打</li></ul></div>
+          <div class="rows">
+            <div class="item" data-b="1" data-fx="left"><span class="num">1</span><div><b>切碎，泡熱水 10 分鐘</b><span class="sub">水變成深紫色就可以</span></div></div>
+            <div class="item" data-b="2" data-fx="left"><span class="num">2</span><div><b>倒進四個杯子</b><span class="sub">每杯一樣多，留一杯不加東西當對照</span></div></div>
+            <div class="item" data-b="3" data-fx="left"><span class="num">3</span><div><b>分別加入檸檬汁、小蘇打、清水</b><span class="sub">每次加一匙，觀察顏色</span></div></div>
+            <div class="item c3" data-b="4" data-fx="left"><span class="num">!</span><div><b>小心熱水，不要喝</b><span class="sub">打翻先告訴老師</span></div></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="cause-effect" data-name="原因 → 事件 → 影響" data-fits="3"
+        data-tags="歷史 社會 因果 事件 戰爭 時事"
+        data-use="歷史或時事：中間一個事件，左邊原因、右邊影響。"
+        data-notes="這件事為什麼會發生？（按一下）後來呢？（按一下）">
+        <div class="kicker" data-b="0">Cause & Effect</div>
+        <h2 data-b="0">工業革命：一台機器改變了整個社會</h2>
+        <div class="fill causal">
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left"><h3>煤礦豐富</h3><p class="sub">便宜的燃料就在附近</p></div>
+            <div class="card" data-b="1" data-fx="left"><h3>農業進步</h3><p class="sub">多出來的人到城市找工作</p></div>
+            <div class="card" data-b="1" data-fx="left"><h3>海外市場</h3><p class="sub">布料賣得出去</p></div>
+          </div>
+          <i data-icon="arrow" data-b="1" data-fx="fade"></i>
+          <div class="event" data-b="0" data-fx="pop"><span>1760–1840</span><b>工業革命</b><span>英國</span></div>
+          <i data-icon="arrow" data-b="2" data-fx="fade"></i>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="right"><h3>城市快速長大</h3><p class="sub">住宅擁擠、衛生惡化</p></div>
+            <div class="card" data-b="2" data-fx="right"><h3>工廠與勞工出現</h3><p class="sub">工時長，後來有了工會</p></div>
+            <div class="card" data-b="2" data-fx="right"><h3>空氣汙染</h3><p class="sub">環境問題的起點</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="recipe" data-name="食譜" data-fits="4"
+        data-tags="食譜 料理 烹飪 做菜 手作 DIY"
+        data-use="照片、材料、步驟在同一頁；步驟一下一個。"
+        data-notes="先準備材料……（按一下）第一步……">
+        <div class="photo bleed-left"><img src="../assets/photos/coffee.jpg" alt="咖啡杯" /></div>
+        <div class="kicker" data-b="0">Recipe・10 分鐘</div>
+        <h2 data-b="0">冰滴風味拿鐵</h2>
+        <div class="row tags" data-b="0"><span class="tag">咖啡粉 20 克</span><span class="tag">牛奶 200 毫升</span><span class="tag">冰塊 5 顆</span><span class="tag">糖漿 1 匙</span></div>
+        <div class="fill rows">
+          <div class="item" data-b="1" data-fx="left"><span class="num">1</span><div><b>熱水 90 度，沖 60 毫升濃縮</b></div></div>
+          <div class="item" data-b="2" data-fx="left"><span class="num">2</span><div><b>趁熱拌入糖漿</b></div></div>
+          <div class="item" data-b="3" data-fx="left"><span class="num">3</span><div><b>杯子放冰塊，倒入牛奶</b></div></div>
+          <div class="item" data-b="4" data-fx="left"><span class="num">4</span><div><b>沿著湯匙慢慢倒咖啡，出現分層</b></div></div>
+        </div>
+        <div class="src" data-b="0">照片：Unsplash</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="game-rules" data-name="遊戲規則" data-fits="3"
+        data-tags="遊戲 規則 團康 破冰 尾牙 活動 桌遊"
+        data-use="目標一句話、三個步驟、怎麼算贏。講完就可以開始玩。"
+        data-notes="目標是……（按一下）第一步……">
+        <div class="kicker" data-b="0">Game</div>
+        <h2 data-b="0">兩個真的，一個假的</h2>
+        <div class="callout left" data-b="0">目標：騙過最多人</div>
+        <div class="fill grid-3">
+          <div class="card c4" data-b="1" data-fx="up"><span class="num">1</span><h3 class="below">寫三件事</h3><p class="sub">關於你自己，兩件真的、一件假的。1 分鐘</p></div>
+          <div class="card c2" data-b="2" data-fx="up"><span class="num">2</span><h3 class="below">輪流唸出來</h3><p class="sub">大家可以各問一個問題</p></div>
+          <div class="card c1" data-b="3" data-fx="up"><span class="num">3</span><h3 class="below">同時比手指</h3><p class="sub">猜哪一件是假的；每騙到一人得 1 分</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="research-process" data-name="研究流程" data-fits="6"
+        data-tags="研究流程 方法"
+        data-use="研究從頭到尾的步驟；一排圖示加時間或對象。"
+        data-notes="研究分成六個步驟……">
+        <div class="kicker" data-b="0">Procedure</div>
+        <h2 data-b="0">研究流程</h2>
+        <div class="fill tl-h">
+          <div data-b="0" data-fx="up"><i data-icon="book" class="ic"></i><b>文獻探討</b><span class="sub">2025.09–11</span></div>
+          <div data-b="0" data-fx="up" data-at="0.12"><i data-icon="code" class="ic"></i><b>工具開發</b><span class="sub">題型引擎</span></div>
+          <div data-b="0" data-fx="up" data-at="0.24"><i data-icon="edu" class="ic"></i><b>前測</b><span class="sub">2 校 312 人</span></div>
+          <div data-b="0" data-fx="up" data-at="0.36"><i data-icon="clock" class="ic"></i><b>8 週介入</b><span class="sub">實驗 / 對照</span></div>
+          <div data-b="0" data-fx="up" data-at="0.48"><i data-icon="chat" class="ic"></i><b>後測與訪談</b><span class="sub">量化＋質性</span></div>
+          <div data-b="0" data-fx="up" data-at="0.60"><i data-icon="chart" class="ic"></i><b>資料分析</b><span class="sub">ANCOVA</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="pipeline" data-name="CI/CD 流程" data-fits="5"
+        data-tags="CI/CD 部署 自動化"
+        data-use="每次推送程式碼後自動跑的檢查與部署；綠色完成、黃色進行中。"
+        data-notes="">
+        <div class="kicker" data-b="0">Pipeline</div>
+        <h2 data-b="0">每次 push 自動測試與部署，約 4 分鐘</h2>
+        <div class="fill grid-5 pipeline">
+          <div class="card topped c2" data-b="0" data-fx="up"><i data-icon="check" class="ic solid"></i><h3>Commit</h3><p class="sub">git push</p></div>
+          <div class="card topped c2" data-b="0" data-fx="up" data-at="0.25"><i data-icon="check" class="ic solid"></i><h3>Lint</h3><p class="sub">ruff・eslint</p></div>
+          <div class="card topped c2" data-b="0" data-fx="up" data-at="0.50"><i data-icon="check" class="ic solid"></i><h3>Test</h3><p class="sub">79 passed</p></div>
+          <div class="card topped c2" data-b="0" data-fx="up" data-at="0.75"><i data-icon="check" class="ic solid"></i><h3>Build</h3><p class="sub">Docker image</p></div>
+          <div class="card topped c3" data-b="0" data-fx="up" data-at="1.00"><i data-icon="clock" class="ic solid"></i><h3>Deploy</h3><p class="sub">staging</p></div>
+        </div>
+        <div class="meter-bar c2" style="--v: 86%" data-b="0" data-fx="wipe" data-at="0.2"></div>
+        <div class="between sub" data-b="0"><span>0:00</span><span>預計 4:10 完成</span></div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

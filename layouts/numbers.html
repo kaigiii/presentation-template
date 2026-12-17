@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：多個數字</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="three-numbers" data-name="三個數字" data-fits="3"
+        data-tags="KPI 成果"
+        data-use="三個關鍵數字並排，每按一下出現一個，數字會跳動。"
+        data-notes="（按一下）第一個數字……（按一下）第二個……（按一下）第三個……">
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">三個數字看懂現況</h2>
+        <div class="fill grid-3">
+          <div class="card kpi c1" data-b="1" data-fx="pop">
+            <div class="big" data-count="67" data-suffix="M">67M</div>
+            <p class="sub">全球失業青年人數</p>
+            <span class="tag">+2M vs 去年</span>
+          </div>
+          <div class="card kpi c2" data-b="2" data-fx="pop">
+            <div class="big" data-count="20" data-suffix="%">20%</div>
+            <p class="sub">青年 NEET 比例（不在學、不在職）</p>
+            <span class="tag">每 5 人就有 1 人</span>
+          </div>
+          <div class="card kpi c3" data-b="3" data-fx="pop">
+            <div class="big" data-count="36" data-prefix="NT$" data-suffix="k">NT$36k</div>
+            <p class="sub">大學畢業生平均起薪</p>
+            <span class="tag">研究所 NT$53k</span>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="dashboard" data-name="KPI 儀表板" data-fits="4"
+        data-tags="儀表板 走勢 月報"
+        data-use="一頁看完多個指標：數值、與上月比較、走勢小圖。"
+        data-notes="">
+        <div class="kicker" data-b="0">Dashboard</div>
+        <h2 data-b="0">11 月營運概況</h2>
+        <div class="fill grid-2">
+          <div class="card stat tile-kpi" data-b="0" data-fx="pop" data-at="0.00">
+            <span class="k">月活躍用戶</span><span class="d up">+18%</span>
+            <span class="v" data-count="8200" data-sep data-suffix="">8,200</span>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {"values": [3, 3.4, 4, 4.1, 5, 5.6, 6.2, 6.9, 8.2], "color": "good"}
+              </script>
+            </figure>
+          </div>
+          <div class="card stat tile-kpi" data-b="0" data-fx="pop" data-at="0.12">
+            <span class="k">平均學習時數</span><span class="d up">+0.4</span>
+            <span class="v" data-count="3.6" data-decimals="1" data-suffix=" 小時">3.6 小時</span>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {"values": [2.8, 2.9, 3.1, 3.0, 3.3, 3.2, 3.4, 3.5, 3.6], "color": "good"}
+              </script>
+            </figure>
+          </div>
+          <div class="card stat tile-kpi" data-b="0" data-fx="pop" data-at="0.24">
+            <span class="k">關卡完成率</span><span class="d down">−3%</span>
+            <span class="v" data-count="71" data-suffix="%">71%</span>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {"values": [78, 76, 77, 75, 74, 74, 72, 74, 71], "color": "bad"}
+              </script>
+            </figure>
+          </div>
+          <div class="card stat tile-kpi" data-b="0" data-fx="pop" data-at="0.36">
+            <span class="k">付費轉換率</span><span class="d up">+1.1%</span>
+            <span class="v" data-count="4.6" data-decimals="1" data-suffix="%">4.6%</span>
+            <figure data-chart="spark">
+              <script type="application/json">
+                {"values": [2.4, 2.8, 3.0, 3.1, 3.5, 3.9, 4.0, 4.4, 4.6], "color": "good"}
+              </script>
+            </figure>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據；▲▼ 為與上月比較</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="number-grid" data-name="六格數據" data-fits="6"
+        data-tags="成果 總覽"
+        data-use="成果總覽：一次列出六個關鍵數字，不需要圖表。"
+        data-notes="">
+        <div class="kicker" data-b="0">By the Numbers</div>
+        <h2 data-b="0">八週試行的成果</h2>
+        <div class="fill grid-3 stat-grid">
+          <div class="stat" data-b="0" data-fx="up" data-at="0.0"><div class="v">2</div><div class="k">所試行學校</div></div>
+          <div class="stat" data-b="0" data-fx="up" data-at="0.1"><div class="v">312</div><div class="k">位學生</div></div>
+          <div class="stat" data-b="0" data-fx="up" data-at="0.2"><div class="v">8</div><div class="k">週試行期</div></div>
+          <div class="stat" data-b="0" data-fx="up" data-at="0.3"><div class="v">12,480</div><div class="k">個完成的關卡</div></div>
+          <div class="stat" data-b="0" data-fx="up" data-at="0.4"><div class="v">94%</div><div class="k">老師願意續用</div></div>
+          <div class="stat" data-b="0" data-fx="up" data-at="0.5"><div class="v">4.6</div><div class="k">平均滿意度 / 5</div></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide on-photo" data-layout="numbers-photo" data-name="滿版照片＋數據" data-fits="3"
+        data-tags="照片 成果 規模"
+        data-use="照片當背景、上面疊三個數字；適合成果或規模。"
+        data-notes="（按一下）（按一下）（按一下）">
+        <div class="photo bleed" data-b="0" data-fx="fade"><img src="../assets/photos/city-night.jpg" alt="" /></div>
+        <div class="shade flat"></div>
+        <div class="page between-y">
+          <div class="stack">
+            <div class="kicker" data-b="0">Scale</div>
+            <h1 class="h-lg" data-b="0">一學期，三個城市</h1>
+          </div>
+          <div class="grid-3">
+            <div class="stat" data-b="1" data-fx="up"><div class="v" data-count="12">12</div><div class="k">所合作學校</div></div>
+            <div class="stat" data-b="2" data-fx="up"><div class="v" data-count="1840" data-sep>1,840</div><div class="k">位學生</div></div>
+            <div class="stat" data-b="3" data-fx="up"><div class="v" data-count="96" data-suffix="%">96%</div><div class="k">完成第一單元</div></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="donation" data-name="捐款可以做什麼" data-fits="3"
+        data-tags="公益 募款 捐款 非營利 影響力 志工"
+        data-use="把金額換算成具體的東西，讓捐款人知道自己改變了什麼。"
+        data-notes="500 元可以……（按一下）……">
+        <div class="photo bleed-right"><img src="../assets/photos/open-book.jpg" alt="打開的書" /></div>
+        <div class="kicker" data-b="0">Your Support</div>
+        <h2 data-b="0">你的每一筆捐款，都會變成這些</h2>
+        <div class="fill rows give">
+          <div class="item" data-b="1" data-fx="left"><b class="lead">$500</b><div><b>三本新書</b><span class="sub">送到一間偏鄉教室</span></div></div>
+          <div class="item" data-b="2" data-fx="left"><b class="lead">$1,500</b><div><b>一個月的課後輔導</b><span class="sub">每週兩次，有晚餐</span></div></div>
+          <div class="item" data-b="3" data-fx="left"><b class="lead">$6,000</b><div><b>一個孩子的一整學期</b><span class="sub">老師、教材、交通都包含</span></div></div>
+        </div>
+        <div class="src" data-b="0">範例金額為虛構・照片：Unsplash</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

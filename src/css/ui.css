@@ -1,0 +1,47 @@
+/* =====================================================================
+   UI — 全螢幕按鈕、講稿面板、進度條（觀眾看不到講稿，除非按 N）
+   ===================================================================== */
+#fs-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+#notes {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  max-height: 38vh;
+  overflow: auto;
+  padding: 16px 24px 24px;
+  background: rgba(10, 12, 18, 0.92);
+  color: #f3f3f3;
+  font: 18px/1.6 system-ui, "Noto Sans TC", sans-serif;
+  white-space: pre-wrap;
+  display: none;
+}
+#notes b {
+  color: #f5be3c;
+}
+#progress {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  z-index: 7;
+  background: var(--accent);
+  transition: width 0.3s;
+}

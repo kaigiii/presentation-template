@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：地圖</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="taiwan-tiles" data-name="台灣方格地圖"
+        data-tags="台灣 縣市 方格"
+        data-use="各縣市的數值分布；每個縣市一格、位置大致對應地理，比真實地圖更容易看清小縣市。"
+        data-notes="">
+        <div class="page split map-page">
+          <figure data-chart="taiwan">
+            <script type="application/json">
+              {
+                "shape": "tiles",
+                "unit": "%",
+                "bins": [25, 40, 60],
+                "values": {
+                  "臺北市": 72,
+                  "新北市": 63,
+                  "基隆市": 41,
+                  "桃園市": 55,
+                  "新竹市": 68,
+                  "新竹縣": 58,
+                  "苗栗縣": 29,
+                  "臺中市": 57,
+                  "彰化縣": 36,
+                  "南投縣": 24,
+                  "雲林縣": 21,
+                  "嘉義市": 39,
+                  "嘉義縣": 18,
+                  "臺南市": 44,
+                  "高雄市": 49,
+                  "屏東縣": 22,
+                  "宜蘭縣": 33,
+                  "花蓮縣": 27,
+                  "臺東縣": 16,
+                  "澎湖縣": 15,
+                  "金門縣": 12,
+                  "連江縣": 8
+                }
+              }
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="kicker" data-b="0">Regional Gap</div>
+            <h2 data-b="0">數位學習滲透率：北高南低、城鄉差距明顯</h2>
+            <div class="card" data-b="1" data-fx="left">
+              <h3>最高 vs 最低：9 倍</h3>
+              <p class="sub">臺北市 72%、連江縣 8%。離島與花東普遍偏低。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="taiwan-map" data-name="台灣縣市地圖"
+        data-tags="台灣 縣市 地圖 邊界"
+        data-use="各縣市數值分布（真實邊界，含離島小框）；顏色分四級，滑鼠移上去會顯示縣市與數值。"
+        data-notes="">
+        <div class="page split map-page">
+          <figure data-chart="taiwan">
+            <script type="application/json">
+              {
+                "shape": "map",
+                "unit": "%",
+                "bins": [25, 40, 60],
+                "values": {
+                  "臺北市": 72,
+                  "新北市": 63,
+                  "基隆市": 41,
+                  "桃園市": 55,
+                  "新竹市": 68,
+                  "新竹縣": 58,
+                  "苗栗縣": 29,
+                  "臺中市": 57,
+                  "彰化縣": 36,
+                  "南投縣": 24,
+                  "雲林縣": 21,
+                  "嘉義市": 39,
+                  "嘉義縣": 18,
+                  "臺南市": 44,
+                  "高雄市": 49,
+                  "屏東縣": 22,
+                  "宜蘭縣": 33,
+                  "花蓮縣": 27,
+                  "臺東縣": 16,
+                  "澎湖縣": 15,
+                  "金門縣": 12,
+                  "連江縣": 8
+                }
+              }
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="kicker" data-b="0">Regional Gap</div>
+            <h2 data-b="0">數位學習滲透率：北部最高，東部與離島最低</h2>
+            <div class="card" data-b="1" data-fx="left">
+              <h3>最高 vs 最低：9 倍</h3>
+              <p class="sub">臺北市 72%、連江縣 8%。資源最缺的地方，最需要不受師資限制的學習方式。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據；地圖邊界：內政部縣市界（g0v/twgeojson 簡化版），政府資料開放授權條款</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="world-map" data-name="世界地圖：各國數值" data-fits="4-12"
+        data-tags="全球 國家 國際 地圖 市場 世界"
+        data-use="各國的數值用顏色深淺表示。寫中文國名或兩碼代號即可。"
+        data-notes="這是各國的比例……（按一下）最高的是……">
+        <div class="kicker" data-b="0">Global</div>
+        <h2 data-b="0">亞洲採用最快，日本和韓國超過六成</h2>
+        <figure class="fill" data-chart="world">
+          <script type="application/json">
+            {"values": {"台灣": 52, "日本": 66, "南韓": 71, "中國": 58, "印度": 34, "泰國": 38, "越南": 41, "澳洲": 49, "美國": 55, "加拿大": 47, "巴西": 29, "英國": 51, "法國": 44, "德國": 46, "南非": 18, "埃及": 15}, "bins": [25, 40, 55], "unit": "%"}
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並註明來源・國界：Natural Earth</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="world-routes" data-name="世界地圖：據點與路線" data-fits="3-8"
+        data-tags="據點 分公司 航線 出口 全球 供應鏈 城市"
+        data-use="在地圖上標城市並連線：分公司、供應鏈、旅行路線。用經緯度標點。"
+        data-notes="我們從台北出發……（按一下）……">
+        <div class="kicker" data-b="0">Offices</div>
+        <h2 data-b="0">五個據點，橫跨三大洲</h2>
+        <figure class="fill" data-chart="world">
+          <script type="application/json">
+            {"highlight": ["台灣", "日本", "美國", "德國"], "color": "accent-4", "pins": [{"name": "台北總部", "at": [121.5, 25], "below": true}, {"name": "東京", "at": [139.7, 35.7], "beat": 1}, {"name": "新加坡", "at": [103.8, 1.3], "beat": 1, "below": true}, {"name": "柏林", "at": [13.4, 52.5], "beat": 2}, {"name": "舊金山", "at": [-122.4, 37.8], "beat": 2}], "routes": [["台北總部", "東京", 1], ["台北總部", "新加坡", 1], ["台北總部", "柏林", 2], ["東京", "舊金山", 2]]}
+          </script>
+        </figure>
+        <div class="src" data-b="0">示意：據點為虛構・國界：Natural Earth</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

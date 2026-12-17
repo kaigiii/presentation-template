@@ -1,0 +1,315 @@
+/* =====================================================================
+   TABLES — 數字卡、資料表、比較表、勾叉
+   ===================================================================== */
+.stat .v {
+  font-family: var(--font-head);
+  font-weight: var(--w-head, 900);
+  font-size: 110px;
+  line-height: 1;
+  color: var(--accent);
+}
+.stat .k {
+  margin-top: 14px;
+  font-size: 32px;
+  color: var(--sub);
+}
+.stat .d {
+  margin-top: 16px;
+  font-size: 28px;
+  font-weight: 800;
+}
+.up {
+  color: var(--good);
+}
+.down {
+  color: var(--bad);
+}
+.up::before {
+  content: "▲ ";
+}
+.down::before {
+  content: "▼ ";
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 32px;
+}
+table.data th {
+  text-align: left;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--sub);
+  padding: 0 24px 18px;
+  border-bottom: 3px solid var(--ink);
+}
+table.data td {
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+table.data td.n,
+table.data th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table.data tr.hl td {
+  background: var(--accent-l);
+  font-weight: 800;
+}
+table.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 32px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+table.matrix th,
+table.matrix td {
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+table.matrix th:first-child,
+table.matrix td:first-child {
+  text-align: left;
+}
+table.matrix.roomy :is(th, td) {
+  padding: 38px 26px;
+}
+table.matrix.tight :is(th, td) {
+  padding: 15px 26px;
+}
+table.matrix thead th {
+  font-size: 34px;
+  font-weight: 900;
+}
+table.matrix .us {
+  background: var(--accent-l);
+}
+.yes,
+.no,
+.part {
+  display: inline-flex;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 28px;
+}
+.yes {
+  background: var(--good);
+  color: var(--on-good);
+}
+.yes::before {
+  content: "✓";
+}
+.no {
+  background: var(--line);
+  color: var(--sub);
+}
+.no::before {
+  content: "✕";
+}
+.part {
+  border: 4px solid var(--accent-3);
+  color: var(--accent-3);
+  box-sizing: border-box;
+}
+.part::before {
+  content: "△";
+  font-size: 22px;
+}
+table.data.lg {
+  font-size: 36px;
+}
+table.data.tight td {
+  padding: 16px 24px;
+}
+table.data .wide {
+  width: 520px;
+}
+.stat-grid {
+  gap: 20px 80px;
+}
+.stat-grid .stat {
+  padding-top: 36px;
+  border-top: 4px solid var(--line);
+}
+.stat-grid .v {
+  font-size: 130px;
+}
+.stat-grid .k {
+  font-size: 36px;
+}
+
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 36px;
+  overflow: hidden;
+}
+table.cmp th,
+table.cmp td {
+  padding: 30px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+table.cmp th {
+  font-weight: 800;
+}
+table.cmp .hl {
+  color: var(--accent);
+  font-weight: 800;
+}
+table.matrix td:first-child,
+table.schedule td:first-child {
+  font-weight: 800;
+}
+table.schedule td:first-child {
+  width: 200px;
+  font-variant-numeric: tabular-nums;
+}
+table.schedule td:last-child {
+  width: 280px;
+}
+
+/* ---------- 權責表的代號：R 執行、A 當責、C 諮詢、I 告知 ---------- */
+.raci {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  box-sizing: border-box;
+  font-weight: 900;
+}
+.raci.r {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.raci.a {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- 欄位表：左邊名稱、右邊內容。基本資料、規格、活動資訊都用這個 ---------- */
+.fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: space-evenly;
+  margin-bottom: 0;
+}
+.fields > div {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: 0 50px;
+  padding: 20px 0;
+  border-bottom: 2px solid var(--line);
+}
+.fields > div:last-child {
+  border-bottom: 0;
+}
+.fields dt {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.fields dd {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+}
+.fields dd .sub {
+  display: block;
+  font-size: 29px;
+  font-weight: 400;
+}
+.card.fields {
+  padding: 20px 44px;
+}
+
+/* ---------- 損益表：in 是縮排的細項，total 是合計 ---------- */
+table.ledger td {
+  padding: 15px 24px;
+}
+table.ledger .in td:first-child {
+  padding-left: 70px;
+  color: var(--sub);
+}
+table.ledger .total td {
+  border-top: 3px solid var(--ink);
+  font-weight: 900;
+}
+table.ledger .total.em td {
+  background: var(--accent-l);
+  color: var(--accent);
+}
+
+/* ---------- 菜單、價目表：名稱和價錢中間用點線連起來 ---------- */
+.price-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.price-list > .tag {
+  align-self: flex-start;
+}
+.price-list > div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0 18px;
+  font-size: 40px;
+  font-weight: 700;
+}
+.price-list > div::before {
+  content: "";
+  order: 1;
+  border-bottom: 4px dotted var(--line);
+}
+.price-list b {
+  order: 2;
+  color: var(--accent);
+}
+.price-list .sub {
+  grid-column: 1 / -1;
+  order: 3;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+/* ---------- 統計表：學術格式，只有橫線 ---------- */
+table.stats {
+  align-self: start;
+  border-collapse: collapse;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+table.stats th,
+table.stats td {
+  padding: 20px;
+  text-align: right;
+  white-space: nowrap;
+}
+table.stats :is(th, td):first-child {
+  text-align: left;
+}
+table.stats thead th {
+  border-top: 3px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 800;
+}
+table.stats tbody tr:last-child td {
+  border-bottom: 3px solid var(--ink);
+}

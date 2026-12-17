@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>版型池 · Presentation Template</title>
+    <style>
+@@BASE@@
+      header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 24px; }
+      .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .bar input { flex: 1 1 220px; min-width: 0; }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+      .chips button { padding: 3px 11px; font-size: 14px; border-radius: 999px; }
+      .chips small { opacity: 0.6; }
+      main { max-width: 1500px; margin: 0 auto; padding: 18px 24px 80px; }
+      h2 { margin: 40px 0 12px; font-size: 20px; }
+      .lead, #n { color: var(--sub); margin: 0 0 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+      .item { display: flex; flex-direction: column; border-radius: 14px; background: var(--card); border: 1px solid var(--line); overflow: hidden; text-decoration: none; }
+      .item:hover { border-color: var(--accent); }
+      .item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--line); }
+      .meta { display: flex; gap: 8px; align-items: baseline; padding: 10px 14px 0; }
+      .code { font: 700 12px/1 ui-monospace, Menlo, monospace; color: var(--accent); }
+      .item p { margin: 4px 14px 8px; font-size: 13.5px; color: var(--sub); }
+      .facts { margin: auto 14px 12px; font-size: 13px; font-weight: 600; }
+      .hide { display: none; }
+      @media (max-width: 700px) {
+        header { position: static; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <h1><a href="index.html">版型池</a></h1>
+        <input id="q" type="search" placeholder="搜尋：比較、預算、手機、問卷……" aria-label="搜尋版型" />
+        <select id="recipe" aria-label="場合"><option value="">場合不限</option>@@RECIPE_OPTIONS@@</select>
+        <select id="items" aria-label="項目數"><option value="">項目數不限</option>@@ITEM_OPTIONS@@</select>
+        <select id="photo" aria-label="照片"><option value="">照片不限</option><option value="1">有圖</option><option value="0">不用圖</option></select>
+        <select id="style" aria-label="外觀"><option value="">外觀：預設</option>@@COMBO_OPTIONS@@</select>
+        <a href="styles.html">調配外觀 →</a>
+      </div>
+      <div class="chips"><button class="on" data-shape="">全部</button>@@CHIPS@@</div>
+    </header>
+    <main>
+      <p class="lead">@@LAYOUT_COUNT@@ 種版型全部放在一起，用「內容長什麼樣子」篩選。選了外觀之後，點縮圖會用那個外觀打開（縮圖本身不變）。</p>
+      <p id="n" aria-live="polite"></p>
+      <div class="grid" id="pool">
+@@CARDS@@
+      </div>
+      <h2 id="decks">整份範例（@@DECK_COUNT@@）</h2>
+      <p class="lead">排好順序、寫好講稿的完整簡報，用來參考節奏，也可以直接改內容。</p>
+      <div class="grid">
+@@DECKS@@
+      </div>
+    </main>
+    <script>
+      const RECIPES = @@RECIPES@@;
+      const $ = (id) => document.getElementById(id);
+      const items = [...document.querySelectorAll("#pool .item")];
+      const chips = [...document.querySelectorAll(".chips button")];
+      const pages = items.map((item) => item.getAttribute("href").split("#"));
+      let chosenShape = "";
+
+      function matches({ id, shape, low, high, photos, words }) {
+        const wanted = $("q").value.trim().toLowerCase().split(/\s+/);
+        const count = Number($("items").value);
+        const recipe = RECIPES[$("recipe").value];
+        return (
+          (!recipe || recipe.includes(id)) &&
+          (!chosenShape || shape === chosenShape) &&
+          (!count || (Number(low) && low <= count && count <= high)) &&
+          (!$("photo").value || ($("photo").value === "1") === Number(photos) > 0) &&
+          wanted.every((word) => words.includes(word))
+        );
+      }
+
+      function update() {
+        const style = $("style").value;
+        const recipe = RECIPES[$("recipe").value];
+        let shown = 0;
+        items.forEach((item, i) => {
+          const ok = matches(item.dataset);
+          shown += ok;
+          item.classList.toggle("hide", !ok);
+          item.href = `${pages[i][0]}${style ? `?${style}` : ""}#${pages[i][1]}`;
+          item.style.order = recipe ? recipe.indexOf(item.dataset.id) : ""; // a recipe shows its pages in the order of the talk
+        });
+        const command = recipe ? `　整份共 ${recipe.length} 頁，依報告順序排列。組好整份：python3 tools/deck.py new my-deck.html --recipe ${$("recipe").value}` : "";
+        $("n").textContent = shown ? `${shown} 種符合${command}` : "沒有符合的版型，放寬一個條件試試。";
+      }
+
+      for (const chip of chips) {
+        chip.onclick = () => {
+          chosenShape = chip.dataset.shape;
+          for (const c of chips) c.classList.toggle("on", c === chip);
+          update();
+        };
+      }
+      for (const id of ["q", "recipe", "items", "photo", "style"]) $(id).addEventListener("input", update);
+      update();
+    </script>
+  </body>
+</html>

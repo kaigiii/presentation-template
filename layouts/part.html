@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：占比組成</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="ring-chart" data-name="環圈圖" data-fits="2"
+        data-tags="環圈 甜甜圈 比例 donut"
+        data-use="呈現「占多少比例」。改 JSON 裡的 value 就是百分比。"
+        data-notes="（按一下）每 5 位裡就有 1 位……">
+        <div class="kicker" data-b="0">01 背景</div>
+        <h2 data-b="0">環圈圖：一個比例，一眼看懂</h2>
+        <div class="fill split even">
+          <figure data-chart="ring" data-b="1" data-fx="pop">
+            <script type="application/json">
+              {"value": 20}
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="legend" data-b="1" data-at="0.4"><i></i><b>20%</b>　不在學、不在職、不在受訓（NEET）</div>
+            <div class="legend" data-b="1" data-at="0.7"><i class="none"></i><b>80%</b>　在學、就業或受訓中</div>
+            <div class="card" data-b="2" data-fx="left">
+              <h3>為什麼重要</h3>
+              <p class="sub">NEET 比失業率更能看出「被排除在外」的人有多少。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="pie-chart" data-name="圓餅圖" data-fits="3-5"
+        data-tags="圓餅 pie 花費"
+        data-use="組成比例，3–5 塊最清楚；數字直接寫在扇形上，旁邊放圖例。"
+        data-notes="大學生一年的花費……（按一下）">
+        <div class="kicker" data-b="0">Breakdown</div>
+        <h2 data-b="0">大學生一年花費，學費占將近一半</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="pie">
+            <script type="application/json">
+              {"items": [["學費", 48], ["住宿", 24], ["生活費", 18], ["其他", 10]]}
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="card" data-b="1" data-fx="left" data-at="0">
+              <h3>一年約 NT$ 32 萬</h3>
+              <p class="sub">其中學費 15.4 萬，其他都是生活開銷。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="three-rings" data-name="三個小環圈" data-fits="3"
+        data-tags="環圈 比例 並排"
+        data-use="三個比例並排比較（使用率 → 推薦率 → 付費率）。"
+        data-notes="（按一下）……（按一下）……（按一下）……">
+        <div class="kicker" data-b="0">Survey</div>
+        <h2 data-b="0">四分之三每週使用，三成願意付費</h2>
+        <div class="fill grid-3">
+          <div class="card ring-card" data-b="1" data-fx="pop">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 74, "color": "accent"}
+              </script>
+            </figure>
+            <h3>每週至少用一次</h3>
+          </div>
+          <div class="card ring-card" data-b="2" data-fx="pop">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 52, "color": "accent-2"}
+              </script>
+            </figure>
+            <h3>會推薦給同學</h3>
+          </div>
+          <div class="card ring-card" data-b="3" data-fx="pop">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 31, "color": "accent-3"}
+              </script>
+            </figure>
+            <h3>願意付費</h3>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="progress-rings" data-name="進度環" data-fits="4"
+        data-tags="進度 完成度"
+        data-use="多個子項目的完成度並排（專案進度、各組 KPI）。"
+        data-notes="">
+        <div class="kicker" data-b="0">Progress</div>
+        <h2 data-b="0">四個模組的開發進度</h2>
+        <div class="fill grid-4">
+          <div class="ring-card" data-b="0" data-fx="pop" data-at="0.00">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 92, "color": "accent-2"}
+              </script>
+            </figure>
+            <h3>後端 API</h3>
+          </div>
+          <div class="ring-card" data-b="0" data-fx="pop" data-at="0.15">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 78, "color": "accent-4"}
+              </script>
+            </figure>
+            <h3>前端介面</h3>
+          </div>
+          <div class="ring-card" data-b="0" data-fx="pop" data-at="0.30">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 65, "color": "accent-3"}
+              </script>
+            </figure>
+            <h3>AI 出題</h3>
+          </div>
+          <div class="ring-card" data-b="0" data-fx="pop" data-at="0.45">
+            <figure data-chart="ring">
+              <script type="application/json">
+                {"value": 40, "color": "accent"}
+              </script>
+            </figure>
+            <h3>語音模組</h3>
+          </div>
+        </div>
+        <div class="callout" data-b="1">整體進度 69%，語音模組是下一階段重點</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="treemap" data-name="矩形樹圖" data-fits="5-9"
+        data-tags="樹圖 占比 預算"
+        data-use="很多類別的占比；面積代表大小，比圓餅圖能放更多類別。"
+        data-notes="">
+        <div class="kicker" data-b="0">Treemap</div>
+        <h2 data-b="0">學費和住宿就占了六成</h2>
+        <figure class="fill" data-chart="treemap">
+          <script type="application/json">
+            {"items": [["學費", 41], ["住宿", 22], ["餐飲", 15], ["交通", 8], ["書籍教材", 6], ["社團娛樂", 5], ["其他", 3]]}
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="likert" data-name="問卷量表（百分比堆疊）" data-fits="4"
+        data-tags="問卷 李克特 同意"
+        data-use="李克特量表：每題五個等級的比例；同意在右、不同意在左。"
+        data-notes="（按一下）第一題……">
+        <div class="kicker" data-b="0">Survey Results</div>
+        <h2 data-b="0">介面最受肯定，難度還需要調整</h2>
+        <figure class="fill" data-chart="share">
+          <script type="application/json">
+            {
+              "names": ["非常不同意", "不同意", "普通", "同意", "非常同意"],
+              "diverging": true,
+              "rows": [
+                ["課程內容實用", [4, 8, 14, 44, 30]],
+                ["難度適中", [6, 14, 26, 38, 16]],
+                ["介面好操作", [2, 5, 11, 40, 42]],
+                ["願意推薦給同學", [8, 12, 22, 34, 24]]
+              ],
+              "beat": 1,
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據：n = 312，單位 %</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="share-bar" data-name="組成長條" data-fits="3-5"
+        data-tags="組成 一條 預算"
+        data-use="一條長條看組成，比圓餅圖更省空間、更好比較；下方再展開說明。"
+        data-notes="（按一下）（按一下）">
+        <div class="kicker" data-b="0">Time Spent</div>
+        <h2 data-b="0">學習時間的分配</h2>
+        <figure class="fill" data-chart="share">
+          <script type="application/json">
+            {
+              "items": [
+                ["影片講解", 38, "accent-4"],
+                ["互動練習", 27, "accent-2"],
+                ["錯題補救", 19, "accent"],
+                ["競技對戰", 10, "accent-3"],
+                ["其他", 6, "muted"]
+              ],
+              "beat": 1
+            }
+          </script>
+        </figure>
+        <div class="grid-5">
+          <div data-b="2" data-fx="up" data-at="0.0"><b>影片講解</b><p class="sub">每天約 23 分鐘</p></div>
+          <div data-b="2" data-fx="up" data-at="0.1"><b>互動練習</b><p class="sub">每天約 16 分鐘</p></div>
+          <div data-b="2" data-fx="up" data-at="0.2"><b>錯題補救</b><p class="sub">每天約 11 分鐘</p></div>
+          <div data-b="2" data-fx="up" data-at="0.3"><b>競技對戰</b><p class="sub">每天約 6 分鐘</p></div>
+          <div data-b="2" data-fx="up" data-at="0.4"><b>其他</b><p class="sub">每天約 4 分鐘</p></div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="market-size" data-name="市場規模同心圓" data-fits="3"
+        data-tags="市場規模 TAM SAM SOM"
+        data-use="TAM／SAM／SOM：總市場 → 可服務市場 → 實際能拿到的市場，由外往內。"
+        data-notes="全台灣……（按一下）其中……（按一下）我們三年內……">
+        <div class="kicker" data-b="0">Market Size</div>
+        <h2 data-b="0">先拿下 6 萬人，再往外擴</h2>
+        <div class="fill split even">
+          <figure data-chart="circles">
+            <script type="application/json">
+              {"items": [["TAM", 120], ["SAM", 54], ["SOM", 6]], "unit": " 萬人", "step": true}
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="ring-note" data-b="0" data-fx="left" data-at="0.4"><b>TAM・全台國高中生</b><span class="sub">120 萬人，圓面積依人數比例</span></div>
+            <div class="ring-note" data-b="1" data-fx="left" data-at="0.4"><b>SAM・有上網學習習慣</b><span class="sub">54 萬人</span></div>
+            <div class="ring-note" data-b="2" data-fx="left" data-at="0.4"><b>SOM・三年內可觸及</b><span class="sub">6 萬人，第一階段目標</span></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據；TAM＝總潛在市場、SAM＝可服務市場、SOM＝可獲得市場</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：節點連線</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="hub" data-name="中心輻射" data-fits="8"
+        data-tags="核心 平台 應用 輻射"
+        data-use="一個核心連到很多應用（平台 → 多種學科、多個合作夥伴）。"
+        data-notes="中心是題型引擎……（按一下）">
+        <div class="kicker" data-b="0">Hub</div>
+        <h2 data-b="0">同一個引擎，長出任何學科的題型</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="hub">
+            <script type="application/json">
+              {"center": "題型引擎", "items": ["圍棋", "資料結構", "機器學習", "歷史", "化學", "語言", "數學", "專案管理"], "beat": 1}
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left"><div class="big md">12</div><p class="sub">種互動題型</p></div>
+            <div class="card" data-b="2" data-fx="left" data-at="0.15"><div class="big md">∞</div><p class="sub">個可套用學科</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="ecosystem" data-name="關係網絡圖" data-fits="6-10"
+        data-tags="關係 利害關係人 合作"
+        data-use="人、組織、系統之間的連結；圓越大越核心，線越粗關係越緊密。"
+        data-notes="中心是……（按一下）最直接的使用者……（按一下）……">
+        <div class="kicker" data-b="0">Ecosystem</div>
+        <h2 data-b="0">我們連結了教育現場的每個角色</h2>
+        <figure class="fill" data-chart="graph">
+          <script type="application/json">
+            {
+              "round": true,
+              "arrows": false,
+              "nodes": {
+                "我們": {"text": "本系統", "at": [3, 2.15], "tone": "strong", "size": 220},
+                "老師": {"text": "老師", "at": [2, 1.4], "tone": "accent-4", "size": 150, "beat": 1},
+                "學生": {"text": "學生", "at": [4, 1.4], "tone": "accent-4", "size": 150, "beat": 1},
+                "家長": {"text": "家長", "at": [2, 2.9], "tone": "accent-2", "size": 130, "beat": 2},
+                "學校": {"text": "學校", "at": [4, 2.9], "tone": "accent-2", "size": 130, "beat": 2},
+                "出版社": {"text": "出版社", "at": [1, 1.9], "size": 130, "beat": 3},
+                "教育局": {"text": "教育局", "at": [5, 2], "size": 130, "beat": 3},
+                "LLM": {"text": "LLM 供應商", "at": [3, 1], "size": 150, "beat": 3}
+              },
+              "links": [
+                ["我們", "老師", {"hot": true}],
+                ["我們", "學生", {"hot": true}],
+                ["老師", "學生"],
+                ["我們", "家長"],
+                ["我們", "學校"],
+                ["老師", "出版社"],
+                ["學校", "教育局"],
+                ["我們", "LLM"]
+              ]
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="research-model" data-name="研究架構圖" data-fits="4"
+        data-tags="變項 中介 調節 研究架構"
+        data-use="變項之間的關係：自變項 → 依變項，加上中介與調節變項；線上標假設編號。"
+        data-notes="教材類型會影響成績……（按一下）……（按一下）……">
+        <div class="kicker" data-b="0">Framework</div>
+        <h2 data-b="0">研究架構</h2>
+        <figure class="fill" data-chart="graph">
+          <script type="application/json">
+            {
+              "nodes": {
+                "教材": {"kicker": "自變項", "text": "教材類型", "sub": "AI 生成 / 傳統", "at": [1, 2]},
+                "投入": {"kicker": "中介變項", "text": "學習投入度", "sub": "專注・練習次數", "at": [2, 1], "tone": "soft", "beat": 1},
+                "成績": {"kicker": "依變項", "text": "數學成績", "sub": "後測分數", "at": [3, 2], "tone": "strong"},
+                "先備": {"kicker": "調節變項", "text": "先備能力", "sub": "前測高 / 低分組", "at": [2, 3], "beat": 2}
+              },
+              "links": [
+                ["教材", "成績", {"text": "H1", "hot": true}],
+                ["教材", "投入", {"text": "H3", "beat": 1}],
+                ["投入", "成績", {"beat": 1}],
+                ["先備", [2, 2], {"text": "H2", "dash": true, "beat": 2}]
+              ]
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="participant-flow" data-name="受試者流程圖" data-fits="6-7"
+        data-tags="CONSORT PRISMA 臨床試驗 篩選 收案 流失 文獻回顧"
+        data-use="從篩選到分析各剩多少人、為什麼排除；臨床試驗（CONSORT）或文獻篩選（PRISMA）都用這種圖。"
+        data-notes="一開始有 486 人……（按一下）隨機分成兩組……">
+        <div class="kicker" data-b="0">CONSORT Flow</div>
+        <h2 data-b="0">486 人篩選，最後分析 298 人</h2>
+        <figure class="fill" data-chart="graph">
+          <script type="application/json">
+            {"nodes": {"a": {"text": "評估資格", "sub": "n = 486", "at": [2, 1], "beat": 0, "tone": "strong"}, "x": {"text": "排除 166 人", "sub": "不符條件 121・拒絕 45", "at": [3, 1.5], "beat": 0}, "r": {"text": "隨機分派", "sub": "n = 320", "at": [2, 2], "beat": 1, "tone": "soft"}, "i": {"text": "實驗組 160 人", "sub": "流失 9", "at": [1, 3], "beat": 1}, "c": {"text": "對照組 160 人", "sub": "流失 13", "at": [3, 3], "beat": 1}, "ia": {"text": "分析 151 人", "sub": "94%", "at": [1, 4], "beat": 2, "tone": "soft"}, "ca": {"text": "分析 147 人", "sub": "92%", "at": [3, 4], "beat": 2, "tone": "soft"}}, "links": [["a", "r", {"beat": 1}], ["a", "x"], ["r", "i", {"beat": 1}], ["r", "c", {"beat": 1}], ["i", "ia", {"beat": 2}], ["c", "ca", {"beat": 2}]]}
+          </script>
+        </figure>
+        <div class="src" data-b="0">虛構數據，僅示範版面</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="sequence" data-name="時序圖" data-fits="4"
+        data-tags="時序圖 呼叫 訊息"
+        data-use="系統元件之間誰先呼叫誰；實線是請求、虛線是回應。"
+        data-notes="學生答錯時……（按一下）……">
+        <div class="kicker" data-b="0">Sequence</div>
+        <h2 data-b="0">答錯之後，2 秒內產生補救關</h2>
+        <figure class="fill" data-chart="sequence">
+          <script type="application/json">
+            {
+              "actors": ["學生", "前端", "API 伺服器", "LLM"],
+              "messages": [
+                ["學生", "前端", "答錯第 3 題"],
+                ["前端", "API 伺服器", "POST /attempts"],
+                ["API 伺服器", "LLM", "生成補救說明"],
+                ["LLM", "API 伺服器", "說明＋新題目", "reply"],
+                ["API 伺服器", "前端", "補救關資料", "reply"],
+                ["前端", "學生", "顯示補救關", "reply"]
+              ],
+              "beat": 1,
+              "step": true
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="database" data-name="資料庫關係圖" data-fits="4"
+        data-tags="資料庫 ER 資料表"
+        data-use="資料表、欄位與關聯；🔑 主鍵、🔗 外鍵，線表示一對多。"
+        data-notes="使用者……（按一下）">
+        <div class="kicker" data-b="0">Data Model</div>
+        <h2 data-b="0">四張表撐起整個學習紀錄</h2>
+        <figure class="fill" data-chart="tables">
+          <script type="application/json">
+            {
+              "tables": {
+                "users": {"at": [1, 1], "fields": ["🔑 id", "name", "role", "level"]},
+                "courses": {"at": [2, 1], "fields": ["🔑 id", "title", "🔗 teacher_id", "created_at"]},
+                "attempts": {"at": [2, 2], "fields": ["🔑 id", "🔗 user_id", "🔗 node_id", "correct", "seconds"]},
+                "nodes": {"at": [3, 1.5], "fields": ["🔑 id", "🔗 course_id", "type", "difficulty"]}
+              },
+              "links": [
+                ["courses.teacher_id", "users.id"],
+                ["attempts.user_id", "users.id"],
+                ["nodes.course_id", "courses.id"],
+                ["attempts.node_id", "nodes.id"]
+              ],
+              "linkBeat": 1
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">🔑 主鍵　🔗 外鍵　── 一對多</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="state-machine" data-name="狀態圖" data-fits="5"
+        data-tags="狀態圖 轉換"
+        data-use="一個物件會經過哪些狀態、什麼事件觸發轉換（關卡、訂單、帳號）。"
+        data-notes="一開始是未解鎖……（按一下）……（按一下）補救完再回來……">
+        <div class="kicker" data-b="0">State Machine</div>
+        <h2 data-b="0">一個關卡的生命週期</h2>
+        <figure class="fill" data-chart="graph">
+          <script type="application/json">
+            {
+              "round": true,
+              "nodes": {
+                "鎖": {"text": "未解鎖", "at": [1, 2]},
+                "可": {"text": "可挑戰", "at": [2, 2]},
+                "中": {"text": "作答中", "at": [3, 2]},
+                "過": {"text": "通過", "at": [4, 1.2], "tone": "accent-2", "beat": 1},
+                "補": {"text": "補救關", "at": [4, 2.8], "tone": "strong", "beat": 1}
+              },
+              "links": [
+                ["鎖", "可", {"text": "完成前一關"}],
+                ["可", "中", {"text": "開始"}],
+                ["中", "過", {"text": "答對 ≥ 80%", "beat": 1}],
+                ["中", "補", {"text": "答錯", "beat": 1}],
+                ["補", "可", {"text": "完成補救", "beat": 2, "bend": -0.35}]
+              ]
+            }
+          </script>
+        </figure>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

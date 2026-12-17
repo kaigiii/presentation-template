@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：變數關係</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="supply-demand" data-name="供需圖"
+        data-tags="供需 經濟學 均衡 概念圖"
+        data-use="課本概念圖。進場顯示原本的均衡，按一下供給線右移、新均衡出現。"
+        data-notes="（按一下）畢業生變多，供給右移，均衡薪資下降。">
+        <div class="kicker" data-b="0">02 原因</div>
+        <h2 data-b="0">供需圖：供給增加，薪資下降</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="curves">
+            <script type="application/json">
+              {
+                "xTitle": "勞動數量",
+                "yTitle": "薪資",
+                "lines": [
+                  {"name": "D", "from": [9, 92], "to": [89, 8], "color": "accent-2"},
+                  {"name": "S₀", "from": [9, 12], "to": [80, 94]},
+                  {"name": "S₁", "from": [32, 12], "to": [98, 89], "color": "accent", "beat": 1}
+                ],
+                "points": [{"at": ["D", "S₀"], "y": "W₀"}, {"at": ["D", "S₁"], "y": "W₁", "color": "accent", "beat": 1}]
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left" data-at="0.5">
+              <h3>S₀ → S₁</h3>
+              <p class="sub">同質的畢業生變多，供給線右移。</p>
+            </div>
+            <div class="card" data-b="1" data-fx="left" data-at="1">
+              <h3><span class="em">W₀ → W₁</span></h3>
+              <p class="sub">新的均衡點，薪資下降。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">示意圖・課本 Ch. 4</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="scatter-plot" data-name="散佈圖＋趨勢線"
+        data-tags="相關 散佈 迴歸"
+        data-use="看兩個變數有沒有關係；趨勢線用最小平方法算出，附上相關係數。"
+        data-notes="每一個點是一位學生……（按一下）趨勢線顯示……">
+        <div class="kicker" data-b="0">Correlation</div>
+        <h2 data-b="0">讀越多，分數越高，但不是唯一因素</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="scatter">
+            <script type="application/json">
+              {
+                "points": [
+                  [5.2, 67],
+                  [1.9, 57],
+                  [8.0, 69],
+                  [7.6, 71],
+                  [1.5, 45],
+                  [2.2, 51],
+                  [6.5, 67],
+                  [3.9, 53],
+                  [9.2, 84],
+                  [6.2, 61],
+                  [13.7, 98],
+                  [4.8, 63],
+                  [2.9, 57],
+                  [11.6, 88],
+                  [3.3, 45],
+                  [5.8, 58],
+                  [8.1, 73],
+                  [3.7, 56],
+                  [9.8, 72],
+                  [8.6, 76],
+                  [6.9, 63],
+                  [10.1, 90],
+                  [4.2, 49],
+                  [12.4, 83],
+                  [10.5, 75],
+                  [2.5, 70]
+                ],
+                "x": {"title": "每週學習時數", "min": 0, "max": 15, "ticks": [0, 5, 10, 15]},
+                "y": {"title": "測驗分數", "min": 30, "max": 100, "ticks": [30, 50, 70, 90]},
+                "trend": true,
+                "trendBeat": 1
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left" data-at="0.6">
+              <h3>相關係數</h3>
+              <div class="big sm">r = 0.89</div>
+              <p class="sub">每多讀 1 小時，平均多 3.6 分</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="bubble-chart" data-name="泡泡圖" data-fits="5"
+        data-tags="三變數 市占 競品 泡泡"
+        data-use="三個變數一次看：x 價格、y 滿意度、泡泡大小＝市占率。"
+        data-notes="（按一下）市場上的競品……（按一下）我們在這裡……">
+        <div class="kicker" data-b="0">Competitive Landscape</div>
+        <h2 data-b="0">更便宜，滿意度卻最高</h2>
+        <div class="fill split wide-left">
+          <figure class="card" data-chart="scatter">
+            <script type="application/json">
+              {
+                "points": [
+                  {"name": "A 平台", "x": 299, "y": 62, "size": 30},
+                  {"name": "B 平台", "x": 599, "y": 74, "size": 22},
+                  {"name": "C 補習班", "x": 2400, "y": 70, "size": 18},
+                  {"name": "D 家教", "x": 4800, "y": 81, "size": 9},
+                  {"name": "我們", "x": 199, "y": 86, "size": 6}
+                ],
+                "x": {"title": "每月費用（對數尺度）", "prefix": "$", "log": true, "min": 120, "max": 7000, "ticks": [200, 600, 2000, 5000]},
+                "y": {"title": "滿意度", "min": 50, "max": 95, "ticks": [50, 60, 70, 80, 90]},
+                "highlight": "我們",
+                "beat": 1,
+                "highlightBeat": 2
+              }
+            </script>
+          </figure>
+          <div class="stack">
+            <div class="card" data-b="2" data-fx="left" data-at="0.6">
+              <h3>左上角是甜蜜點</h3>
+              <p class="sub">價格最低、滿意度最高；泡泡大小代表市占率，我們還有很大成長空間。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="radar-chart" data-name="雷達圖" data-fits="6"
+        data-tags="能力 輪廓 雷達 前後測"
+        data-use="多個能力面向的輪廓比較（前後測、兩個方案、兩位選手）。"
+        data-notes="這是前測……（按一下）八週後……">
+        <div class="kicker" data-b="0">Profile</div>
+        <h2 data-b="0">八週後，六個面向都進步</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="radar">
+            <script type="application/json">
+              {
+                "labels": ["理解", "應用", "記憶", "表達", "專注", "動機"],
+                "series": [
+                  {"name": "前測（第 1 週）", "values": [62, 55, 70, 48, 58, 52], "color": "muted"},
+                  {"name": "後測（第 8 週）", "values": [84, 78, 76, 72, 74, 86], "color": "accent", "beat": 1}
+                ]
+              }
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="card" data-b="1" data-fx="left" data-at="0.6">
+              <h3>動機進步最多 +34</h3>
+              <p class="sub">遊戲化關卡與即時回饋最有感。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="venn-diagram" data-name="文氏圖" data-fits="3"
+        data-tags="交集 文氏 甜蜜點"
+        data-use="三個條件的交集（技能、興趣、市場需求），中間是你要強調的甜蜜點。"
+        data-notes="（按一下）（按一下）（按一下）三者交集就是……（按一下）">
+        <div class="kicker" data-b="0">Sweet Spot</div>
+        <h2 data-b="0">我們瞄準三者的交集</h2>
+        <div class="fill split even">
+          <figure data-chart="venn">
+            <script type="application/json">
+              {"sets": ["AI 技術", "教育現場", "偏鄉需求"], "center": "我們", "beat": 1, "step": true}
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="pin" data-b="1" data-fx="left"><span class="dot-i"></span>會做 AI 個人化生成</div>
+            <div class="pin" data-b="2" data-fx="left"><span class="dot-i c2"></span>懂老師與課堂的流程</div>
+            <div class="pin" data-b="3" data-fx="left"><span class="dot-i c4"></span>瞄準師資不足的學校</div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="positioning" data-name="定位圖（2×2 散點）" data-fits="5-6"
+        data-tags="定位 競品 市場 象限"
+        data-use="兩個維度上，自己和競爭者的位置；找出沒有人佔據的象限。"
+        data-notes="（按一下）市場上的選擇……（按一下）我們在這裡……">
+        <div class="page split wide-left">
+          <figure data-chart="quadrant">
+            <script type="application/json">
+              {
+                "x": ["低成本", "高成本"],
+                "y": ["一體適用", "高度個人化"],
+                "points": [
+                  {"name": "傳統補習班", "x": 82, "y": 30},
+                  {"name": "線上影音課", "x": 25, "y": 38},
+                  {"name": "題庫 App", "x": 32, "y": 18},
+                  {"name": "一對一家教", "x": 88, "y": 82},
+                  {"name": "學校課輔", "x": 58, "y": 50},
+                  {"name": "本系統", "x": 20, "y": 84}
+                ],
+                "highlight": "本系統",
+                "beat": 1,
+                "highlightBeat": 2
+              }
+            </script>
+          </figure>
+          <div class="stack center-y">
+            <div class="kicker" data-b="0">Positioning</div>
+            <h2 data-b="0">左上角沒有人</h2>
+            <p class="sub" data-b="0">低成本又高度個人化，過去做不到；AI 讓它變得可能。</p>
+            <div class="card" data-b="2" data-fx="left" data-at="0.5">
+              <h3>我們的位置</h3>
+              <p class="sub">家教等級的個人化，App 等級的價格。</p>
+            </div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="sankey-diagram" data-name="桑基圖（流向）" data-fits="4-7"
+        data-tags="流向 來源 用途 桑基"
+        data-use="從哪裡來、到哪裡去（來源 → 結果、預算 → 用途）；線條粗細＝人數。"
+        data-notes="左邊是學生從哪裡來……（按一下）……（按一下）付費的人……">
+        <div class="kicker" data-b="0">Flow</div>
+        <h2 data-b="0">老師推薦來的學生，付費比例最高</h2>
+        <figure class="fill" data-chart="sankey">
+          <script type="application/json">
+            {
+              "unit": " 人",
+              "highlight": "付費",
+              "beat": 1,
+              "highlightBeat": 2,
+              "flows": [
+                ["社群廣告", "付費", 40],
+                ["社群廣告", "免費使用", 170],
+                ["社群廣告", "流失", 210],
+                ["老師推薦", "付費", 110],
+                ["老師推薦", "免費使用", 190],
+                ["老師推薦", "流失", 60],
+                ["搜尋", "付費", 30],
+                ["搜尋", "免費使用", 110],
+                ["搜尋", "流失", 80]
+              ]
+            }
+          </script>
+        </figure>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

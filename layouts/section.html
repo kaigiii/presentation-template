@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：章節頁</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide dark" data-layout="section" data-name="章節分隔"
+        data-tags="換段 換講者"
+        data-use="換段落或換講者時用。深色底、大編號。"
+        data-notes="接下來由陳小華說明原因。">
+        <div class="page middle">
+          <div class="disp-num" data-b="0" data-fx="pop">02</div>
+          <h1 data-b="0">原因分析</h1>
+          <p class="sub" data-b="0" data-at="0.3">報告人：陳小華</p>
+        </div>
+      </section>
+
+      <section class="slide" data-layout="section-photo" data-name="章節頁：左照片"
+        data-tags="照片 換章"
+        data-use="換章節時用；照片呼應這一章的主題。"
+        data-notes="">
+        <div class="photo bleed-left" data-b="0" data-fx="fade"><img src="../assets/photos/street.jpg" alt="城市街道" /></div>
+        <div class="page middle">
+          <div class="disp-num" data-b="0" data-fx="pop">03</div>
+          <h1 class="h-lg" data-b="0" data-at="0.2">解決方案</h1>
+          <p class="sub" data-b="0" data-at="0.4">從供給面與需求面雙管齊下</p>
+        </div>
+        <div class="src" data-b="0">照片：Unsplash</div>
+      </section>
+
+      <section class="slide" data-layout="section-outline" data-name="章節頁：描邊大數字"
+        data-tags="極簡 數字"
+        data-use="極簡章節頁：一個巨大描邊數字＋章節名。"
+        data-notes="">
+        <div class="page row mid wide-gap">
+          <div class="disp-num xl outline" data-b="0" data-fx="zoom">04</div>
+          <div class="stack">
+            <div class="kicker" data-b="0" data-at="0.3">Chapter Four</div>
+            <h1 class="h-lg" data-b="0" data-at="0.4">風險與限制</h1>
+            <p class="sub" data-b="0" data-at="0.6">我們知道哪些地方還不夠好</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-layout="section-progress" data-name="章節頁：進度條"
+        data-tags="進度 長簡報"
+        data-use="長簡報中，讓觀眾知道「已經講到第幾段」。"
+        data-notes="">
+        <div class="page middle">
+          <div class="between sub" data-b="0"><b>PART 3 OF 5</b><b>約 4 分鐘</b></div>
+          <div class="part-bar" data-b="0" data-fx="grow"><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i></div>
+          <h1 class="h-xl" data-b="0" data-at="0.3">國際比較</h1>
+          <p class="sub" data-b="0" data-at="0.5">德國、日本、韓國怎麼做？</p>
+        </div>
+      </section>
+
+      <section class="slide" data-layout="section-appendix" data-name="附錄分隔" data-fits="4"
+        data-tags="附錄 備用"
+        data-use="正式內容結束、進入附錄（備用資料、Q&amp;A 補充圖表）。"
+        data-notes="">
+        <div class="page split even mid">
+          <div class="stack">
+            <div class="kicker" data-b="0">Appendix</div>
+            <h1 data-b="0">附錄</h1>
+            <p class="sub" data-b="0">Q&amp;A 時可能用到的補充資料</p>
+          </div>
+          <ul class="toc" data-b="0" data-fx="left">
+            <li><b>A1</b>問卷題目與樣本描述</li>
+            <li><b>A2</b>迴歸分析完整結果</li>
+            <li><b>A3</b>各縣市數據明細</li>
+            <li><b>A4</b>名詞解釋</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>讀書會導讀：原子習慣</title>
+    <meta name="description" content="書籍介紹 → 核心觀念 → 方法 → 討論題 → 分組計時" />
+    <link rel="stylesheet" href="../engine/deck.css" />
+    <style>
+      /* 這份範本自己的風格；想回到主題預設，刪掉整段 style 即可 */
+
+      /* 書頁：襯線標題、左側書脊、沒有陰影 */
+      body[data-theme] { --radius: 14px; }
+      .card { box-shadow: none; }
+      .quit { --c: var(--bad); }
+      .card.solid { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+      .slide:has(> .spine) { padding-left: 180px; }
+      .spine { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 84px; padding: 60px 0; background: var(--accent); color: var(--on-accent); font-size: 26px; font-weight: 700; letter-spacing: 0.2em; writing-mode: vertical-rl; }
+
+      /* 封面與這本書的資料 */
+      .subtitle { font-family: var(--font-head); font-size: 72px; font-weight: 900; color: color-mix(in srgb, var(--accent) 55%, #fff); }
+      .facts { flex: none; }
+      .facts div { padding-top: 24px; border-top: 4px solid var(--accent); font-size: 38px; font-weight: 800; }
+      .facts small { display: block; margin-bottom: 10px; font-size: 26px; color: var(--accent); }
+
+      /* 系統和目標、三層同心圓 */
+      .versus h3 { font-family: var(--font-head); font-size: 120px; line-height: 1.1; color: var(--c, var(--muted)); }
+      .versus .card { padding: 50px 60px; }
+      .versus li { padding: 28px 0; border-top: 2px solid var(--line); font-size: 42px; font-weight: 800; }
+      .versus ul { margin: 40px 0 0; padding: 0; list-style: none; }
+      .layer-note { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+      .layer-note b { color: var(--accent); }
+      .layer-note span { font-family: var(--font-head); font-size: 46px; font-weight: 900; }
+      .layer-note:last-child span { font-size: 58px; }
+
+      /* 四大法則：一欄一步，下面兩列是建立與戒除 */
+      .laws { display: grid; grid: 76px auto 1fr 1fr / 90px repeat(4, minmax(0, 1fr)); grid-auto-flow: column; gap: 24px 28px; }
+      .laws > b { align-self: center; color: var(--accent); }
+      .laws > b:first-child { grid-row: 3; }
+      .laws > b.quit { color: var(--c); }
+      .laws .step { display: flex; align-items: center; height: 100%; padding-left: 40px; background: var(--accent); color: var(--on-accent); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%); }
+      .laws h3 { font-family: var(--font-head); font-size: 46px; }
+      .laws .card { display: flex; align-items: center; padding: 24px 28px; border-left: 8px solid var(--c, var(--accent)); font-size: 34px; font-weight: 700; }
+
+      .formula { margin-top: 40px; padding: 36px 50px; border-radius: var(--radius); background: var(--accent-l); font-family: var(--font-head); font-size: 62px; font-weight: 900; }
+      .two-minutes .card { flex: 1; gap: 20px; }
+      .two-minutes .card.solid { flex: 1.2; }
+      .two-minutes h3 { font-family: var(--font-head); font-size: 48px; }
+      .two-minutes .card.solid h3 { font-size: 78px; white-space: nowrap; }
+      .talk .timer { font-size: 150px; }
+
+      /* 三十天打勾：第一格已經完成 */
+      .days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: day; }
+      .days li { display: grid; place-items: center; aspect-ratio: 1.05; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--sub); font-size: 36px; font-weight: 800; counter-increment: day; }
+      .days li::before { content: counter(day); }
+      .days .done { background: var(--accent); color: var(--on-accent); }
+      .days .done::before { content: "✓"; font-size: 72px; }
+    </style>
+  </head>
+  <body data-theme="mint" data-font="serif" data-look="soft" data-bg="none">
+    <!-- 整份範本：讀書會導讀（約 20 分鐘）：一句話 → 複利 → 系統與身分 → 四大法則 → 方法 → 討論
+         用法：複製這個檔案（留在 decks/ 裡，或搬到上一層並把 ../ 路徑改掉），再換成你的內容。
+         內容、數據、人名都是虛構的示意。講稿在每張的 data-notes，按 N 顯示。 -->
+    <div id="stage">
+      <section class="slide on-photo" data-notes="大家好，今天由我導讀《原子習慣》。">
+        <div class="photo bleed" data-b="0" data-fx="zoom"><img src="../assets/photos/open-book.jpg" alt="" /></div>
+        <div class="shade side"></div>
+        <div class="page middle">
+          <div class="kicker" data-b="0">讀書會 ・ 第 12 次聚會</div>
+          <h1 class="h-xl" data-b="0">原子習慣</h1>
+          <p class="subtitle" data-b="0" data-at="0.2">細微改變帶來巨大成就</p>
+          <p class="body-lg" data-b="0" data-at="0.4">James Clear 著</p>
+          <div class="team" data-b="0" data-at="0.6"><b>導讀人：黃怡君</b></div>
+        </div>
+        <div class="src" data-b="0">照片：Unsplash</div>
+      </section>
+      <section class="slide" data-notes="如果只能用一句話講完這本書，就是：不要只設目標，要設計系統。（按一下）作者是 James Clear，很適合常常下定決心、卻撐不過兩週的人。">
+        <div class="page between-y">
+          <div class="stack">
+            <div class="kicker" data-b="0">一句話讀完這本書</div>
+            <h1 class="h-xl" data-b="0">不要只設目標，<br />要<span class="em">設計系統</span>。</h1>
+          </div>
+          <div class="grid-3 facts">
+            <div data-b="1"><small>作者</small>James Clear</div>
+            <div data-b="1" data-at="0.15"><small>原文書名</small>Atomic Habits（2018）</div>
+            <div data-b="1" data-at="0.3"><small>適合的人</small>常常下定決心，卻撐不過兩週</div>
+          </div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>關於這本書</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）每天退步 1%，一年後只剩百分之三。（按一下）每天進步 1%，一年後是三十七點八倍。但注意，半年時才六倍，大部分的成長都在後半年，很多人在看到成果之前就放棄了。">
+        <div class="kicker" data-b="0">1% 的複利</div>
+        <h2 data-b="0">每天好 1%，一年後是 37.8 倍</h2>
+        <div class="fill split wide-left">
+          <figure data-chart="line">
+            <script type="application/json">
+              {
+                "labels": ["今天", "", "", "", "", "", "半年", "", "", "", "", "", "一年"],
+                "series": [
+                  {"values": [1.0, 1.35, 1.83, 2.48, 3.36, 4.54, 6.15, 8.32, 11.26, 15.24, 20.63, 27.92, 37.78], "beat": 2},
+                  {"values": [1.0, 0.74, 0.54, 0.4, 0.29, 0.22, 0.16, 0.12, 0.09, 0.06, 0.05, 0.03, 0.03], "color": "bad", "beat": 1}
+                ],
+                "smooth": true,
+                "unit": " 倍",
+                "notes": [{"at": "半年", "text": "半年才 6 倍", "beat": 2}]
+              }
+            </script>
+          </figure>
+          <div class="between-y">
+            <div data-b="2" data-fx="left"><span class="disp-num sm">37.8</span><p class="sub">每天進步 1%<br />1.01 的 365 次方</p></div>
+            <div class="quit" data-b="1" data-fx="left"><span class="disp-num sm">0.03</span><p class="sub">每天退步 1%<br />0.99 的 365 次方</p></div>
+          </div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>第一部 複利</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="（按一下）目標是跑完馬拉松、讀完二十本書。（按一下）系統是每週二四六跑步、每天睡前讀一頁。贏家和輸家的目標常常一樣，差別在有沒有系統。">
+        <div class="kicker" data-b="0">系統勝過目標</div>
+        <h2 data-b="0">贏家和輸家的目標一樣，差別在系統</h2>
+        <div class="fill grid-2 versus">
+          <div class="card" data-b="1"><h3>目標</h3><p class="sub">決定方向，但達成那天就停了</p><ul><li>跑完一場馬拉松</li><li>讀完 20 本書</li></ul></div>
+          <div class="card hl-card c1" data-b="2"><h3>系統</h3><p class="sub">決定進度，沒有終點，每天都在前進</p><ul><li>每週二、四、六早上跑步</li><li>每天睡前讀一頁</li></ul></div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>第一部 複利</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="作者把改變分成三層。最外層是結果。（按一下）中間是過程。（按一下）最裡面是身分。每一次行動，都是在為你想成為的人投票。">
+        <div class="kicker" data-b="0">身分認同</div>
+        <h2 data-b="0">真正的改變，從「我是誰」開始</h2>
+        <div class="fill split">
+          <figure data-chart="circles">
+            <script type="application/json">
+              {"items": ["結果", "過程", "身分"], "step": true}
+            </script>
+          </figure>
+          <div class="rows lined">
+            <div class="layer-note" data-b="0" data-fx="left"><b>結果 ・ 你得到什麼</b><span>「我想瘦五公斤」</span></div>
+            <div class="layer-note" data-b="1" data-fx="left"><b>過程 ・ 你做了什麼</b><span>「我每天走一萬步」</span></div>
+            <div class="layer-note" data-b="2" data-fx="left"><b>身分 ・ 你相信自己是誰</b><span>「我是會照顧身體的人」</span></div>
+          </div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>第二部 身分</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="習慣有四步：提示、渴望、回應、獎賞。（按一下）第一，讓提示顯而易見，例如把書放在枕頭上。想戒掉就反過來，把它藏起來。（按一下）第二，讓習慣有吸引力。（按一下）第三，讓行動輕而易舉。（按一下）第四，讓獎賞令人滿足。">
+        <div class="kicker" data-b="0">四大法則</div>
+        <h2 data-b="0">每個習慣都走過四步，每一步都能動手腳</h2>
+        <div class="fill laws">
+          <b data-b="0">建立</b>
+          <b class="quit" data-b="0">戒除</b>
+          <b class="step" data-b="1" data-fx="left">1　提示</b>
+          <h3 data-b="1">讓提示<br />顯而易見</h3>
+          <div class="card" data-b="1" data-at="0.2">書放在枕頭上</div>
+          <div class="card quit" data-b="1" data-at="0.4">把手機放到別的房間</div>
+          <b class="step" data-b="2" data-fx="left">2　渴望</b>
+          <h3 data-b="2">讓習慣<br />有吸引力</h3>
+          <div class="card" data-b="2" data-at="0.2">和喜歡的事綁在一起</div>
+          <div class="card quit" data-b="2" data-at="0.4">寫下戒掉的好處</div>
+          <b class="step" data-b="3" data-fx="left">3　回應</b>
+          <h3 data-b="3">讓行動<br />輕而易舉</h3>
+          <div class="card" data-b="3" data-at="0.2">先做兩分鐘</div>
+          <div class="card quit" data-b="3" data-at="0.4">增加步驟，例如登出帳號</div>
+          <b class="step" data-b="4" data-fx="left">4　獎賞</b>
+          <h3 data-b="4">讓獎賞<br />令人滿足</h3>
+          <div class="card" data-b="4" data-at="0.2">在月曆上打勾</div>
+          <div class="card quit" data-b="4" data-at="0.4">找人監督，失敗要請客</div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>第三部 四大法則</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="第一個方法叫習慣堆疊。（按一下）倒好咖啡之後，讀一頁書。（按一下）坐上捷運之後，背五個單字。（按一下）刷完牙之後，寫一句感謝。">
+        <div class="kicker" data-b="0">習慣堆疊</div>
+        <h2 data-b="0">把新習慣，接在舊習慣後面</h2>
+        <p class="formula" data-b="0">在我<span class="em">（舊習慣）</span>之後，我會<span class="em">（新習慣）</span>。</p>
+        <div class="fill pairs">
+          <div class="card item" data-b="1" data-fx="left"><b>倒好早上的咖啡</b></div>
+          <i data-icon="arrow" class="em" data-b="1" data-at="0.2"></i>
+          <div class="card item solid" data-b="1" data-fx="left" data-at="0.4"><b>讀一頁書</b></div>
+          <div class="card item" data-b="2" data-fx="left"><b>坐上捷運</b></div>
+          <i data-icon="arrow" class="em" data-b="2" data-at="0.2"></i>
+          <div class="card item solid" data-b="2" data-fx="left" data-at="0.4"><b>背五個單字</b></div>
+          <div class="card item" data-b="3" data-fx="left"><b>刷完牙</b></div>
+          <i data-icon="arrow" class="em" data-b="3" data-at="0.2"></i>
+          <div class="card item solid" data-b="3" data-fx="left" data-at="0.4"><b>寫一句今天的感謝</b></div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>第四部 方法</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="第二個方法是兩分鐘法則。（按一下）想讀一小時，先讀一頁就好。（按一下）想跑三公里，先穿上跑鞋。（按一下）想整理房間，先收一件衣服。重點是先出現，再求做好。">
+        <div class="kicker" data-b="0">兩分鐘法則</div>
+        <h2 data-b="0">新習慣的第一版，要小到不可能失敗</h2>
+        <div class="fill grid-3 two-minutes">
+          <div class="stack">
+            <div class="card middle" data-b="0" data-at="0.0"><small>原本想做</small><h3>每天讀書一小時</h3></div>
+            <div class="card middle solid" data-b="1"><small>兩分鐘版本</small><h3>讀一頁</h3></div>
+          </div>
+          <div class="stack">
+            <div class="card middle" data-b="0" data-at="0.1"><small>原本想做</small><h3>跑三公里</h3></div>
+            <div class="card middle solid" data-b="2"><small>兩分鐘版本</small><h3>穿上跑鞋</h3></div>
+          </div>
+          <div class="stack">
+            <div class="card middle" data-b="0" data-at="0.2"><small>原本想做</small><h3>整理整個房間</h3></div>
+            <div class="card middle solid" data-b="3"><small>兩分鐘版本</small><h3>收一件衣服</h3></div>
+          </div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>第四部 方法</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide on-photo" data-notes="書裡我最喜歡的一句話：你不會升到目標的高度，只會落到系統的水準。">
+        <div class="photo bleed" data-b="0"><img src="../assets/photos/mountains.jpg" alt="" /></div>
+        <div class="shade flat"></div>
+        <div class="page middle center">
+          <p class="quote" data-b="0" data-fx="blur">你不會升到目標的高度，<br />只會落到系統的水準。</p>
+          <p class="sub" data-b="0" data-at="0.6">James Clear，《原子習慣》（導讀人自譯）</p>
+        </div>
+      </section>
+      <section class="slide" data-notes="接下來分組討論十分鐘，畫面上有三個問題。結束後每組分享一題。">
+        <div class="kicker" data-b="0">討論</div>
+        <h2 data-b="0">三個問題，三到四人一組</h2>
+        <div class="fill split wide-left talk">
+          <div class="rows lined">
+            <div class="item lg" data-b="0" data-fx="left"><span class="disp-num sm">1</span><div><b>你想成為什麼樣的人？</b><span class="sub">用「我是一個＿＿的人」造句</span></div></div>
+            <div class="item lg" data-b="0" data-fx="left" data-at="0.15"><span class="disp-num sm">2</span><div><b>哪個舊習慣可以拿來堆疊？</b><span class="sub">挑一件你每天一定會做的事</span></div></div>
+            <div class="item lg" data-b="0" data-fx="left" data-at="0.3"><span class="disp-num sm">3</span><div><b>你的兩分鐘版本是什麼？</b><span class="sub">說出來，請旁邊的人幫你檢查夠不夠小</span></div></div>
+          </div>
+          <div class="card solid middle center" data-b="0" data-at="0.4"><b>討論時間</b><div class="timer" data-timer="600">10:00</div><span>結束後每組分享一題</span></div>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>討論</span></div>
+        <div class="pg"></div>
+      </section>
+      <section class="slide" data-notes="最後，送大家一張三十天的月曆。從今天開始，打第一個勾。下次聚會帶來分享。">
+        <div class="page split mid">
+          <div class="middle">
+            <h1 data-b="0">從今天<br />開始，<br />打第一個勾。</h1>
+            <p class="sub body-lg" data-b="0" data-at="0.3">下次聚會，帶著你的月曆來</p>
+          </div>
+          <ol class="days" data-b="0" data-fx="pop" data-at="0.4">
+            <li class="done"></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+          </ol>
+        </div>
+        <div class="spine"><span>原子習慣 ・ 導讀</span><span>下次見</span></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

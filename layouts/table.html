@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：表格</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="comparison-table" data-name="比較表" data-fits="3-4"
+        data-tags="比較 方案 多面向"
+        data-use="多個面向的比較。重點欄位用 .hl 上色。按一下出現結論。"
+        data-notes="兩種做法比較起來……（按一下）所以我們建議結合兩者。">
+        <div class="kicker" data-b="0">03 方案</div>
+        <h2 data-b="0">比較表：重點欄位用重點色</h2>
+        <div class="fill">
+          <table class="cmp" data-b="0" data-fx="pop">
+            <tr><th></th><th>方案 A：供給面</th><th class="hl">方案 B：需求面</th></tr>
+            <tr><td>見效速度</td><td>慢（數年）</td><td class="hl">快（數月）</td></tr>
+            <tr><td>長期效果</td><td>持久</td><td class="hl">常是暫時的</td></tr>
+            <tr><td>主要風險</td><td>等待期間落差持續</td><td class="hl">浪費與替代效果</td></tr>
+          </table>
+        </div>
+        <div class="callout" data-b="1" data-fx="up">結論：短期用 B 爭取時間，長期用 A 解決根本</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="data-table" data-name="資料表＋內嵌長條" data-fits="6"
+        data-tags="精確 數字 長條"
+        data-use="需要精確數字時用表格，但加上內嵌長條讓大小一眼可比。"
+        data-notes="（按一下）">
+        <div class="kicker" data-b="0">Detail</div>
+        <h2 data-b="0">花蓮用戶最少，但成長最快</h2>
+        <div class="fill">
+        <table class="data lg" data-bar-beat="1" data-b="0">
+          <tr><th>縣市</th><th class="n">用戶數</th><th class="wide"></th><th class="n">年成長</th><th class="n">滿意度</th></tr>
+          <tr><td><b>臺北市</b></td><td class="n">412</td><td data-bar="412"></td><td class="n up">18.2%</td><td class="n">92</td></tr>
+          <tr><td><b>新北市</b></td><td class="n">386</td><td data-bar="386"></td><td class="n up">15.6%</td><td class="n">88</td></tr>
+          <tr><td><b>臺中市</b></td><td class="n">298</td><td data-bar="298"></td><td class="n up">21.4%</td><td class="n">85</td></tr>
+          <tr><td><b>臺南市</b></td><td class="n">214</td><td data-bar="214"></td><td class="n up">12.1%</td><td class="n">79</td></tr>
+          <tr><td><b>高雄市</b></td><td class="n">276</td><td data-bar="276"></td><td class="n up">9.8%</td><td class="n">81</td></tr>
+          <tr class="hl"><td><b>花蓮縣</b></td><td class="n">64</td><td data-bar="64"></td><td class="n up">34.5%</td><td class="n">74</td></tr>
+        </table>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為真實數據並附來源</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="pricing" data-name="方案價格卡" data-fits="3"
+        data-tags="價格 方案 收費"
+        data-use="三個方案並排，推薦的那張放大、加邊框與標籤。"
+        data-notes="免費版……（按一下）教師版……（按一下）">
+        <div class="kicker" data-b="0">Pricing</div>
+        <h2 data-b="0">三種方案</h2>
+        <div class="fill grid-3 prices">
+          <div class="card price" data-b="0" data-fx="up">
+            <h3>免費</h3>
+            <div class="amt">$0 <small>/ 月</small></div>
+            <p class="sub">個人體驗</p>
+            <ul><li>3 門課</li><li>基本題型</li><li>學習紀錄</li></ul>
+          </div>
+          <div class="card price best" data-b="1" data-fx="up">
+            <span class="ribbon">最受歡迎</span>
+            <h3>教師</h3>
+            <div class="amt">$290 <small>/ 月</small></div>
+            <p class="sub">每月・每位老師</p>
+            <ul><li>無限課程</li><li>全部 12 種題型</li><li>AI 備課助理</li><li>班級報告</li></ul>
+          </div>
+          <div class="card price" data-b="2" data-fx="up">
+            <h3>學校</h3>
+            <div class="amt">洽詢</div>
+            <p class="sub">全校授權</p>
+            <ul><li>教師版全部功能</li><li>校務後台</li><li>教師研習</li><li>專人支援</li></ul>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="feature-matrix" data-name="功能比較表" data-fits="5"
+        data-tags="競品 功能 比較 勾選"
+        data-use="和競品逐項比較；自己那欄上底色，用 ✓ △ ✕ 而不是文字。"
+        data-notes="第一項……">
+        <div class="kicker" data-b="0">Comparison</div>
+        <h2 data-b="0">唯一四項都做到的方案</h2>
+        <div class="fill">
+          <table class="matrix">
+            <tr><th></th><th class="us em">本系統</th><th>線上影音課</th><th>補習班</th><th>家教</th></tr>
+            <tr data-b="1" data-fx="left"><td><b>依程度個人化</b></td><td class="us"><span class="yes"></span></td><td><span class="no"></span></td><td><span class="part"></span></td><td><span class="yes"></span></td></tr>
+            <tr data-b="2" data-fx="left"><td><b>互動題型</b></td><td class="us"><span class="yes"></span></td><td><span class="part"></span></td><td><span class="no"></span></td><td><span class="no"></span></td></tr>
+            <tr data-b="3" data-fx="left"><td><b>即時批改</b></td><td class="us"><span class="yes"></span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="part"></span></td></tr>
+            <tr data-b="4" data-fx="left"><td><b>老師可編輯</b></td><td class="us"><span class="yes"></span></td><td><span class="no"></span></td><td><span class="yes"></span></td><td><span class="no"></span></td></tr>
+            <tr data-b="5" data-fx="left"><td><b>每月費用</b></td><td class="us"><b>$290</b></td><td><b>$599</b></td><td><b>$2,400</b></td><td><b>$4,800</b></td></tr>
+          </table>
+        </div>
+        <div class="mark-key" data-b="0"><span class="yes"></span>有<span class="part"></span>部分<span class="no"></span>沒有</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="status-report" data-name="專案燈號" data-fits="3-6"
+        data-tags="週報 月報 進度 狀態 紅黃綠燈 RAG"
+        data-use="每週或每月的進度報告：一列一個專案，用紅黃綠燈表示狀態。先看紅燈。"
+        data-notes="大部分正常……（按一下）需要大家注意的是……">
+        <div class="kicker" data-b="0">Status Report</div>
+        <h2 data-b="0">五個專案中，一個需要今天處理</h2>
+        <div class="fill">
+          <table class="matrix tight">
+            <thead><tr><th>專案</th><th>狀態</th><th>進度</th><th>本週完成</th><th>下週要做</th></tr></thead>
+            <tbody>
+              <tr class="us"><td>會員系統改版</td><td><i class="light bad"></i></td><td>45%</td><td>登入流程重寫</td><td>等第三方金流回覆</td></tr>
+              <tr><td>說明中心</td><td><i class="light warn"></i></td><td>60%</td><td>文章 32 篇</td><td>補上影片教學</td></tr>
+              <tr><td>資料平台</td><td><i class="light ok"></i></td><td>80%</td><td>報表上線</td><td>權限設定</td></tr>
+              <tr><td>品牌網站</td><td><i class="light ok"></i></td><td>92%</td><td>視覺定稿</td><td>上線檢查</td></tr>
+              <tr><td>教育訓練</td><td><i class="light ok"></i></td><td>100%</td><td>三梯次完成</td><td>結案</td></tr>
+            </tbody>
+          </table>
+          <div class="keys-row" data-b="0"><span><i class="light ok"></i>照計畫</span><span><i class="light warn"></i>有風險，可自行處理</span><span><i class="light bad"></i>卡住，需要協助</span></div>
+        </div>
+        <div class="callout left" data-b="1">會員系統：金流商延後兩週，請業務主管今天協助聯繫</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="raci" data-name="權責分工表 RACI" data-fits="4-6"
+        data-tags="RACI 分工 責任 誰負責 專案"
+        data-use="每件事誰執行、誰負最後責任、要問誰、要告訴誰。每一列只能有一個 A。"
+        data-notes="每一列只有一個 A……">
+        <div class="kicker" data-b="0">RACI</div>
+        <h2 data-b="0">每件事只有一個人負最後責任</h2>
+        <div class="fill">
+          <table class="matrix">
+            <thead><tr><th>工作</th><th>專案經理</th><th>設計</th><th>工程</th><th>行銷</th><th>主管</th></tr></thead>
+            <tbody>
+              <tr><td>需求確認</td><td><b class="raci a">A</b></td><td><b class="raci r">R</b></td><td><b class="raci c">C</b></td><td><b class="raci c">C</b></td><td><b class="raci i">I</b></td></tr>
+              <tr><td>介面設計</td><td><b class="raci a">A</b></td><td><b class="raci r">R</b></td><td><b class="raci c">C</b></td><td><b class="raci c">C</b></td><td></td></tr>
+              <tr><td>系統開發</td><td><b class="raci a">A</b></td><td><b class="raci c">C</b></td><td><b class="raci r">R</b></td><td></td><td><b class="raci i">I</b></td></tr>
+              <tr><td>上線宣傳</td><td><b class="raci c">C</b></td><td></td><td><b class="raci i">I</b></td><td><b class="raci r">R</b></td><td><b class="raci a">A</b></td></tr>
+              <tr><td>成效報告</td><td><b class="raci r">R</b></td><td><b class="raci i">I</b></td><td></td><td><b class="raci c">C</b></td><td><b class="raci a">A</b></td></tr>
+            </tbody>
+          </table>
+          <div class="keys-row" data-b="0"><span><b class="raci r">R</b>動手做</span><span><b class="raci a">A</b>負最後責任</span><span><b class="raci c">C</b>事前要問</span><span><b class="raci i">I</b>事後要告知</span></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="risk-register" data-name="風險登記表" data-fits="3-6"
+        data-tags="風險 因應 負責人 追蹤 合規"
+        data-use="每個風險的等級、因應方式、負責人和檢查日期。"
+        data-notes="我們把風險都登記下來，每一項都有負責人……">
+        <div class="kicker" data-b="0">Risk Register</div>
+        <h2 data-b="0">每個風險都有負責人和檢查日</h2>
+        <div class="fill">
+          <table class="data">
+            <thead><tr><th>風險</th><th>等級</th><th>怎麼預防</th><th>發生了怎麼辦</th><th>負責人</th><th class="n">下次檢查</th></tr></thead>
+            <tbody>
+              <tr><td><b>個資外洩</b></td><td><span class="tag bad">高</span></td><td>權限分級、加密</td><td>72 小時內通報</td><td>資安組</td><td class="n">12/20</td></tr>
+              <tr><td><b>系統當機</b></td><td><span class="tag bad">高</span></td><td>雙機備援</td><td>切到備援站</td><td>維運組</td><td class="n">12/22</td></tr>
+              <tr><td><b>供應商斷貨</b></td><td><span class="tag c3">中</span></td><td>兩家供應商</td><td>動用安全庫存</td><td>採購組</td><td class="n">01/05</td></tr>
+              <tr><td><b>匯率波動</b></td><td><span class="tag c3">中</span></td><td>分批換匯</td><td>調整報價</td><td>財務組</td><td class="n">01/10</td></tr>
+              <tr><td><b>活動遇雨</b></td><td><span class="tag ok">低</span></td><td>預訂室內場地</td><td>前一天改場地</td><td>活動組</td><td class="n">02/01</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="weighted-scores" data-name="加權評分表" data-fits="3-5"
+        data-tags="決策 選擇 評估 廠商 比較 評分"
+        data-use="幾個選項用同一組標準打分數，重要的標準權重高；最高分的欄位上色。"
+        data-notes="我們用四個標準……（按一下）所以建議選……">
+        <div class="kicker" data-b="0">Evaluation</div>
+        <h2 data-b="0">用四個標準評分，B 廠商最適合</h2>
+        <div class="fill">
+          <table class="matrix">
+            <thead><tr><th>標準</th><th>權重</th><th>A 廠商</th><th class="us">B 廠商</th><th>C 廠商</th></tr></thead>
+            <tbody>
+              <tr><td>功能符合需求</td><td>40%</td><td>3</td><td class="us">5</td><td>4</td></tr>
+              <tr><td>三年總成本</td><td>30%</td><td>5</td><td class="us">3</td><td>2</td></tr>
+              <tr><td>導入時間</td><td>20%</td><td>4</td><td class="us">4</td><td>3</td></tr>
+              <tr><td>售後服務</td><td>10%</td><td>2</td><td class="us">5</td><td>4</td></tr>
+              <tr><td><b>加權總分</b></td><td>100%</td><td><b>3.7</b></td><td class="us"><b class="em">4.2</b></td><td><b>3.2</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout" data-b="1">建議選 B：成本不是最低，但功能差距最大</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="action-items" data-name="待辦追蹤表" data-fits="3-6"
+        data-tags="行動 負責人 期限 會議 結論 action"
+        data-use="會議結束前的最後一頁：誰、在什麼時候之前、完成什麼。沒有名字和日期就不算待辦。"
+        data-notes="散會前確認一次……">
+        <div class="kicker" data-b="0">Action Items</div>
+        <h2 data-b="0">散會前確認：誰、什麼時候、做什麼</h2>
+        <div class="fill">
+          <table class="data lg">
+            <thead><tr><th>要完成的事</th><th>負責人</th><th>期限</th><th>狀態</th></tr></thead>
+            <tbody>
+              <tr><td><b>聯絡金流商，確認新時程</b></td><td>林大同</td><td>12/11（五）</td><td><span class="tag bad">逾期</span></td></tr>
+              <tr><td><b>整理客服前 20 大問題</b></td><td>陳小華</td><td>12/18（五）</td><td><span class="tag c3">進行中</span></td></tr>
+              <tr><td><b>提出第二階段預算</b></td><td>王小明</td><td>12/22（二）</td><td><span class="tag c3">進行中</span></td></tr>
+              <tr><td><b>訂下次會議室</b></td><td>張美玲</td><td>12/15（二）</td><td><span class="tag ok">完成</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout left" data-b="0">下次會議：12/22（二）14:00，只看這張表</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="income-statement" data-name="損益表" data-fits="6-9"
+        data-tags="財務 財報 營收 成本 毛利 淨利"
+        data-use="簡化的損益表：只留聽眾需要的列，小計加粗，最後一列上色；右邊寫解讀。"
+        data-notes="營收成長……（按一下）毛利率……">
+        <div class="kicker" data-b="0">Income Statement</div>
+        <h2 data-b="0">營收成長 28%，淨利成長一倍</h2>
+        <div class="fill split wide-left">
+          <div>
+            <table class="data ledger">
+              <thead><tr><th>萬元</th><th class="n">2025</th><th class="n">2026</th><th class="n">變化</th></tr></thead>
+              <tbody>
+                <tr class="total"><td>營業收入</td><td class="n">5,200</td><td class="n">6,650</td><td class="n"><span class="up">28%</span></td></tr>
+                <tr class="in"><td>營業成本</td><td class="n">2,860</td><td class="n">3,390</td><td class="n">+19%</td></tr>
+                <tr class="total"><td>營業毛利</td><td class="n">2,340</td><td class="n">3,260</td><td class="n"><span class="up">39%</span></td></tr>
+                <tr class="in"><td>人事費用</td><td class="n">1,120</td><td class="n">1,400</td><td class="n">+25%</td></tr>
+                <tr class="in"><td>行銷費用</td><td class="n">560</td><td class="n">610</td><td class="n">+9%</td></tr>
+                <tr class="in"><td>其他費用</td><td class="n">240</td><td class="n">330</td><td class="n">+38%</td></tr>
+                <tr class="total em"><td>營業淨利</td><td class="n">420</td><td class="n">920</td><td class="n"><span class="up">119%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left"><h3>毛利率 45% → 49%</h3><p class="sub">伺服器改用新方案，單位成本下降</p></div>
+            <div class="card" data-b="2" data-fx="left"><h3>人事增加 25%</h3><p class="sub">業務團隊多 3 人，低於營收成長</p></div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例數據，請替換為實際報表</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="budget" data-name="預算與實際" data-fits="4-6"
+        data-tags="預算 執行率 花費 差異 財務"
+        data-use="每個項目的預算、實際花費和差異；長條是實際金額，超支用紅色標出。"
+        data-notes="整體沒有超支……（按一下）唯一超出的是……">
+        <div class="kicker" data-b="0">Budget vs Actual</div>
+        <h2 data-b="0">總額在預算內，只有廣告超支</h2>
+        <div class="fill">
+          <table class="data tight" data-bar-beat="0">
+            <thead><tr><th>項目</th><th class="n">預算</th><th class="n">實際</th><th class="wide">實際花費（萬元）</th><th class="n">差異</th></tr></thead>
+            <tbody>
+              <tr><td><b>場地</b></td><td class="n">120</td><td class="n">112</td><td data-bar="112"></td><td class="n"><span class="tag ok">省 8</span></td></tr>
+              <tr><td><b>設備</b></td><td class="n">90</td><td class="n">84</td><td data-bar="84"></td><td class="n"><span class="tag ok">省 6</span></td></tr>
+              <tr class="hl"><td><b>廣告</b></td><td class="n">60</td><td class="n">78</td><td data-bar="78"></td><td class="n"><span class="tag bad">超 18</span></td></tr>
+              <tr><td><b>餐飲</b></td><td class="n">45</td><td class="n">41</td><td data-bar="41"></td><td class="n"><span class="tag ok">省 4</span></td></tr>
+              <tr><td><b>印刷</b></td><td class="n">20</td><td class="n">17</td><td data-bar="17"></td><td class="n"><span class="tag ok">省 3</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout left" data-b="1">合計 332／335 萬元。廣告多花 18 萬，換來報名人數多 40%</div>
+        <div class="src" data-b="0">範例數據，請替換為實際預算</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="project-charter" data-name="專案一頁說明" data-fits="6-8"
+        data-tags="專案章程 啟動 kickoff 目標 預算 團隊"
+        data-use="專案啟動會議用：為什麼做、做到什麼程度、多少錢、誰負責，一頁寫完。"
+        data-notes="這張是整個專案的摘要……">
+        <div class="kicker" data-b="0">Project Charter</div>
+        <h2 data-b="0">線上報名系統：十週、80 萬元、四個人</h2>
+        <div class="fill grid-2">
+          <dl class="card fields">
+            <div><dt>為什麼</dt><dd>人工報名每場花 12 小時<span class="sub">去年漏掉 37 位付款者</span></dd></div>
+            <div><dt>目標</dt><dd>報名到確認全自動</dd></div>
+            <div><dt>成功標準</dt><dd>人工時間減少 80%</dd></div>
+            <div><dt>不包含</dt><dd>手機 App、座位選擇</dd></div>
+          </dl>
+          <dl class="card fields">
+            <div><dt>時程</dt><dd>2026/10/01 – 12/10<span class="sub">10 週，每兩週展示一次</span></dd></div>
+            <div><dt>預算</dt><dd>80 萬元</dd></div>
+            <div><dt>負責人</dt><dd>王小明</dd></div>
+            <div><dt>團隊</dt><dd>設計 1、工程 2、測試 1</dd></div>
+          </dl>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="rubric" data-name="評分規準" data-fits="3-5"
+        data-tags="rubric 評分 標準 作業 評量 等級"
+        data-use="作業或報告怎麼打分數：每個面向各等級的具體描述。"
+        data-notes="評分看四個面向……">
+        <div class="kicker" data-b="0">Rubric</div>
+        <h2 data-b="0">報告怎麼打分數，先講清楚</h2>
+        <div class="fill">
+          <table class="matrix roomy">
+            <thead><tr><th>面向</th><th>占比</th><th class="us">優秀</th><th>合格</th><th>待加強</th></tr></thead>
+            <tbody>
+              <tr><td>內容</td><td>40%</td><td class="us">論點清楚，每點有證據</td><td>有論點，證據不足</td><td>只有資料，沒有論點</td></tr>
+              <tr><td>資料來源</td><td>20%</td><td class="us">5 筆以上，格式正確</td><td>3–4 筆</td><td>少於 3 筆或沒有註明</td></tr>
+              <tr><td>口頭表達</td><td>20%</td><td class="us">不看稿，時間剛好</td><td>偶爾看稿</td><td>整段照唸</td></tr>
+              <tr><td>投影片</td><td>20%</td><td class="us">一頁一個重點</td><td>文字稍多</td><td>整頁都是字</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="event-info" data-name="活動資訊" data-fits="4-5"
+        data-tags="活動 報名 時間 地點 費用 講座 說明會"
+        data-use="時間、地點、費用、怎麼報名，右邊放 QR code。"
+        data-notes="活動在……掃描右邊報名……">
+        <div class="kicker" data-b="0">Join Us</div>
+        <h2 data-b="0">週末手作課：自己做一個木頭書架</h2>
+        <div class="fill split wide-left">
+          <dl class="fields">
+            <div data-b="0" data-fx="left"><dt>時間</dt><dd>12/20（日）13:30–17:00</dd></div>
+            <div data-b="0" data-fx="left"><dt>地點</dt><dd>社區活動中心 1 樓<span class="sub">捷運站 2 號出口走路 5 分鐘</span></dd></div>
+            <div data-b="0" data-fx="left"><dt>費用</dt><dd>800 元，含材料<span class="sub">兩人同行各 700 元</span></dd></div>
+            <div data-b="0" data-fx="left"><dt>對象</dt><dd>12 歲以上，不需要經驗</dd></div>
+            <div data-b="0" data-fx="left"><dt>名額</dt><dd>16 人，額滿為止</dd></div>
+          </dl>
+          <div class="qr" data-b="0" data-fx="pop"><img src="../assets/qr-sample.svg" alt="報名表的 QR code" />掃描報名</div>
+        </div>
+        <div class="src" data-b="0">QR code 為示意，請換成自己的</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="menu" data-name="菜單／價目表" data-fits="6-8"
+        data-tags="菜單 價目表 價格 服務項目 餐廳 商品"
+        data-use="項目和價錢中間用點線連起來，左右兩欄。餐廳、美髮、課程費用都適用。"
+        data-notes="我們的招牌是……">
+        <div class="kicker" data-b="0">Menu</div>
+        <h2 data-b="0">今天的菜單</h2>
+        <div class="fill split wide-gap">
+          <div class="price-list c1" data-b="0" data-fx="up">
+            <span class="tag">主餐</span>
+            <div><span>番茄燉牛肉</span><b>320</b><span class="sub">慢煮四小時，附麵包</span></div>
+            <div><span>鹽烤鯖魚定食</span><b>280</b><span class="sub">附三樣小菜與湯</span></div>
+            <div><span>松露野菇燉飯</span><b>300</b><span class="sub">素食</span></div>
+            <div><span>起司漢堡排</span><b>290</b></div>
+          </div>
+          <div class="price-list c2" data-b="0" data-fx="up">
+            <span class="tag">飲料甜點</span>
+            <div><span>手沖咖啡</span><b>150</b><span class="sub">每週換豆子</span></div>
+            <div><span>柚子氣泡飲</span><b>130</b></div>
+            <div><span>焦糖布丁</span><b>90</b><span class="sub">每天限量 20 個</span></div>
+            <div><span>巴斯克乳酪蛋糕</span><b>160</b></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="specs" data-name="產品規格" data-fits="5-7"
+        data-tags="規格 產品 型號 尺寸 重量 開箱 介紹"
+        data-use="左邊產品照，右邊規格表；重要的那一項用強調色。"
+        data-notes="這是規格……（按一下）最特別的是……">
+        <div class="photo bleed-left"><img src="../assets/photos/camera.jpg" alt="相機" /></div>
+        <div class="kicker" data-b="0">Specs</div>
+        <h2 data-b="0">口袋大小，拍得到星星</h2>
+        <dl class="fill fields">
+          <div data-b="0" data-fx="left"><dt>重量</dt><dd>298 克</dd></div>
+          <div data-b="0" data-fx="left"><dt>尺寸</dt><dd>11.2 × 6.4 × 3.5 公分</dd></div>
+          <div data-b="0" data-fx="left"><dt>感光元件</dt><dd>一吋，2,000 萬畫素<span class="sub">是一般手機的 4 倍大</span></dd></div>
+          <div data-b="0" data-fx="left"><dt>電池</dt><dd>可拍 420 張</dd></div>
+          <div data-b="0" data-fx="left"><dt>防水</dt><dd>水深 10 公尺</dd></div>
+        </dl>
+        <div class="callout" data-b="1">上市價 18,900 元・12/25 開賣</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="literature-table" data-name="文獻比較表" data-fits="4"
+        data-tags="文獻 缺口"
+        data-use="整理過去研究做了什麼、缺什麼；最後一列是本研究，凸顯補上的缺口。"
+        data-notes="過去研究……（按一下）本研究……">
+        <div class="kicker" data-b="0">Literature</div>
+        <h2 data-b="0">過去研究沒有同時做到這三點</h2>
+        <div class="fill">
+          <table class="matrix">
+            <thead><tr><th>研究</th><th>介入方式</th><th>對象</th><th>個人化</th><th>自動化</th><th>實證成效</th></tr></thead>
+            <tbody>
+              <tr data-b="0"><td>Bloom (1984)</td><td>一對一家教</td><td>大學</td><td><i class="yes"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
+              <tr data-b="0"><td>Kulik &amp; Fletcher (2016)</td><td>智慧家教系統</td><td>K–12</td><td><i class="yes"></i></td><td><i class="yes"></i></td><td><i class="no"></i></td></tr>
+              <tr data-b="0"><td>Chen et al. (2024)</td><td>LLM 回饋</td><td>高中</td><td><i class="no"></i></td><td><i class="yes"></i></td><td><i class="part"></i></td></tr>
+              <tr class="us" data-b="1"><td>本研究</td><td>LLM 生成教材</td><td>國中</td><td><i class="yes"></i></td><td><i class="yes"></i></td><td><i class="yes"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="src" data-b="0">示意：文獻名稱與內容僅示範表格格式，請換成實際引用</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="experiment-design" data-name="實驗設計" data-fits="2"
+        data-tags="實驗設計 組別 前測 後測"
+        data-use="準實驗設計：兩組都做前測與後測，只有實驗組接受介入；用表格呈現 O X O。"
+        data-notes="實驗組……對照組……（按一下）">
+        <div class="kicker" data-b="0">Design</div>
+        <h2 data-b="0">準實驗設計：前後測、不等組</h2>
+        <div class="fill middle">
+          <table class="matrix">
+            <thead><tr><th>組別</th><th>人數</th><th>前測</th><th>介入（8 週）</th><th>後測</th></tr></thead>
+            <tbody>
+              <tr class="us"><td>實驗組</td><td>158</td><td>O₁</td><td><b class="em">X　AI 生成教材</b></td><td>O₂</td></tr>
+              <tr><td>對照組</td><td>154</td><td>O₃</td><td>—　傳統教材</td><td>O₄</td></tr>
+            </tbody>
+          </table>
+          <div class="grid-3">
+            <div class="card" data-b="1" data-fx="up"><h3>為什麼不隨機</h3><p class="sub">以班級為單位分派，避免同班互相影響</p></div>
+            <div class="card" data-b="1" data-fx="up"><h3>怎麼控制差異</h3><p class="sub">前測當共變數，用 ANCOVA 校正起點</p></div>
+            <div class="card" data-b="1" data-fx="up"><h3>同一位老師</h3><p class="sub">兩組由相同老師授課，排除教師效果</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="sample-table" data-name="樣本描述" data-fits="4-6"
+        data-tags="樣本 受試者 三線表"
+        data-use="受試者的基本資料；學術三線表格式（只有上、下、表頭三條線）。"
+        data-notes="兩組的基本資料……（按一下）前測沒有差異……">
+        <div class="kicker" data-b="0">Participants</div>
+        <h2 data-b="0">兩組在介入前沒有顯著差異</h2>
+        <div class="fill split wide-left">
+          <table class="stats">
+            <thead><tr><th>變項</th><th>類別</th><th>實驗組 (n = 158)</th><th>對照組 (n = 154)</th></tr></thead>
+            <tbody>
+              <tr><td>性別</td><td>男</td><td>82 (51.9%)</td><td>79 (51.3%)</td></tr>
+              <tr><td></td><td>女</td><td>76 (48.1%)</td><td>75 (48.7%)</td></tr>
+              <tr><td>年級</td><td>八年級</td><td>158 (100%)</td><td>154 (100%)</td></tr>
+              <tr><td>前測分數</td><td>M (SD)</td><td>61.4 (13.2)</td><td>60.8 (12.9)</td></tr>
+              <tr><td>每週上網時數</td><td>M (SD)</td><td>9.6 (4.1)</td><td>9.9 (4.4)</td></tr>
+            </tbody>
+          </table>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left">
+              <h3>起點相同</h3>
+              <p class="sub">前測 t = 0.41, p = .68，兩組沒有顯著差異。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例：研究內容與數據皆為虛構，僅示範版面</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="statistics-table" data-name="統計結果表" data-fits="3-4"
+        data-tags="統計 p值 顯著 ANCOVA"
+        data-use="推論統計（ANCOVA、t 檢定、迴歸）結果；顯著的 p 值用重點色，旁邊用白話解釋。"
+        data-notes="這是共變數分析的結果……（按一下）白話來說……">
+        <div class="kicker" data-b="0">Results</div>
+        <h2 data-b="0">控制前測後，實驗組成績顯著較高</h2>
+        <div class="fill split wide-left">
+          <table class="stats">
+            <thead><tr><th>變異來源</th><th>SS</th><th>df</th><th>F</th><th>p</th><th>Cohen's d</th></tr></thead>
+            <tbody>
+              <tr><td>前測（共變數）</td><td>8,412.3</td><td>1</td><td>61.8</td><td>&lt; .001</td><td>—</td></tr>
+              <tr><td>組別</td><td>1,264.7</td><td>1</td><td>9.29</td><td><b class="em">.002</b></td><td>0.29</td></tr>
+              <tr><td>組別 × 先備能力</td><td>702.1</td><td>1</td><td>5.16</td><td><b class="em">.024</b></td><td>0.21</td></tr>
+              <tr><td>誤差</td><td>41,520.6</td><td>305</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left">
+              <h3>白話來說</h3>
+              <p class="sub">起點相同時，用 AI 教材的學生平均多 4.1 分。</p>
+            </div>
+            <div class="card" data-b="1" data-fx="left" data-at="0.2">
+              <h3>效果量 0.29</h3>
+              <p class="sub">屬於小到中等的效果，和一般教學介入相當。</p>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-b="0">範例：研究內容與數據皆為虛構，僅示範版面</div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="case-report" data-name="病例報告" data-fits="5-6"
+        data-tags="醫學 病人 病例 臨床 護理 檢驗 診斷"
+        data-use="左邊病人基本資料與主訴，右邊檢驗數值；超出範圍的用紅色標出，最後出診斷。"
+        data-notes="58 歲男性……（按一下）檢驗發現……（按一下）">
+        <div class="kicker" data-b="0">Case Report</div>
+        <h2 data-b="0">58 歲男性，胸悶三天</h2>
+        <div class="fill split">
+          <dl class="fields">
+            <div data-b="0"><dt>主訴</dt><dd>胸悶、走路會喘，三天</dd></div>
+            <div data-b="0"><dt>病史</dt><dd>高血壓 10 年，抽菸 30 年</dd></div>
+            <div data-b="0"><dt>用藥</dt><dd>降血壓藥，每天一顆</dd></div>
+            <div data-b="0"><dt>生命徵象</dt><dd>血壓 158/96，心跳 104<span class="sub">血氧 93%，體溫 36.8°C</span></dd></div>
+          </dl>
+          <div data-b="1" data-fx="up">
+            <table class="data">
+              <thead><tr><th>檢驗</th><th class="n">數值</th><th class="n">參考範圍</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td><b>Troponin I</b></td><td class="n"><b class="bad tone">2.40</b></td><td class="n">&lt; 0.04</td></tr>
+                <tr class="hl"><td><b>CK-MB</b></td><td class="n"><b class="bad tone">38</b></td><td class="n">0 – 25</td></tr>
+                <tr><td>血紅素</td><td class="n">14.2</td><td class="n">13.5 – 17.5</td></tr>
+                <tr><td>肌酸酐</td><td class="n">1.1</td><td class="n">0.7 – 1.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="callout left" data-b="2">初步診斷：急性心肌梗塞，安排緊急心導管</div>
+        <div class="src" data-b="0">虛構病例，僅示範版面，不是醫療建議。真實病例要去識別化並取得同意</div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>

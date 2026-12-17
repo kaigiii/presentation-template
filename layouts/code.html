@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>版型：程式碼</title>
+    <link rel="stylesheet" href="../engine/deck.css" />
+  </head>
+  <body data-theme="report" data-font="sans" data-look="soft" data-bg="none" data-theme-cycle>
+    <div id="stage">
+      <section class="slide" data-layout="code-steps" data-name="程式碼＋逐段標示" data-fits="3"
+        data-tags="程式碼 逐段"
+        data-use="展示一段關鍵程式碼，按一下標示一段並在旁邊說明；行號、語法上色已內建。"
+        data-notes="這是建立課程的 API……（按一下）先規劃……（按一下）再審查……（按一下）">
+        <div class="kicker" data-b="0">Code</div>
+        <h2 data-b="0">兩個代理人：一個出題、一個審題</h2>
+        <div class="fill split wide-left">
+<pre class="code" data-lang="python" data-mark="9:1 11:2 12-13:3" data-b="0" data-fx="fade">
+from fastapi import FastAPI
+from .generator import plan_course, audit
+
+app = FastAPI()
+
+@app.post(&quot;/courses&quot;)
+async def create_course(req: CourseRequest):
+    # 1. 依教材與學生程度規劃課程
+    draft = await plan_course(req)
+    # 2. 第二個代理人審查題目品質
+    report = await audit(draft)
+    if not report.passed:
+        draft = await plan_course(req, feedback=report)
+    return {&quot;course&quot;: draft, &quot;score&quot;: report.score}
+</pre>
+          <div class="stack">
+            <div class="card" data-b="1" data-fx="left"><span class="tag">第 9 行</span><h3>Planner 規劃</h3><p class="sub">依教材和程度生成課程草稿</p></div>
+            <div class="card" data-b="2" data-fx="left"><span class="tag">第 11 行</span><h3>Auditor 審查</h3><p class="sub">檢查正確性與難度</p></div>
+            <div class="card" data-b="3" data-fx="left"><span class="tag">第 12–13 行</span><h3>不及格就重來</h3><p class="sub">把審查意見回傳給 Planner</p></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="code-notes" data-name="程式碼＋編號註解" data-fits="3"
+        data-tags="演算法 註解"
+        data-use="程式碼旁邊放編號圓點，右側對應說明；適合講解演算法。"
+        data-notes="（按一下）（按一下）（按一下）">
+        <div class="kicker" data-b="0">Walkthrough</div>
+        <h2 data-b="0">堆積整理（heapify）只要三個步驟</h2>
+        <div class="fill split wide-left">
+<pre class="code" data-lang="js" data-mark="3:1 4-5:2 7-8:3" data-b="0" data-fx="fade">
+export function heapify(arr, n, i) {
+  let largest = i;
+  const l = 2 * i + 1, r = 2 * i + 2;
+  if (l &lt; n &amp;&amp; arr[l] &gt; arr[largest]) largest = l;
+  if (r &lt; n &amp;&amp; arr[r] &gt; arr[largest]) largest = r;
+  if (largest !== i) {
+    [arr[i], arr[largest]] = [arr[largest], arr[i]];
+    heapify(arr, n, largest);
+  }
+}
+</pre>
+          <div class="stack center-y wide-gap">
+            <div class="item" data-b="1" data-fx="left"><span class="num">1</span><div><b>找位置</b><span class="sub">左右子節點的索引</span></div></div>
+            <div class="item" data-b="2" data-fx="left"><span class="num">2</span><div><b>比大小</b><span class="sub">三者中最大的是誰</span></div></div>
+            <div class="item" data-b="3" data-fx="left"><span class="num">3</span><div><b>交換</b><span class="sub">再往下繼續整理</span></div></div>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="code-diff" data-name="程式碼前後差異" data-fits="1-2"
+        data-tags="差異 diff 重構"
+        data-use="改了什麼一目了然：紅色刪除、綠色新增（像 Git diff）。"
+        data-notes="原本……（按一下）改成……">
+        <div class="kicker" data-b="0">Diff</div>
+        <h2 data-b="0">批改不只判對錯，還會給提示</h2>
+<pre class="fill code" data-lang="python" data-diff data-b="0" data-fx="fade">
+  def grade(answer, key):
+-     return answer == key
++     if normalize(answer) == normalize(key):
++         return {"correct": True}
++     hint = explain_mistake(answer, key)
++     return {"correct": False, "hint": hint}
+</pre>
+        <div class="grid-2 below">
+          <div class="card" data-b="1" data-fx="up"><h3 class="em">之前</h3><p class="sub">只比對字串，「0.5」和「1/2」會被判錯</p></div>
+          <div class="card" data-b="1" data-fx="up"><h3 class="em2">之後</h3><p class="sub">先正規化再比對，答錯時說明錯在哪</p></div>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="terminal" data-name="終端機畫面" data-fits="1"
+        data-tags="終端機 指令 安裝"
+        data-use="示範指令與輸出；指令會逐字打出，輸出一下出現一段。"
+        data-notes="（按一下）只要打……（按一下）四個服務都啟動了……">
+        <div class="kicker" data-b="0">Terminal</div>
+        <h2 data-b="0">一行指令啟動整個系統</h2>
+        <div class="fill term" data-b="0" data-fx="up">
+          <div class="bar"><i></i><i></i><i></i><span>my-app — zsh</span></div>
+<pre><span class="p">~/my-app $</span> <span data-type="60" data-b="1">docker compose up -d</span>
+<span class="o" data-b="2" data-fx="fade">[+] Running 4/4
+✔ Container my-app-db        Started    0.8s
+✔ Container my-app-redis     Started    0.7s
+✔ Container my-app-backend   Started    1.9s
+✔ Container my-app-frontend  Started    2.3s</span>
+<span data-b="2" data-at="0.6" data-fx="fade"><span class="p">~/my-app $</span> open http://localhost:3000</span></pre>
+        </div>
+        <div class="pg"></div>
+      </section>
+
+      <section class="slide" data-layout="api" data-name="API 請求與回應" data-fits="2"
+        data-tags="API 請求 回應 JSON"
+        data-use="左邊送出什麼、右邊收到什麼；上方用 HTTP 標籤標方法與狀態碼。"
+        data-notes="我們送出……（按一下）系統回傳……">
+        <div class="kicker" data-b="0">API</div>
+        <h2 data-b="0">送出一個主題，回傳一整套課程</h2>
+        <div class="fill pairs api">
+          <div class="stack" data-b="0" data-fx="up">
+            <div class="row mid"><span class="http post">POST</span><b>請求 Request</b></div>
+<pre class="code plain" data-lang="json">
+POST /api/courses
+Content-Type: application/json
+
+{
+  &quot;topic&quot;: &quot;一次函數&quot;,
+  &quot;level&quot;: &quot;八年級&quot;,
+  &quot;style&quot;: &quot;生活化比喻&quot;
+}
+</pre>
+          </div>
+          <i data-icon="arrow" data-b="1" data-fx="right"></i>
+          <div class="stack" data-b="1" data-fx="up" data-at="0.2">
+            <div class="row mid"><span class="http">200 OK</span><b>回應 Response</b><span class="sub">1.8 秒</span></div>
+<pre class="code plain" data-lang="json">
+{
+  &quot;course_id&quot;: &quot;c_8f21&quot;,
+  &quot;units&quot;: 4,
+  &quot;nodes&quot;: 12,
+  &quot;first_quiz&quot;: {
+    &quot;type&quot;: &quot;drag_sort&quot;,
+    &quot;question&quot;: &quot;依斜率由小到大排列&quot;
+  }
+}
+</pre>
+          </div>
+        </div>
+        <div class="pg"></div>
+      </section>
+    </div>
+    <script src="../engine/deck.js"></script>
+  </body>
+</html>
